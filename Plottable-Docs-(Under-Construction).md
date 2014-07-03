@@ -37,7 +37,7 @@ h2.Tutorial 1 - Creating a Basic Chart
 In the following tutorial we will create a basic chart by plotting a numerical (x,y) data. Once we have plotted the data, we will then switch from a line plot to a circle (or scatter) plot.
 
 The following is the html code that you'll need to run Plottable.
-{code:html}
+```
 <html>
   <head>
     <title>Plottable Tutorial 1: A Basic Chart</title>
@@ -67,7 +67,7 @@ The following is the html code that you'll need to run Plottable.
     <!-- ensure that this script will not run until the window has loaded -->
   <script> window.onload = makeBasicChart; </script>
 </html>
-{code}
+```
 
 As you can see in the html code above, the desired order of operations involves importing D3, importing Plottable, importing the data, and then loading the script to draw the chart. However, just because we specified this order in the html file, does not guarantee that the code will load in that order. Therefore, to ensure that our basicChart.js loads in the correct order, we end with {{window.onload = makeBasicChart}}, which generalizes to {{window.onload = function}} to ensure that the script will not run until the window has loaded.
 *DM: This isn't totally correct... for Github I think we can take this kind of stuff as implied knowledge and not discuss it in the tutorial explicitly. Also as far as lingo goes, people don't call html "code"*
