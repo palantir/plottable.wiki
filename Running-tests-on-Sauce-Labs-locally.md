@@ -44,7 +44,7 @@ Warning: Task "saucelabs-mocha:all" failed. Use --force to continue.
 Aborted due to warnings.
 ```
 
-This shows that IE9 tests failed, so we can follow the link to see which ones. 
+This shows that IE9 tests failed, so we can follow the `assets.saucelabs` link to see which ones. 
 
 Here's an example of a successful run.
 
