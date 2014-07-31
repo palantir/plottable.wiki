@@ -50,8 +50,23 @@ var seriesKeyAccessor = (d, i, seriesKey, metadata) => seriesKey;
 lines.project("stroke", seriesKeyAccessor, color);
 lines.addSeries(goog_data, "goog").addSeries(aapl_data, "aapl").addSeries(msft_data, "msft");
 // suppose based on user interaction we want to toggle microsoft to hidden and add intel
-lines.projectSeries("msft", "opacity", 0); // more perf efficient than removing it, since we may want to un-hide it later
+lines.removeSeries("msft");
 lines.addSeries(intc_data, "intc"); 
+```
+
+In the future, we could consider adding series-specific projectors in case the different series have different data formats:
+```
 // then suppose we want to add us treasury bond prices, but it has a different data format and different scale
 lines.addSeries(treasuries_data, "try").projectSeries("try", "y", "bond_price", yScale2);
+```
+
+Meanwhile, there is now a natural interface for creating stacked bar charts:
+```
+var barPlot = new Plottable.Plot.Bar()
+  .addSeries(apples_data, "apples")
+  .addSeries(oranges_data, "oranges")
+  .addSeries(mangos_data, "mangos")
+  .project("x", "country", countryScale)
+  .project("y", "number_of_fruit", yScale)
+  .stack(["apples, oranges, mangos"])
 ```
