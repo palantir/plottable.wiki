@@ -9,7 +9,7 @@
 * `Plottable.DataSource` -> `Plottable.Dataset`
 
 #### Typescript-only API Breaks
-* Typing Refactor: Many Plottable classes, including Scales and Plots, now use paramaterized types. For example:
+Typing Refactor: Many Plottable classes, including Scales and Plots, now use paramaterized types. For example:
 
 `Abstract.Scale` -> `Abstract.Scale<D,R>` where `D` indicates the type of the domain and `R` indicates the type of the range. Some examples follow:
 * `Scale.InterpolatedColor` has type `Scale<number,string>`
