@@ -14,7 +14,7 @@ Typing Refactor: Many Plottable classes, including Scales and Plots, now use par
 
 `Abstract.Scale` -> `Abstract.Scale<D,R>` where `D` indicates the type of the domain and `R` indicates the type of the range. Some examples follow:
 * `Scale.InterpolatedColor` has type `Scale<number,string>`
-* `Scale.Quantitive<D>` has type `Scale<D,number>`. You might thing it should be `Scale<number,number>`, but it is actually parameterized because a `Scale.Time` is a `QuantitiveScale`
+* `Scale.Quantitive<D>` has type `Scale<D,number>`. You might think it should be `Scale<number,number>`, but it is actually parameterized because a `Scale.Time` is a `QuantitiveScale`
 * `Scale.Ordinal` has type `Scale<string,number>`.
 
 There were according changes for `Plot`s, e.g. `XYPlot` now has types `X,Y` (`XYPlot<X,Y>`). The `X` attribute is the type being projected on the `X` dimension, likewise for `Y`.
