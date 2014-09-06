@@ -7,7 +7,7 @@
 ### API Breaks
 * `Plottable.Animator.Default` -> `Plottable.Animator.Base`
 * `Plottable.DataSource` -> `Plottable.Dataset`
-* Functions in the Util module are now underscored to the _Util module, and functions / instance variables that are not meant to be public facing are now underscored for protection.
+* Functions in the Util module are now underscored to the _Util module, and functions / instance variables / interfaces that are not meant to be public facing are now underscored for protection.
 
 #### Typescript-only API Breaks
 Typing Refactor: Many Plottable classes, including Scales and Plots, now use paramaterized types. For example:
