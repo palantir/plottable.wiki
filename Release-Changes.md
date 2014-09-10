@@ -12,6 +12,7 @@ var click = new Plottable.Interaction.Click();
 component.registerInteraction(click);
 ```
 * The StandardChart API endpoint has been removed in lieu of a new project Chartographer, which is specifically designed to create easy charts backed by Plottable logic.
+https://github.com/palantir/chartographer
 
 
 #### Typescript-only API Breaks
