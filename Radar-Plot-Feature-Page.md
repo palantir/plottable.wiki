@@ -9,7 +9,9 @@ In the case of multiple datasets, the radar plots will overlap on top of each ot
 
 ### Input Data Structure
 Each dataset will be assumed to look like the following by default:
+
 `[{metric: "attr1", value: 5}, {metric: "attr2", value: 7}, {metric: "attr3", value: 10}]`
+
 This means that the default accessor to extract the metric name will be 'metric' and the default accessor to extract the value will be 'value'.
 As seen above, this means the current idea will be to expect that the metric is a string and that the value is a number.
 
@@ -38,6 +40,7 @@ Should mirror the eventual RTheta plot structure, no extra info will be needed. 
 
 ### Methods
 metrics - retrieves a shallow copy of the metrics
+
 `public metrics() {
   return copy of current_metrics
 }`
