@@ -41,6 +41,4 @@ Should mirror the eventual RTheta plot structure, no extra info will be needed. 
 ### Methods
 metrics - retrieves a shallow copy of the metrics
 
-`public metrics() {
-  return copy of current_metrics
-}`
+`public metrics() { return copy of current_metrics }`
