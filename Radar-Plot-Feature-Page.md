@@ -45,12 +45,12 @@ metrics - retrieves a shallow copy of the metrics
 
 addDataset - does exact same thing as NewStylePlot version
 
-'public addDataset(key: string, dataset: Dataset): Radar<R>
+'public addDataset(key: string, dataset: Dataset): Radar<R>'
 
-public addDataset(key: string, dataset: any[]): Radar<R>;
+'public addDataset(key: string, dataset: any[]): Radar<R>'
 
-public addDataset(dataset: Dataset): Radar<R>;
+'public addDataset(dataset: Dataset): Radar<R>'
 
-public addDataset(dataset: any[]): Radar<R>;
+'public addDataset(dataset: any[]): Radar<R>'
 
-public addDataset(keyOrDataset: any, dataset?: any): Radar<R>'
+'public addDataset(keyOrDataset: any, dataset?: any): Radar<R>'
