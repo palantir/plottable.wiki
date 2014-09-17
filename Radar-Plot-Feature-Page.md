@@ -41,16 +41,8 @@ Should mirror the eventual RTheta plot structure, no extra info will be needed. 
 ### Methods
 metrics - retrieves a shallow copy of the metrics
 
-`public metrics() { return copy of current_metrics }`
+`public metrics(): string[] { return copy of current_metrics }`
 
-addDataset - does exact same thing as NewStylePlot version
+_computeLayout - after layout is computed, set the range of the scales
 
-`public addDataset(key: string, dataset: Dataset): Radar<R>`
-
-`public addDataset(key: string, dataset: any[]): Radar<R>`
-
-`public addDataset(dataset: Dataset): Radar<R>`
-
-`public addDataset(dataset: any[]): Radar<R>`
-
-'public addDataset(keyOrDataset: any, dataset?: any): Radar<R>`
+`public _computeLayout() { parent._computeLayout(); set rScale range to [0, max]; set thetaScale range [0, 2PI - offset] }`
