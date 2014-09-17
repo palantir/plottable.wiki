@@ -47,3 +47,8 @@ _computeLayout - after layout is computed, set the range of the scales
 
 ```public _computeLayout() { 
 parent._computeLayout(); set rScale range to [0, max]; set thetaScale range [0, 2PI - offset] }```
+```
+function test() {
+  console.log("notice the blank line before this function?");
+}
+```
