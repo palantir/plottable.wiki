@@ -2,6 +2,21 @@
 A Radar Plot is a plot that essentially maps certain metrics / attributes to points on a circular graph, connecting the points and the filling the center to show a plot growing from the center, mainly good for seeing outliers throughout the metric values.
 https://en.wikipedia.org/wiki/Radar_chart
 
+### Example usage
+```
+function makeExampleRadarPlot() {
+  var data = [{category: "speed", average_judged_value: 8},
+              {category: "power", average_judged_value: 3},
+              {category: "stamina", average_judged_value: 5}];
+  var rScale = new Scale.Linear();
+  var thetaScale = new Scale.Ordinal();
+  var radarPlot = new Radar(rScale, thetaScale).addDataset(data)
+                                               .project("metric", "category", thetaScale)
+                                               .project("value", "average_judged_value", rScale)
+                                               .renderTo(svg);
+}
+```
+
 ### Visualization
 To keep with the separate component idea, the radar plot itself will have none of the axes / labels attached to the plot, meaning it is essentially only the polygon drawn in the center where the tips extend out in accordance with the value of the respective attribute.  The points will start at the top and then rotate evenly clockwise.
 
