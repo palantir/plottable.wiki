@@ -48,7 +48,46 @@ _computeLayout - after layout is computed, set the range of the scales
 ```
 public _computeLayout() { 
   _computeLayout() from parent
-  set rScale range to [0, max]
-  set thetaScale range [0, 2PI - offset
+  set rScale range to [0, maxRadius]
+  set thetaScale range [0, 2PI - offset]
 }
 ```
+
+_getDrawer - creates a polygon drawer with the given key
+
+`public _getDrawer(key: string): Abstract._Drawer { construct polygon drawer with given key }`
+
+_generateAttrToProjector - sets default attributes and a pointMapper function that maps a datum to a point string
+
+```
+public _generateAttrToProjector() { 
+  get attrToProjector from from parent
+  create function pointMapper (d: any) {
+    return the mapping from metrics to
+      take current metric
+      set scaledValue to rScale(d[metric])
+      set angle to thetaScale(metric)
+      set rotatedCoordinates according to scaledValue / angle
+      set translatedCoordinates to move polygon to center
+      return translateCoordinates + rotatedCoordinates
+  }
+  set points attribute of attrToProjector to pointMapper
+  set fill attribute of attrToProjector to default color "steelblue"
+  set opacity attribute of attrToProjector to default opacity 0.7
+}
+```
+
+public _paint - draws each polygon in accordance with the radarData
+```
+public _paint() { 
+  get attrHash from _generateAttrToProjector
+  get datasets from _getDatasetsInOrder
+  for each drawer, index in _getDrawersInOrder
+    set animator to getAnimator if animating else null animator
+    draw using radarData[index], attrHash, animator
+}
+```
+
+private maxRadius - gets the maximum radius for this plot to use
+
+`private maxRadius() { return Math.min(this.width(), this.height()) / 2; }`
