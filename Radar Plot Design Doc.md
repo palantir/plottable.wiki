@@ -52,13 +52,13 @@ Should mirror the eventual RTheta plot structure, no extra info will be needed. 
 ### Instance variables
 **protected**
 
-_datasetKeysInOrder: string[] - Borrowed from NewStylePlot for multiple datasets
+datasetKeysInOrder: string[] - Borrowed from NewStylePlot for multiple datasets
 
-_key2DatasetDrawerKey: D3.Map<DatasetDrawerKey> - Borrowed from NewStylePlot for multiple datasets
+key2DatasetDrawerKey: D3.Map<DatasetDrawerKey> - Borrowed from NewStylePlot for multiple datasets
 
-_rScale: Abstract.Scale<R, number> - Scale to map values in each datum to the pixel distance from the center
+rScale: Abstract.Scale<R, number> - Scale to map values in each datum to the pixel distance from the center
 
-_thetaScale: Scale.Ordinal - Scale to map metric names to their relevant theta value (in radians)
+thetaScale: Scale.Ordinal - Scale to map metric names to their relevant theta value (in radians)
 
 **private**
 
