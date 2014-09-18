@@ -4,13 +4,13 @@
   * Primary projection attributes include inner-radius, outer-radius, fill, and value
 Example usage:
 ```
-public makeExamplePiePlot() {
+public makeExamplePiePlot(svg) {
   var exampleData = [{name: "Alice", expenses: 20},
                      {name: "Bob", expenses: 30},
                      {name: "Carol", expenses: 50}];
   var piePlot = new PiePlot().addDataset(exampleData)
                              .project("value", "expenses")
-                             .renderTo(svgElement);
+                             .renderTo(svg);
 }
 ```
 
