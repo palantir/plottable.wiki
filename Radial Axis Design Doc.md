@@ -25,4 +25,23 @@ Drawing the tick labels will be incredibly difficult due to text rotations as we
 
 RadialAxisGroup might be theoretically able to extend from Axis, however Axis only considers the cardinal directions for orientations.  Also, RadialAxisGroup is a group of axes instead of being a singular axis.  Maybe trickery can be done to have the hierarchy make more sense, but this is what I have for now.
 
+### Constructor Signature
+**(rScale: Abstract.Scale<R, number>, thetaScale: Scale.Ordinal)**
+
+Should be using scales that will likely be attached to whatever RTheta plot will use this axis group.  Note this does not handle the multiple r scale case.  That bridge will be built when we need to cross it.
+
 ### Instance Variables
+**protected**
+rScale - scale to map numeric radial values to pixels away from the center
+
+thetaScale - scale to map the domain to angles across the circle
+
+### Methods
+**public**
+remove - removes the element and detaches this plot from the scales' listeners
+```
+remove()
+  let parent remove this component
+  deregister this component from scales
+```
+
