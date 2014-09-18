@@ -69,14 +69,16 @@ radarData: any[] - Holds shallow transform of the data to for easier usage later
 _metrics: string[] - Ordered container to hold the metrics associated with this plot
 
 ### Methods
+**public**
 metrics - retrieves a shallow copy of the metrics
 
-`public metrics(): string[] { return copy of current_metrics }`
+`metrics(): string[] { return copy of current_metrics }`
 
+**protected**
 _computeLayout - after layout is computed, set the range of the scales
 
 ```
-public _computeLayout()
+_computeLayout()
   _computeLayout() from parent
   set rScale range to [0, maxRadius]
   set thetaScale range [0, 2PI - offset]
@@ -118,6 +120,7 @@ public _paint()
     draw using radarData[index], attrHash, animator
 ```
 
+**private**
 private maxRadius - gets the maximum radius for this plot to use
 
 `private maxRadius() { return Math.min(this.width(), this.height()) / 2; }`
