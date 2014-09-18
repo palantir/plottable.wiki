@@ -70,32 +70,34 @@ _metrics: string[] - Ordered container to hold the metrics associated with this 
 
 ### Methods
 **public**
+
 metrics - retrieves a shallow copy of the metrics
 
 `metrics(): string[] { return copy of current_metrics }`
 
 **protected**
-_computeLayout - after layout is computed, set the range of the scales
+
+computeLayout - after layout is computed, set the range of the scales
 
 ```
-_computeLayout()
+computeLayout()
   _computeLayout() from parent
   set rScale range to [0, maxRadius]
   set thetaScale range [0, 2PI - offset]
 ```
 
-public _onDatasetUpdate - radars the data every time data is updated
+onDatasetUpdate - radars the data every time data is updated
 
-`public _onDatasetUpdate() have parent react to dataset updating then radar data `
+`onDatasetUpdate() have parent react to dataset updating then radar data `
 
-public _getDrawer - creates a polygon drawer with the given key
+getDrawer - creates a polygon drawer with the given key
 
-`public _getDrawer(key: string): Abstract._Drawer { construct polygon drawer with given key }`
+`getDrawer(key: string): Abstract._Drawer { construct polygon drawer with given key }`
 
-_generateAttrToProjector - sets default attributes and a pointMapper function that maps a datum to a point string
+generateAttrToProjector - sets default attributes and a pointMapper function that maps a datum to a point string
 
 ```
-public _generateAttrToProjector()
+generateAttrToProjector()
   get attrToProjector from from parent
   create function pointMapper (d: any)
     return the mapping from metrics to
@@ -110,9 +112,9 @@ public _generateAttrToProjector()
   set opacity attribute of attrToProjector to default opacity 0.7
 ```
 
-public _paint - draws each polygon in accordance with the radarData
+paint - draws each polygon in accordance with the radarData
 ```
-public _paint()
+paint()
   get attrHash from _generateAttrToProjector
   get datasets from _getDatasetsInOrder
   for each drawer, index in _getDrawersInOrder
@@ -121,14 +123,15 @@ public _paint()
 ```
 
 **private**
-private maxRadius - gets the maximum radius for this plot to use
 
-`private maxRadius() { return Math.min(this.width(), this.height()) / 2; }`
+maxRadius - gets the maximum radius for this plot to use
 
-private radar - resets radarData and metrics and sets these variables from current datasets
+`maxRadius() { return Math.min(this.width(), this.height()) / 2; }`
+
+radar - resets radarData and metrics and sets these variables from current datasets
 
 ```
-private radar()
+radar()
   reset radarData
   reset _metrics
   for each dataset in _getDatasetsInOrder
