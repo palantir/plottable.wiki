@@ -29,6 +29,11 @@ A closer, viable alternative is NewStylePlot mainly to align with the architectu
 
 This leaves for radar plots to extend from the parent Plot class borrowing many resources from NewStylePlot to incorporate the addDataset idea.  However this is a pain point and should hopefully be resolved in the near future.
 
+### Constructor Signature
+**(rScale: Abstract.Scale<R, number>, thetaScale: Scale.Ordinal)**
+
+Should mirror the eventual RTheta plot structure, no extra info will be needed.  Note this does not handle the multiple r scale case.  That bridge will be built when we need to cross it.
+
 ### Instance variables
 public _datasetKeysInOrder: string[] - Borrowed from NewStylePlot for multiple datasets
 
@@ -43,11 +48,6 @@ private nextSeriesIndex: number - Borrowed from NewStylePlot for multiple datase
 private _metrics: string[] - Ordered container to hold the metrics associated with this plot
 
 private radarData: any[] - Holds shallow transform of the data to for easier usage later
-
-### Constructor Signature
-**(rScale: Abstract.Scale<R, number>, thetaScale: Scale.Ordinal)**
-
-Should mirror the eventual RTheta plot structure, no extra info will be needed.  Note this does not handle the multiple r scale case.  That bridge will be built when we need to cross it.
 
 ### Methods
 metrics - retrieves a shallow copy of the metrics
