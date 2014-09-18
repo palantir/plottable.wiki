@@ -52,21 +52,21 @@ Should mirror the eventual RTheta plot structure, no extra info will be needed. 
 ### Instance variables
 **protected**
 
-public _datasetKeysInOrder: string[] - Borrowed from NewStylePlot for multiple datasets
+_datasetKeysInOrder: string[] - Borrowed from NewStylePlot for multiple datasets
 
-public _key2DatasetDrawerKey: D3.Map<DatasetDrawerKey> - Borrowed from NewStylePlot for multiple datasets
+_key2DatasetDrawerKey: D3.Map<DatasetDrawerKey> - Borrowed from NewStylePlot for multiple datasets
 
-public _rScale: Abstract.Scale<R, number> - Scale to map values in each datum to the pixel distance from the center
+_rScale: Abstract.Scale<R, number> - Scale to map values in each datum to the pixel distance from the center
 
-public _thetaScale: Scale.Ordinal - Scale to map metric names to their relevant theta value (in radians)
+_thetaScale: Scale.Ordinal - Scale to map metric names to their relevant theta value (in radians)
 
 **private**
 
-private nextSeriesIndex: number - Borrowed from NewStylePlot for multiple datasets
+nextSeriesIndex: number - Borrowed from NewStylePlot for multiple datasets
 
-private radarData: any[] - Holds shallow transform of the data to for easier usage later
+radarData: any[] - Holds shallow transform of the data to for easier usage later
 
-private _metrics: string[] - Ordered container to hold the metrics associated with this plot
+_metrics: string[] - Ordered container to hold the metrics associated with this plot
 
 ### Methods
 metrics - retrieves a shallow copy of the metrics
