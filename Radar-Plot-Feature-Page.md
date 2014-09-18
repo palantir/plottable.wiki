@@ -46,23 +46,26 @@ metrics - retrieves a shallow copy of the metrics
 _computeLayout - after layout is computed, set the range of the scales
 
 ```
-public _computeLayout() { 
+public _computeLayout()
   _computeLayout() from parent
   set rScale range to [0, maxRadius]
   set thetaScale range [0, 2PI - offset]
-}
 ```
 
-_getDrawer - creates a polygon drawer with the given key
+public _onDatasetUpdate - radars the data every time data is updated
+
+`public _onDatasetUpdate() have parent react to dataset updating then radar data `
+
+public _getDrawer - creates a polygon drawer with the given key
 
 `public _getDrawer(key: string): Abstract._Drawer { construct polygon drawer with given key }`
 
 _generateAttrToProjector - sets default attributes and a pointMapper function that maps a datum to a point string
 
 ```
-public _generateAttrToProjector() { 
+public _generateAttrToProjector()
   get attrToProjector from from parent
-  create function pointMapper (d: any) {
+  create function pointMapper (d: any)
     return the mapping from metrics to
       take current metric
       set scaledValue to rScale(d[metric])
@@ -70,24 +73,37 @@ public _generateAttrToProjector() {
       set rotatedCoordinates according to scaledValue / angle
       set translatedCoordinates to move polygon to center
       return translateCoordinates + rotatedCoordinates
-  }
   set points attribute of attrToProjector to pointMapper
   set fill attribute of attrToProjector to default color "steelblue"
   set opacity attribute of attrToProjector to default opacity 0.7
-}
 ```
 
 public _paint - draws each polygon in accordance with the radarData
 ```
-public _paint() { 
+public _paint()
   get attrHash from _generateAttrToProjector
   get datasets from _getDatasetsInOrder
   for each drawer, index in _getDrawersInOrder
     set animator to getAnimator if animating else null animator
     draw using radarData[index], attrHash, animator
-}
 ```
 
 private maxRadius - gets the maximum radius for this plot to use
 
 `private maxRadius() { return Math.min(this.width(), this.height()) / 2; }`
+
+private radar - resets radarData and metrics and sets these variables from current datasets
+
+```
+private radar()
+  reset radarData
+  reset _metrics
+  for each dataset in _getDatasetsInOrder
+    create radarDatum
+    for each datum in dataset's data
+      set metric to datum's metric
+      set metric to datum's value
+      add metric to _metrics if nonexistent
+      set radarDatum[metric] to value
+    push radarDatum to radarData
+```
