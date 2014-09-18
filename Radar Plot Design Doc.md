@@ -50,6 +50,8 @@ This leaves for radar plots to extend from the parent Plot class borrowing many 
 Should mirror the eventual RTheta plot structure, no extra info will be needed.  Note this does not handle the multiple r scale case.  That bridge will be built when we need to cross it.
 
 ### Instance variables
+**protected**
+
 public _datasetKeysInOrder: string[] - Borrowed from NewStylePlot for multiple datasets
 
 public _key2DatasetDrawerKey: D3.Map<DatasetDrawerKey> - Borrowed from NewStylePlot for multiple datasets
@@ -58,6 +60,7 @@ public _rScale: Abstract.Scale<R, number> - Scale to map values in each datum to
 
 public _thetaScale: Scale.Ordinal - Scale to map metric names to their relevant theta value (in radians)
 
+**private**
 
 private nextSeriesIndex: number - Borrowed from NewStylePlot for multiple datasets
 
