@@ -50,5 +50,39 @@ remove()
 **protected**
 
 requestedSpace - say that amount of space offered is enough
+
 `requestedSpace() { return saying space is enough, no more is needed }`
 
+rescale - render this if rescale is announced
+
+`rescale() { render this }`
+
+computeLayout - compute the layout and set the range of the rScale
+
+```
+computeLayout() {
+  let parent compute layout
+  set rScale's range from 0 to (minimum of width and height) / 2
+```
+
+doRender - set the theta range and draw the axis lines
+
+```
+doRender() {
+  set range of thetaScale from 0 to maximum useful theta value
+  set data of baselines to thetaScale domain
+  for each baseline, apply selection attributes to have lines drawn
+}
+```
+
+generateBaselineAttrHash - create an attribute hash for each baseline
+
+```
+generateBaselinAttrHash() {
+  create hash object baselineAttrHash
+  set origin to 0, 0
+  set endpoint to angledOffset given theta and radius
+  set stroke color to black
+  set transform to translate origin to center of renderArea
+}
+```
