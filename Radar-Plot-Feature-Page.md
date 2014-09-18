@@ -15,6 +15,11 @@ Each dataset will be assumed to look like the following by default:
 This means that the default accessor to extract the metric name will be 'metric' and the default accessor to extract the value will be 'value'.
 As seen above, this means the current idea will be to expect that the metric is a string and that the value is a number.
 
+### V1
+* Given normal data, this should plot in accordance.
+* Allow the user to use project to access the metric / value of their data.
+* Project a default color scale.
+
 ### Parent class
 **Choice: Plot**
 
