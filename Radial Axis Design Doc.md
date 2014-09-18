@@ -32,6 +32,7 @@ Should be using scales that will likely be attached to whatever RTheta plot will
 
 ### Instance Variables
 **protected**
+
 rScale - scale to map numeric radial values to pixels away from the center
 
 thetaScale - scale to map the domain to angles across the circle
@@ -45,4 +46,9 @@ remove()
   let parent remove this component
   deregister this component from scales
 ```
+
+**protected**
+
+requestedSpace - say that amount of space offered is enough
+`requestedSpace() { return saying space is enough, no more is needed }`
 
