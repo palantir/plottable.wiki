@@ -1,6 +1,16 @@
 ### Description
 A radial axis group is a bunch of axes that extends from a center point outward.  This will be needed for RTheta plots as they will need an axis attached to the plot at some point.
 
+### Example Usage
+```
+function makeExampleRadialAxisGroup(svg) {
+  var rScale = new Scale.Linear().domain([0, 5]);
+  var thetaScale = new Scale.Ordinal().domain(["Essays", "Quizzes", "Exams"]);
+  var radialAxisGroup = new Plottable.Axis.RadialGroup(rScale, thetaScale)
+                                          .renderTo(svg);
+}
+```
+
 ### Visualization
 The hope is to have these axes look the same as the current implementation of axes with the only variation being that they are rotated.  This will prove difficult for labels, so design help will be needed to sort how labels should be shown.
 
