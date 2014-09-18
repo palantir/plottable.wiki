@@ -58,11 +58,12 @@ public _rScale: Abstract.Scale<R, number> - Scale to map values in each datum to
 
 public _thetaScale: Scale.Ordinal - Scale to map metric names to their relevant theta value (in radians)
 
+
 private nextSeriesIndex: number - Borrowed from NewStylePlot for multiple datasets
 
-private _metrics: string[] - Ordered container to hold the metrics associated with this plot
-
 private radarData: any[] - Holds shallow transform of the data to for easier usage later
+
+private _metrics: string[] - Ordered container to hold the metrics associated with this plot
 
 ### Methods
 metrics - retrieves a shallow copy of the metrics
