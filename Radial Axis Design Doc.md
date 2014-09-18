@@ -38,6 +38,7 @@ thetaScale - scale to map the domain to angles across the circle
 
 ### Methods
 **public**
+
 remove - removes the element and detaches this plot from the scales' listeners
 ```
 remove()
