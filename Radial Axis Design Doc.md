@@ -1,1 +1,18 @@
-Test
+### Description
+A radial axis group is a bunch of axes that extends from a center point outward.  This will be needed for RTheta plots as they will need an axis attached to the plot at some point.
+
+### Visualization
+The hope is to have these axes look the same as the current implementation of axes with the only variation being that they are rotated.  This will prove difficult for labels, so design help will be needed to sort how labels should be shown.
+
+### V1
+* Given a rScale and a thetaScale, draw the lines accordingly.
+* Draw the ticks on the axes
+
+Drawing the tick labels will be incredibly difficult due to text rotations as well as fitting them.  (If we can avoid drawing these labels at all it'd be great since the labels could be clumped, being useless anyways).  Also, for a v1, multiple r scales have not been considered greatly.
+
+### Parent Class
+**Choice: Component**
+
+RadialAxisGroup might be theoretically able to extend from Axis, however Axis only considers the cardinal directions for orientations.  Also, RadialAxisGroup is a group of axes instead of being a singular axis.  Maybe trickery can be done to have the hierarchy make more sense, but this is what I have for now.
+
+### Instance Variables
