@@ -4,7 +4,7 @@ https://en.wikipedia.org/wiki/Radar_chart
 
 ### Example usage
 ```
-function makeExampleRadarPlot() {
+function makeExampleRadarPlot(svg) {
   var data = [{category: "speed", average_judged_value: 8},
               {category: "power", average_judged_value: 3},
               {category: "stamina", average_judged_value: 5}];
