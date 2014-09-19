@@ -88,6 +88,7 @@ computeLayout()
   _computeLayout() from parent
   set rScale range to [0, maxRadius]
   set thetaScale range [0, 2PI - offset]
+  translate renderArea to center
 ```
 
 onDatasetUpdate - radars the data every time data is updated
