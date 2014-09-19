@@ -109,9 +109,7 @@ generateAttrToProjector()
       take current metric
       set scaledValue to rScale(d[metric])
       set angle to thetaScale(metric)
-      set rotatedCoordinates according to scaledValue / angle
-      set translatedCoordinates to move polygon to center
-      return translateCoordinates + rotatedCoordinates
+      return rotatedCoordinates according to scaledValue / angle
   set points attribute of attrToProjector to pointMapper
   set fill attribute of attrToProjector to default color "steelblue"
   set opacity attribute of attrToProjector to default opacity 0.7
