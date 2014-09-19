@@ -104,7 +104,7 @@ generateAttrToProjector - sets default attributes and a pointMapper function tha
 ```
 generateAttrToProjector()
   get attrToProjector from from parent
-  create function pointMapper (d: any)
+  set points attribute of attrToProjector to function (d: any) that
     return the mapping from metrics to
       take current metric
       set scaledValue to rScale(d[metric])
