@@ -10,10 +10,10 @@ function makeExampleRadarPlot(svg) {
               {category: "stamina", average_judged_value: 5}];
   var rScale = new Scale.Linear();
   var thetaScale = new Scale.Ordinal();
-  var radarPlot = new Radar(rScale, thetaScale).addDataset(data)
-                                               .project("metric", "category", thetaScale)
-                                               .project("value", "average_judged_value", rScale)
-                                               .renderTo(svg);
+  var radarPlot = new Radar().addDataset(data)
+                             .project("metric", "category", thetaScale)
+                             .project("value", "average_judged_value", rScale)
+                             .renderTo(svg);
 }
 ```
 
