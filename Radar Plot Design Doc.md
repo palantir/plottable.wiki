@@ -49,9 +49,9 @@ A closer, viable alternative is NewStylePlot mainly to align with the architectu
 This leaves for radar plots to extend from the parent Plot class borrowing many resources from NewStylePlot to incorporate the addDataset idea.  However this is a pain point and should hopefully be resolved in the near future.
 
 ### Constructor Signature
-**(rScale: Abstract.Scale<R, number>, thetaScale: Scale.Ordinal)**
+**()**
 
-Should mirror the eventual RTheta plot structure, no extra info will be needed.  Note this does not handle the multiple r scale case.  That bridge will be built when we need to cross it.
+This will be following the NewStylePlot refactor where scales are not going to be set by default but through project
 
 ### Instance variables
 **protected**
