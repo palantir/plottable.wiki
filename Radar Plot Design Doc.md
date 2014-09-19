@@ -49,7 +49,7 @@ A closer, viable alternative is NewStylePlot mainly to align with the architectu
 This leaves for radar plots to extend from the parent Plot class borrowing many resources from NewStylePlot to incorporate the addDataset idea.  However this is a pain point and should hopefully be resolved in the near future.
 
 ### Constructor Signature
-**Radar()**
+**Plottable.Plot.Radar()**
 
 This will be following the NewStylePlot refactor where scales are not going to be set by default but through project
 
