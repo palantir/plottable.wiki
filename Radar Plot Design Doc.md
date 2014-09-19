@@ -25,7 +25,11 @@ In the case of multiple datasets, the radar plots will overlap on top of each ot
 ### Input Data Structure
 Each dataset will be assumed to look like the following by default:
 
-`[{metric: "attr1", value: 5}, {metric: "attr2", value: 7}, {metric: "attr3", value: 10}]`
+```
+[{metric: "attr1", value: 5},
+ {metric: "attr2", value: 7},
+ {metric: "attr3", value: 10}]
+```
 
 This means that the default accessor to extract the metric name will be 'metric' and the default accessor to extract the value will be 'value'.
 As seen above, this means the current idea will be to expect that the metric is a string and that the value is a number.
