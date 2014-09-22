@@ -16,6 +16,7 @@ public makeExamplePiePlot(svg) {
 
 ### Bugfixes
 * Text measurement no longer throws errors in Firefox when the chart is hidden with `display: none`.
+* `Scale.Time` now properly coerces `null` values.
 
 ### API Breaks
 * `scale.ticks(count)` no longer sets the default number of tick values to generate.
