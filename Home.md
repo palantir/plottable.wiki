@@ -1,1 +1,1 @@
-Welcome to the plottable wiki!
+Welcome to the Plottable wiki!
