@@ -1,5 +1,5 @@
 ### Description
-A radial axis is essentially an axis with any angle orientation, not just a cardinal angle orientation.  It is default to start in the center of the svg area.
+A radial axis is essentially an axis with any angle orientation, not just a cardinal angle orientation.  It is default to start in the center of the svg area.  Crucial to the design of https://github.com/palantir/plottable/wiki/Radial-Axis-Group-Design-Doc-v2
 
 ### Example Usage
 ```
