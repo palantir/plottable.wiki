@@ -1,3 +1,4 @@
+```
 l = new LinePlot()
 
 l.project("x", fn, scale)
@@ -27,3 +28,4 @@ s.x(fn, scale)
  .y(fn, scale)
  .style("fill", fn, scale)
  .attr("r", fn, scale)
+```
