@@ -71,4 +71,4 @@ public class Scatter extends Abstract.Plot implements Hoverable {
 }
 ```
 
-The difficulty here is finding a signature for the method in the interface that is sufficiently general.
+The difficulty here is finding a signature for the method in the interface that is sufficiently general. One possibility is that instead of *implementing* `Hoverable`, `Component`s would *have a* `HoverHandler` (or `InteractionHandler.Hover`). This allows `Component`s to subclass the handler as necessary for their specific use case, and for users to override the default handler behavior with custom handlers.
