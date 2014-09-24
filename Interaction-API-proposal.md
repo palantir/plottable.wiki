@@ -1,3 +1,5 @@
+**[Associated discussion thread](https://github.com/palantir/plottable/issues/1095)**
+
 Ideally, all `Interaction`s should have similar APIs for using them, and a given type `Interaction` should work with a variety of components. Example:
 
 ```Javascript
