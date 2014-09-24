@@ -18,4 +18,57 @@ or
 ```Javascript
 scatterPlot.registerInteraction(h);
 ```
-should all automatically do the right thing (although you should not be able to attach the same `Interaction` to multiple `Component`s)
+should all automatically do the right thing for the associated `Component`. The user should not be able to attach the same `Interaction` to multiple `Component`s, to avoid an `Interaction` having multiple targets to listen to.
+
+##Example Use Case / "Workflow"
+```Typescript
+var barClick = new Plottable.Interaction.Click();
+barClick.onClick(function (bar: d3.selection, data: any) {
+  if (bar != null) {
+    drawTooltip(bar);
+  }
+});
+barPlot.registerInteraction(barClick);
+```
+
+##Associated Interfaces
+One idea is for Interactions to have associated interfaces. Take, for example, a hypothetical `Interaction.Hover`, which would have an associated interface
+```Typescript
+export interface Hoverable {
+  getHovered: (p: Point) => HoverData;
+}
+
+export interface HoverData {
+  location: D3.Selection;
+  data: any;
+}
+```
+`Component`s with a defined behavior on hover would implement `Hoverable`:
+```Typescript
+public class Legend implements Hoverable {
+  ...
+  public getHovered(p: Point) {
+    ...
+    return {
+      location: legendEntry,
+      data: legendEntry.data()
+    };
+  }
+  ...
+}
+```
+```Typescript
+public class Scatter extends Abstract.Plot implements Hoverable {
+  ...
+  public getHovered(p: Point) {
+    var closestPoint = getClosestPoint(p);
+    return {
+      location: closestPoint,
+      data: closestPoint.data()
+    };
+  }
+  ...
+}
+```
+
+The difficulty here is finding a signature for the method in the interface that is sufficiently general.
