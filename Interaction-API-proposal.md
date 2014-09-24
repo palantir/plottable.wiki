@@ -39,7 +39,7 @@ export interface Hoverable {
 }
 
 export interface HoverData {
-  location: D3.Selection;
+  tooltipTarget: D3.Selection;
   data: any;
 }
 ```
@@ -50,7 +50,7 @@ public class Legend implements Hoverable {
   public getHovered(p: Point) {
     ...
     return {
-      location: legendEntry,
+      tooltipTarget: legendEntry,
       data: legendEntry.data()
     };
   }
@@ -63,7 +63,7 @@ public class Scatter extends Abstract.Plot implements Hoverable {
   public getHovered(p: Point) {
     var closestPoint = getClosestPoint(p);
     return {
-      location: closestPoint,
+      tooltipTarget: closestPoint,
       data: closestPoint.data()
     };
   }
