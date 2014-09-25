@@ -31,44 +31,31 @@ barClick.onClick(function (bar: d3.selection, data: any) {
 barPlot.registerInteraction(barClick);
 ```
 
-##Associated Interfaces
-One idea is for Interactions to have associated interfaces. Take, for example, a hypothetical `Interaction.Hover`, which would have an associated interface
-```Typescript
-export interface Hoverable {
-  getHovered: (p: Point) => HoverData;
-}
+##Handlers
+The user can attach `Handler`s to `Interaction`s to customize their behavior for certain circumstances. A `Handler` is a callback attached to an `Interaction` that is passed information from the `Interaction` and uses it to execute custom user behavior. For example, a `Handler` on a `Interaction.Click` might be passed the data corresponding to the clicked object, as well as the pixel position of the click so it can draw custom animations.
 
-export interface HoverData {
-  tooltipTarget: D3.Selection;
-  data: any;
-}
-```
-`Component`s with a defined behavior on hover would implement `Hoverable`:
+Example use case:
 ```Typescript
-public class Legend implements Hoverable {
+class DragBox extends Interaction {
   ...
-  public getHovered(p: Point) {
-    ...
-    return {
-      tooltipTarget: legendEntry,
-      data: legendEntry.data()
-    };
-  }
-  ...
-}
-```
-```Typescript
-public class Scatter extends Abstract.Plot implements Hoverable {
-  ...
-  public getHovered(p: Point) {
-    var closestPoint = getClosestPoint(p);
-    return {
-      tooltipTarget: closestPoint,
-      data: closestPoint.data()
-    };
-  }
+  /**
+   * Attaches a callback to be called when a drag starts.
+   */
+  public onDragStart(cb: DragBoxHandler);
+
+  /**
+   * Attaches a callback to be called when a drag ends.
+   */
+  public onDragEnd(cb: DragBoxHandler);
   ...
 }
 ```
 
-The difficulty here is finding a signature for the method in the interface that is sufficiently general. One possibility is that instead of *implementing* `Hoverable`, `Component`s would *have a* `HoverHandler` (or `InteractionHandler.Hover`). This allows `Component`s to subclass the handler as necessary for their specific use case, and for users to override the default handler behavior with custom handlers.
+`DragBoxHandler` itself might be passed a variety of information:
+```Typescript
+export interface DragBoxHandler {
+  (start: Point, end: Point, selectedElements: D3.Selection, selectedData: any[]): null
+}
+```
+
+Questions: How are default `Handler`s implemented? Is there a custom type of `Handler` for each class, and a method that can be called to spawn them?
