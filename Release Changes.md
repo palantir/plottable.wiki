@@ -1,5 +1,7 @@
 # 0.31.0
 ### Features
+* Stacked Bar plots now support negative values as shown below:
+![](https://cloud.githubusercontent.com/assets/8551049/4413921/6c0c91ea-450d-11e4-9632-8ec885f76ff6.png)
 
 ### Bugfixes
 
