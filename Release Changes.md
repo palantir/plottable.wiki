@@ -4,6 +4,7 @@
 ![](https://cloud.githubusercontent.com/assets/8551049/4413921/6c0c91ea-450d-11e4-9632-8ec885f76ff6.png)
 As seen in the first plot, negative values will be stacked below the 0 baseline in dataset order and positive values are stacked above the 0 baseline in dataset order.
 * Appending to the above, stacked bar plots are also supported horizontally in the same manner.
+* Setting 'Label.orient' during runtime is now supported.
 
 ### Bugfixes
 
