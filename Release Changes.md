@@ -5,6 +5,7 @@
 As seen in the first plot, negative values will be stacked below the 0 baseline in dataset order and positive values are stacked above the 0 baseline in dataset order.
 * Appending to the above, stacked bar plots are also supported horizontally in the same manner.
 * The orientation of `Label`s can be set using the `orient()` call.
+* Places in the public API that accept an `Object` or `null` as a special argument will now generally treat `false`-y values as `null`; see PR #983
 
 ### Bugfixes
 
