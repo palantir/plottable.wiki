@@ -11,6 +11,9 @@ return [data1, data2, data3];
 The missing values are thought of to be 0 and results in the following plot:
 ![screen shot 2014-09-30 at 4 21 11 pm](https://cloud.githubusercontent.com/assets/1448299/4500491/653c6864-4a93-11e4-8886-ff61c76955c1.png)
 
+* `undefined` and `NaN` values will now be skipped on `Plot.Line` and `Plot.Area`. A gap will be drawn instead:
+![screen shot 2014-10-02 at 6 21 40 pm](https://cloud.githubusercontent.com/assets/1440449/4500867/241bc4ac-4a9c-11e4-9b1d-7b6b87b72053.png)
+
 ### Bugfixes
 
 
