@@ -28,7 +28,7 @@ The missing values are thought of to be 0 and results in the following plot:
 
 
 ### API Breaks
-* Abandon `vertical-right/vertical-left` input for `Label.orient`. Accepted values are `horizontal/left/right`.
-* Change `iterativeDelayAnimation.iterativeDelay` to `iterativeDelayAnimation.maxIterativeDelay` and now actual iteration delay is calculated by following formula: `min(maxIterativeDelay(), max(maxTotalDuration() - duration(), 0) / <number of iterations>)`
+* `Label.orient` no longer accepts `vertical-right/vertical-left`. Accepted values are `horizontal/left/right`.
+* `Animator.IterativeDelay.iterativeDelay` has been changed to  `Animator.IterativeDelay.maxIterativeDelay`.The actual iteration delay is now calculated by following formula: `min(maxIterativeDelay(), max(maxTotalDuration() - duration(), 0) / <number of iterations>)`
 
 #### Typescript-only API Breaks
