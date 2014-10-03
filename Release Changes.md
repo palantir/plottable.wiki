@@ -1,7 +1,7 @@
 # 0.32.0
 ### Features
 * Added the ability to set `Axis.Category` tick label angle. This changes the orientation of the Category Axis tick labels to be horizontal(0°), vertical-left (-90°), or vertical-right (90°). Note that this feature is not yet fully supported, and currently only expected to produce good results for 4-digit strings, e.g. "2001" and "2014". Otherwise, use at your own risk.
-* Missing values in data for clustered bars are now officially supported.  For this example data,
+* Missing values in data for clustered bars are now officially supported.  Also, unsorted values are also now supported.  For this example data,
 ```
 var data1 = [{name: "jon", y: 1, type: "q1"}, {name: "dan", y: 2, type: "q1"}, {name: "zoo", y: 1, type: "q1"}];
 var data2 = [{name: "jon", y: 2, type: "q2"}, {name: "dan", y: 4, type: "q2"}];
@@ -14,7 +14,7 @@ The missing values are thought of to be 0 and results in the following plot:
 * `undefined` and `NaN` values will now be skipped on `Plot.Line` and `Plot.Area`. A gap will be drawn instead:
 ![screen shot 2014-10-02 at 6 21 40 pm](https://cloud.githubusercontent.com/assets/1440449/4500867/241bc4ac-4a9c-11e4-9b1d-7b6b87b72053.png)
 * Add functionality to limit `iterativeDelayAnimation` by setting `maxTotalDuration`.
-* Missing values in data for stacked bars are now officially supported.  For this example data,
+* Missing values in data for stacked bars are now officially supported.  Also, unsorted values are also now supported.  For this example data,
 ```
 var data1 = [{name: "jon", y: 1, type: "q1"}, {name: "dan", y: 2, type: "q1"}, {name: "zoo", y: 1, type: "q1"}];
 var data2 = [{name: "jon", y: 2, type: "q2"}, {name: "dan", y: 4, type: "q2"}];
