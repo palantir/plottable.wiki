@@ -1,6 +1,15 @@
 # 0.32.0
 ### Features
 * Added the ability to set `Axis.Category` tick label angle. This changes the orientation of the Category Axis tick labels to be horizontal(0°), vertical-left (-90°), or vertical-right (90°). Note that this feature is not yet fully supported, and currently only expected to produce good results for 4-digit strings, e.g. "2001" and "2014". Otherwise, use at your own risk.
+* Missing values in data for clustered bars are now officially supported.  For this example data,
+```
+var data1 = [{name: "jon", y: 1, type: "q1"}, {name: "dan", y: 2, type: "q1"}, {name: "zoo", y: 1, type: "q1"}];
+var data2 = [{name: "jon", y: 2, type: "q2"}, {name: "dan", y: 4, type: "q2"}];
+var data3 = [{name: "dan", y: 15, type: "q3"}, {name: "zoo", y: 15, type: "q3"}];
+return [data1, data2, data3];
+```
+The missing values are thought of to be 0 and results in the following plot:
+![screen shot 2014-09-30 at 4 21 11 pm](https://cloud.githubusercontent.com/assets/1448299/4500491/653c6864-4a93-11e4-8886-ff61c76955c1.png)
 
 ### Bugfixes
 
