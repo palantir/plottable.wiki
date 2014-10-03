@@ -30,5 +30,6 @@ The missing values are thought of to be 0 and results in the following plot:
 ### API Breaks
 * `Label.orient` no longer accepts `vertical-right/vertical-left`. Accepted values are `horizontal/left/right`.
 * `Animator.IterativeDelay.iterativeDelay` has been changed to  `Animator.IterativeDelay.maxIterativeDelay`.The actual iteration delay is now calculated by following formula: `min(maxIterativeDelay(), max(maxTotalDuration() - duration(), 0) / <number of iterations>)`
+* Because of #897, one cannot project on "x" for stacked plots after adding a dataset.  This project should be done before until #897 is resolved.
 
 #### Typescript-only API Breaks
