@@ -14,6 +14,15 @@ The missing values are thought of to be 0 and results in the following plot:
 * `undefined` and `NaN` values will now be skipped on `Plot.Line` and `Plot.Area`. A gap will be drawn instead:
 ![screen shot 2014-10-02 at 6 21 40 pm](https://cloud.githubusercontent.com/assets/1440449/4500867/241bc4ac-4a9c-11e4-9b1d-7b6b87b72053.png)
 * Add functionality to limit `iterativeDelayAnimation` by setting `maxTotalDuration`.
+* Missing values in data for stacked bars are now officially supported.  For this example data,
+```
+var data1 = [{name: "jon", y: 1, type: "q1"}, {name: "dan", y: 2, type: "q1"}, {name: "zoo", y: 1, type: "q1"}];
+var data2 = [{name: "jon", y: 2, type: "q2"}, {name: "dan", y: 4, type: "q2"}];
+var data3 = [{name: "dan", y: 15, type: "q3"}, {name: "zoo", y: 15, type: "q3"}];
+return [data1, data2, data3];
+```
+The missing values are thought of to be 0 and results in the following plot:
+![screen shot 2014-10-03 at 11 08 06 am](https://cloud.githubusercontent.com/assets/1448299/4510227/3f704e6c-4b28-11e4-8e0c-428d71dfd7a2.png)
 
 ### Bugfixes
 
