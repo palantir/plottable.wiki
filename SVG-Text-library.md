@@ -2,10 +2,10 @@ This page is dedicated for upcoming library for text manipulation on SVG.
 
 # API:
 * `TextMeasurerBuilder` - singleton, which is responsible for generating measurer for specific selection
-** `getTextMeasurer(selection: d3.selection)`
+  * `getTextMeasurer(selection: d3.selection)`
 * `TextMeasurer` - measurer for specific `d3.selection`
-** dynamic `textDirection`
-** dynamic `maxLines`
+  * dynamic `textDirection`
+  * dynamic `maxLines`
 
 # Feature requests:
 * multi-line wrapping text with ellipsis
