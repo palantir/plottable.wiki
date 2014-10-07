@@ -1,4 +1,4 @@
-This page is dedicated for upcoming library for text manipulation on SVG - tesvig.js. 
+This page is dedicated for upcoming library for text manipulation on SVG - texvig.js. 
 
 # API:
 * `TextMeasurerBuilder` - singleton, which is responsible for generating measurer for specific selection
