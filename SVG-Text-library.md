@@ -1,11 +1,12 @@
 This page is dedicated for upcoming library for text manipulation on SVG - texvig.js. 
 
 # API:
-* `TextMeasurerBuilder` - singleton, which is responsible for generating measurer for specific selection
-  * `getTextMeasurer(selection: d3.selection)`
-* `TextMeasurer` - measurer for specific `d3.selection`
+* `TextWriter` - measurer and writer for specific `d3.selection`
   * dynamic `textDirection`
   * dynamic `maxLines`
+  * dynamic `measureType` - `measureByCharacter/measureByEntireString`
+  * dynamic way of handling whitespaces - `withoutChange/asOneSpace`
+  * dynamic `useCache`
 
 # Feature requests:
 * multi-line wrapping text with ellipsis
