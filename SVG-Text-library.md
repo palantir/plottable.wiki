@@ -1,12 +1,17 @@
 This page is dedicated for upcoming library for text manipulation on SVG - texvig.js. 
 
 # API:
-* `TextWriter` - measurer and writer for specific `d3.selection`
+* `TextWriter` - writer for specific `d3.selection`
   * dynamic `textDirection`
   * dynamic `maxLines`
+* `TextMeasurer` - measurer for specific `d3.selection` or general one
   * dynamic `measureType` - `measureByCharacter/measureByEntireString`
   * dynamic way of handling whitespaces - `withoutChange/asOneSpace`
-  * dynamic `useCache`
+  * `applyCssClass(cl: string)` - applying specific css class for corresponding `d3.selection`
+  * `removeCssClass(cl: string)` - removing if exists specific css class from `d3.selection`
+  * `calculateDimension(text: string): Dimensions
+* `CacheTextMeasurer extends TextMeasurer` 
+  * cache dimension of each character
 
 # Feature requests:
 * multi-line wrapping text with ellipsis
