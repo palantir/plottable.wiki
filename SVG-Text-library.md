@@ -22,4 +22,11 @@ This page is dedicated for upcoming library for text manipulation on SVG - texvi
 # Dependencies:
 * d3.js 
 
+# Existing libraries:
+* [svg.textwap.js](https://github.com/atomcat1978/svg.textwap.js) - This is a plugin for the `svg.js` library to do a best possible wrap on the `SVG.Text` element's specified width.
+* [d3-measure-text](https://github.com/jprichardson/d3-measure-text) - A JavaScript component on top of `d3.js` to measure the the width and height of SVG text.
+* [svg.textflow.js](https://github.com/NightPhoenix/svg.textflow.js) - A plugin for the svgjs.com library to create auto-wrapping text flow elements in svg.
+* [d3textwrap](https://github.com/vijithassar/d3textwrap) - Painless cross-browser line wrapping for text passages in SVG projects built with D3.js
+
+# Miscellaneous:
 Following [bugs](https://github.com/palantir/plottable/labels/Text) needs to be resolved with library.
