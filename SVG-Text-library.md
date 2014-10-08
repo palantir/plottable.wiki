@@ -21,3 +21,5 @@ This page is dedicated for upcoming library for text manipulation on SVG - texvi
 
 # Dependencies:
 * d3.js 
+
+Following [bugs](https://github.com/palantir/plottable/labels/Text) needs to be resolved with library.
