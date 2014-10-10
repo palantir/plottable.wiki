@@ -30,3 +30,48 @@ Additionally, we have altered the `plottable.d.ts` typing file published so as t
 
 
 ## Typescript-only API Breaks
+The `Plottable.Abstract` module was removed. Class renames are as follows:
+* `Plottable.Abstract.Scale`              -> `Plottable.Scale.AbstractScale`
+* `Plottable.Abstract.QuantitativeScale`  -> `Plottable.Scale.AbstractQuantitative`
+* `Plottable.Abstract.Component`          -> `Plottable.Component.AbstractComponent`
+* `Plottable.Abstract.ComponentContainer` -> `Plottable.Component.AbstractComponentContainer`
+* `Plottable.Abstract.Axis`               -> `Plottable.Axis.AbstractAxis`
+* `Plottable.Abstract.Plot`               -> `Plottable.Plot.AbstractPlot`
+* `Plottable.Abstract.XYPlot`             -> `Plottable.Plot.AbstractXYPlot`
+* `Plottable.Abstract.BarPlot`            -> `Plottable.Plot.AbstractBarPlot`
+* `Plottable.Abstract.Stacked`            -> `Plottable.Plot.AbstractStacked`
+* `Plottable.Abstract.Drawer`             -> `Plottable.Drawer.AbstractDrawer`
+* `Plottable.Abstract.Dispatcher`         -> `Plottable.Dispatcher.AbstractDispatcher`
+* `Plottable.Abstract.Interaction`        -> `Plottable.Interaction.AbstractInteraction`
+
+We stopped prefixing interfaces with the letter `I`. Interface renames are as follows:
+* `IAppliedAccessor` -> `AppliedAccessor`
+* `IAttributeToProjector` -> `AttributeToProjector`
+* `IBroadcasterCallback` -> `BroadcasterCallback`
+* `IDataset` -> DatasetInterface
+* `IExtent` -> `Extent`
+* `IKeyEventListenerCallback` -> `KeyEventListenerCallback`
+* `IListenable` -> `Listenable`
+* `IMetadata` -> `Metadata`
+* `IPlotAnimator` -> `PlotAnimator`
+* `IPlotAnimatorMap` -> `PlotAnimatorMap`
+* `IRenderPolicy` -> `RenderPolicy`
+* `IWrappedText` -> `WrappedText`
+
+* `_IAccessor` -> `Accessor`
+* `_IProjector` -> `Projector`
+* `_ISpaceRequest` -> `SpaceRequest`
+* `_IPixelArea` -> `PixelArea`
+* `_ITimeInterval` -> `TimeInterval`
+
+Additionally, we fixed the typing information on some `Animator` return values, so that they now correctly return `D3.Transition.Transition` or `any` instead of `D3.Selection`. See https://github.com/palantir/plottable/pull/1104/ for more details.
+
+## Upgrade Instructions
+The typing breaks consist solely of renames and should be very easy to resolve. The actual API breaks will take a little more work to resolve but should still be very straightforward. Every use of a `Plot.Scatter`, `Plot.Line`, `Plot.Area`, `Plot.Grid`, `Plot.HorizontalBar`, or `Plot.VerticalBar` must be converted. 
+* Their constructors have all changed; they no longer take data as the first argument. For example, the signature for `Plot.Scatter` has changed from `Plot.Scatter(data, xScale, yScale)` to `Plot.Scatter(xScale, yScale)`. 
+* The `Plot.dataset` method no longer exists for setting or retrieving the dataset.
+* `Plot.addDataset()` must be used to add data to the plot. 
+Other than that, everything should be the same. If your plots do not render and you see `Error: XYPlots require an xScale and a yScale` printed to the console, then that means that for at least one of your plots you have forgotten to remove the first `dataset` argument. 
+
+## Future planned API breaks
+* We are planning to deprecate `Plot.HorizontalBar` and `Plot.VerticalBar` in favor of `Plot.Bar` where the constructor will allow you to set the orientation.
