@@ -30,7 +30,7 @@ Additionally, we have altered the `plottable.d.ts` typing file published so as t
 
 
 ## Typescript-only API Breaks
-The `Plottable.Abstract` module was removed. Class renames are as follows:
+The `Plottable.Abstract` module was removed. Classes have been renamed as follows:
 * `Plottable.Abstract.Scale`              -> `Plottable.Scale.AbstractScale`
 * `Plottable.Abstract.QuantitativeScale`  -> `Plottable.Scale.AbstractQuantitative`
 * `Plottable.Abstract.Component`          -> `Plottable.Component.AbstractComponent`
@@ -44,7 +44,9 @@ The `Plottable.Abstract` module was removed. Class renames are as follows:
 * `Plottable.Abstract.Dispatcher`         -> `Plottable.Dispatcher.AbstractDispatcher`
 * `Plottable.Abstract.Interaction`        -> `Plottable.Interaction.AbstractInteraction`
 
-We stopped prefixing interfaces with the letter `I`. Interface renames are as follows:
+Since all `Plots` are now `NewStylePlots`, we have removed the redundant `NewStylePlot` class. `NewStyleBarPlot` was also removed.
+
+We stopped prefixing interfaces with the letter `I`. Interfaces have been renamed as follows:
 * `IAppliedAccessor` -> `AppliedAccessor`
 * `IAttributeToProjector` -> `AttributeToProjector`
 * `IBroadcasterCallback` -> `BroadcasterCallback`
@@ -62,8 +64,6 @@ We stopped prefixing interfaces with the letter `I`. Interface renames are as fo
 * `_ISpaceRequest` -> `SpaceRequest`
 * `_IPixelArea` -> `PixelArea`
 * `_ITimeInterval` -> `TimeInterval`
-
-Since all `Plots` are now `NewStylePlots`, we have removed the redundant `NewStylePlot` class. `NewStyleBarPlot` was also removed.
 
 Additionally, we fixed the typing information on some `Animator` return values, so that they now correctly return `D3.Transition.Transition` or `any` instead of `D3.Selection`. See https://github.com/palantir/plottable/pull/1104/ for more details.
 
