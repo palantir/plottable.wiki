@@ -57,12 +57,13 @@ We stopped prefixing interfaces with the letter `I`. Interface renames are as fo
 * `IPlotAnimatorMap` -> `PlotAnimatorMap`
 * `IRenderPolicy` -> `RenderPolicy`
 * `IWrappedText` -> `WrappedText`
-
 * `_IAccessor` -> `Accessor`
 * `_IProjector` -> `Projector`
 * `_ISpaceRequest` -> `SpaceRequest`
 * `_IPixelArea` -> `PixelArea`
 * `_ITimeInterval` -> `TimeInterval`
+
+Since all `Plots` are now `NewStylePlots`, we have removed the redundant `NewStylePlot` class. `NewStyleBarPlot` was also removed.
 
 Additionally, we fixed the typing information on some `Animator` return values, so that they now correctly return `D3.Transition.Transition` or `any` instead of `D3.Selection`. See https://github.com/palantir/plottable/pull/1104/ for more details.
 
