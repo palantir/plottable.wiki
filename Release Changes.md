@@ -2,14 +2,14 @@
 
 This release contains two major API changes. First, all Plots have been converted over to the `NewStylePlot` API that we unveiled in [version 0.25.0](https://github.com/palantir/plottable/releases/tag/v0.25.0) with `StackedBar` and `ClusteredBar` plots. This will significantly increase API consistency, and make it easier for us to develop new features in the future. Also, we have removed the `Plottable.Abstract` module, instead moving all abstract classes to the appropriate module for their functionality. Thus, for example, `Plottable.Abstract.Axis` was renamed to `Plottable.Axis.AbstractAxis`. This will only affect Typescript consumers, who should see more sensible autocomplete information, and contributors, who will find a better-organized module system. For full details on the API breaks, as well as advice on how to upgrade, see the API Breaks section of the release notes. 
 
-### Features
+## Features
 * Stacked Bars now animate as all rectangles in a single bar animating upward at the same time instead of how it was previously where each rectangle would animate and then stagger.
 
-### Bugfixes
+## Bugfixes
 
 
-### API Breaks
-# Conversion to `NewStylePlot` API:
+## API Breaks
+### Conversion to `NewStylePlot` API:
 `Plot.Scatter`, `Plot.Line`, `Plot.Area`, `Plot.Grid`, `Plot.HorizontalBar`, and `Plot.VerticalBar` were all converted to the `NewStylePlot` API. Thus, instead of taking a dataset in the constructor, datasets may now be added via the `Plot.addDataset` call. Here is a re-cap for how the new, consistent `Plot` API works.
 
 * `Plot.addDataset(key: string, dataArray: any[]): Plot` Add a data to the plot, registered with given key. The data is automatically converted into a `Plottable.Dataset`.
