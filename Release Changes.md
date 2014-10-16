@@ -12,7 +12,10 @@ interface TickGenerator<D> {
   }
 ```
 ## Bugfixes
-
+* On StackedPlots, one can expect the stacking to happen if project was called after addDataset.
+* On StackedAreaPlots, the y-accessor is now not ignored when plotting.
+* On StackedPlots, any string data is coerced to numbers when plotting and stacking.
+* On StackedPlots, stacking a 0-length dataset (from adding and then removing all datasets) no longer causes an error.
 
 ## API Breaks
 
