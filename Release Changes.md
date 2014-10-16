@@ -4,7 +4,13 @@ Fixed a bug that occasionally caused left-aligned category axes to be shifted to
 # 0.34.0
 
 ## Features
-
+* provide an API endpoint for retrieving original ticks from `D3.scale` - `getDefaultTicks()`
+* provide an API endpoint to provide custom tick generator for `Scale.AbstractQuantitative` - `tickGenerator(generator: TickGenerator)` where:
+```
+interface TickGenerator<D> {
+    (scale: Plottable.Scale.AbstractQuantitative<D>): D[]
+  }
+```
 ## Bugfixes
 
 
