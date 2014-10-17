@@ -18,6 +18,7 @@ interface TickGenerator<D> {
 * On StackedPlots, stacking a 0-length dataset (from adding and then removing all datasets) no longer causes an error.
 
 ## API Breaks
+We removed some unused interfaces here (https://github.com/palantir/plottable/pull/1211). In the unlikely case that you were referencing an obscure, unused interface within Plottable, this may constitute a minor API break. Just remove references to the outdated interface to fix. 
 
 ## Upgrade Instructions
 
