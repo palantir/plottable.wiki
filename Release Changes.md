@@ -1,15 +1,26 @@
-# 0.33.1
-## Bugfixes
-Fixed a bug that occasionally caused left-aligned category axes to be shifted too far to the left, resulting in their overlapping other components or falling off the edge of the SVG.
 # 0.34.0
 
 ## Features
-* provide an API endpoint for retrieving original ticks from `D3.scale` - `getDefaultTicks()`
-* provide an API endpoint to provide custom tick generator for `Scale.AbstractQuantitative` - `tickGenerator(generator: TickGenerator)` where:
+* Add in `Interaction.Hover`, which works with `Plot.Scatter`, `Plot.ClusteredBar`, `Plot.VerticalBar`, and `Plot.`(`Vertical`/`Horizontal`)`Bar`. `Interaction.Hover` takes two callbacks:
+ - `onHoverOver((hoverData: HoverData) => any)`: Called when the user mouses over new elements; is passed the `HoverData` associated with elements the user *has just hovered over*.
+ - `onHoverOut(callback: (hoverData: HoverData) => any)`: Called when the user mouses out of elements; is passed the `HoverData` associated with elements the user *is no longer hovering over*.
+
+`HoverData` is an object containing the data and D3 Selection associated with items that were hovered over or out:
+```Typescript
+  export interface HoverData {
+    data: any[];
+    selection: D3.Selection;
+  }
+```
+
+You can call `hoverInteraction.getCurrentHoverData()` to retrieve the `HoverData` associated with all elements the user is hovering over.
+
+* Provide an API endpoint for retrieving original ticks from `D3.scale` - `getDefaultTicks()`
+* Provide an API endpoint to provide custom tick generator for `Scale.AbstractQuantitative` - `tickGenerator(generator: TickGenerator)` where:
 ```
 interface TickGenerator<D> {
-    (scale: Plottable.Scale.AbstractQuantitative<D>): D[]
-  }
+  (scale: Plottable.Scale.AbstractQuantitative<D>): D[]
+}
 ```
 ## Bugfixes
 * On StackedPlots, one can expect the stacking to happen if project was called after addDataset.
