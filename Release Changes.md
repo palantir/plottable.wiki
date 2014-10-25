@@ -16,6 +16,11 @@ Hover interactivity has been added as `Interaction.Hover`, which works with `Plo
 
 You can call `hoverInteraction.getCurrentHoverData()` to retrieve the `HoverData` associated with all elements the user is hovering over.
 
+### Static Labels on Bar Plots
+<image>
+Bar plots can now display static labels showing the bar values. Call `BarPlot.barLabelsEnabled(true)` to enable them. Similar to `Axis.Numeric`, you can supply a `Formatter` to control the displayed value using `barLabelFormatter(formatter: Formatter)`
+
+The label color is automatically chosen for readability against the bar's color.
 ### Custom Tick Generators
 You can now set custom tick generation logic on Quantitative scales using `tickGenerator(generator: TickGenerator)`. A `TickGenerator` is a function that produces tick values for a quantitative scale:
  ```Typescript
@@ -27,7 +32,7 @@ The `TickGenerators` module includes a function `intervalTickGenerator(interval:
 In the event that you wish to merely filter the original set of generated ticks, you can call `scale.getDefaultTicks()`.
 
 ### Default Bar Alignment
-For bar plots, bars are now defaulted to be centered on top of the tick instead of to the right.
+By default, bars backed by Numeric scales now center on top of their value.
 
 ## Bugfixes
 * On StackedPlots, one can expect the stacking to happen if project was called after addDataset.
@@ -41,5 +46,6 @@ We removed some unused interfaces here (https://github.com/palantir/plottable/pu
 We moved logic from `Animator.ItertiveDelay` to `Animator.Base` and removed `Animator.ItertiveDelay`.
 
 ## Upgrade Instructions
+* If you want the previous bar alignment, call `barPlot.barAlign("left")` or `barPlot.barAlign("top")`.
 
 ## Future Changes
