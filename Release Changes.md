@@ -32,7 +32,7 @@ The `TickGenerators` module includes a function `intervalTickGenerator(interval:
 In the event that you wish to merely filter the original set of generated ticks, you can call `scale.getDefaultTicks()`.
 
 ### Default Bar Alignment
-By default, bars backed by Numeric scales now center on top of their value.
+By default, bars backed by Quantitative scales now center on top of their value.
 
 ## Bugfixes
 * On StackedPlots, one can expect the stacking to happen if project was called after addDataset.
@@ -41,11 +41,12 @@ By default, bars backed by Numeric scales now center on top of their value.
 * On StackedPlots, stacking a 0-length dataset no longer causes an error.
 
 ## API Breaks
-We removed some unused interfaces here (https://github.com/palantir/plottable/pull/1211). In the unlikely case that you were referencing an obscure, unused interface within Plottable, this may constitute a minor API break. Just remove references to the outdated interface to fix. 
-
-We moved logic from `Animator.ItertiveDelay` to `Animator.Base` and removed `Animator.ItertiveDelay`.
+ * We removed some unused interfaces here (https://github.com/palantir/plottable/pull/1211). In the unlikely case that you were referencing an obscure, unused interface within Plottable, this may constitute a minor API break. Just remove references to the outdated interface to fix. 
+ * `Animator.ItertiveDelay` has been removed, and its functionality moved to `Animator.Base`.
 
 ## Upgrade Instructions
-* If you want the previous bar alignment, call `barPlot.barAlign("left")` or `barPlot.barAlign("top")`.
+ * If you want the previous bar alignment, call `barPlot.barAlign("left")` or `barPlot.barAlign("top")`.
+ * `Interaction.BarHover` has been deprecated; please use `Interaction.Hover` instead. Note that the hover mode is now set by calling `hoverMode(mode)` on the Bar Plot instead of the `Interaction`.
 
 ## Future Changes
+ * We will be enabling `Interaction.Hover` on `Plot.Line` and `Plot.Area` soon.
