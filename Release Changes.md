@@ -26,6 +26,9 @@ interface TickGenerator<D> {
 The `TickGenerators` module includes a function `intervalTickGenerator(interval: number)`, which will return a `TickGenerator` that generates tick values separated by *interval*.
 In the event that you wish to merely filter the original set of generated ticks, you can call `scale.getDefaultTicks()`.
 
+### Default Bar Alignment
+Bars are now defaulted to be centered on top of the tick instead of to the right.
+
 ## Bugfixes
 * On StackedPlots, one can expect the stacking to happen if project was called after addDataset.
 * On StackedAreaPlots, the y-accessor is now not ignored when plotting.
