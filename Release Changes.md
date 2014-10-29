@@ -1,10 +1,13 @@
 # 0.35.0
 
 ## Features
+* `Interaction.Key` now can listen for multiple keys; use `Interaction.Key.on(keycode, callback)` to assign new callbacks.
 
 ## Bugfixes
 
 ## API Breaks
+* `Interaction.Key`'s constructor no longer takes in a key code.
+* `Interaction.Key.callback()` has been removed in favor of `Interaction.Key.on()`, which allows registration of callbacks to different keys.
 
 ## Upgrade Instructions
 
