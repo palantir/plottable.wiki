@@ -25,5 +25,10 @@
 ## Upgrade Instructions
 * If one was previously relying on the 'onlyShowUnchanged' parameter to only show integer strings on an axis, they should instead use an IntegerTickGenerator on the QuantitativeScale associated with that axis.
 * If one relied on 'StackedBarPlot' extending from 'StackedPlot', change the reliance to be on AbstractBarPlot or just name the variable type StackedBarPlot explicitly.
+* Update all uses of `Interaction.Key` as follows:
+```Typescript
+var kI = new Plottable.Interaction.Key(65).callback(<function>); // OLD VERSION
+var kI = new Plottable.Interaction.Key().on(65, <callback>); // NEW VERSION
+```
 
 ## Future Changes
