@@ -5,6 +5,9 @@
 * baseline getter has been added to the bar plot API, retrieving the baseline data value for the bar plot.
 * `Plottable.Config.SHOW_WARNINGS` flag determines if Plottable warnings should be logged in a console.
 * An 'IntegerTickGenerator' has been added to only return the integers from the default ticks methods on quantitative scales.
+* `automaticallyAdjustYScaleOverVisiblePoints` sets the automatic domain adjustment over visible points for y scale, when x scale domain has been changed. The adjustment is performed immediately after a call. It disables `scale.autoDomain`.
+* `automaticallyAdjustXScaleOverVisiblePoints` same thing as above.
+* `showAllData` adjusts both domains' extents to show all datasets. This call does not override auto domain adjustment behavior over visible points.
 
 ## Bugfixes
 * Points from outside of `Scale.Ordinal`'s domain are not rendered.
