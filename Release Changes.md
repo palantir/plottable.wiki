@@ -4,6 +4,7 @@
 * `Interaction.Key` now can listen for multiple keys; use `Interaction.Key.on(keycode, callback)` to assign new callbacks.
 
 ## Bugfixes
+* Points from outside of `Scale.Ordinal`'s domain are not rendered.
 
 ## API Breaks
 * `Interaction.Key`'s constructor no longer takes in a key code.
