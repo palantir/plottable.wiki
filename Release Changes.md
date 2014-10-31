@@ -14,7 +14,11 @@
 * `Interaction.Key.callback()` has been removed in favor of `Interaction.Key.on()`, which allows registration of callbacks to different keys.
 * The 'onlyShowUnchanged' parameter in various formatters has been removed in favor of using an IntegerTickGenerator on Quantitative Scales.
 
+### Typescript API Breaks
+* 'StackedBarPlot' no longer extends from 'StackedPlot'.  It now extends from 'AbstractBarPlot'.
+
 ## Upgrade Instructions
 * If one was previously relying on the 'onlyShowUnchanged' parameter to only show integer strings on an axis, they should instead use an IntegerTickGenerator on the QuantitativeScale associated with that axis.
+* If one relied on 'StackedBarPlot' extending from 'StackedPlot', change the reliance to be on AbstractBarPlot or just name the variable type StackedBarPlot explicitly.
 
 ## Future Changes
