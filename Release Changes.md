@@ -29,7 +29,7 @@ export interface HoverData {
 ```
 
 ### Default Bar Widths
-Previously, bars on a Bar Plot backed by a non-`Ordinal` scale (or a `Scale.Ordinal` in "points" mode) would have their width default to **0px**. Now, the width will automatically default to the closest spacing between two data points.
+Previously, bars on a Bar Plot backed by a non-`Ordinal` scale (or a `Scale.Ordinal` in "points" mode) would have their width default to **10px**. Now, the width will automatically default to the closest spacing between two data points.
 
 ## Bugfixes
 * Points from outside of `Scale.Ordinal`'s domain are not rendered.
