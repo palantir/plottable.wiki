@@ -1,13 +1,23 @@
 # 0.35.0
 
 ## Features
+### Interaction.Key update
 * `Interaction.Key` now can listen for multiple keys; use `Interaction.Key.on(keycode, callback)` to assign new callbacks.
-* baseline getter has been added to the bar plot API, retrieving the baseline data value for the bar plot.
-* `Plottable.Config.SHOW_WARNINGS` flag determines if Plottable warnings should be logged in a console.
-* An 'IntegerTickGenerator' has been added to only return the integers from the default ticks methods on quantitative scales.
-* `automaticallyAdjustYScaleOverVisiblePoints` sets the automatic domain adjustment over visible points for y scale, when x scale domain has been changed. The adjustment is performed immediately after a call. It disables `scale.autoDomain`.
-* `automaticallyAdjustXScaleOverVisiblePoints` same thing as above.
+
+### Retrieving Baseline Value
+The `.baseline()` method, invoked with no arguments, now returns the baseline value on a Bar Plot.
+
+### Disabling Console Warnings
+Plottable occasionally uses console warnings to alert developers to issues, such as deprecated classes and layout errors. To suppress these errors, set the global value `Plottable.Config.SHOW_WARNINGS` to **false**.
+
+## IntegerTickGenerator
+An 'IntegerTickGenerator' has been added to only return the integers from the default ticks methods on quantitative scales.
+
+### Automated domain controls
+* By calling `automaticallyAdjustYScaleOverVisiblePoints(true)` on a Plot, the Y scale's domain will automatically be adjusted to show only points visible on the X scale's domain. The adjustment is performed immediately after a call. It disables `scale.autoDomain`.
+* `automaticallyAdjustXScaleOverVisiblePoints(true)` instead adjusts the X scale in response to changes in the Y scale.
 * `showAllData` adjusts both domains' extents to show all datasets. This call does not override auto domain adjustment behavior over visible points.
+
 * `HoverData` now includes a list of pixel positions corresponding to hovered-over elements.
 * Bars that reside on top of an axis that is not bound to an ordinal scale with rangeType set to 'bands' now come with a default bar width.  For quantitative scales, the width is some percentage of the closest distance between any two points.  For ordinal scales in 'points' mode, the width is a percentage of the inner/outer padding between bars
 
