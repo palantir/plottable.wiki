@@ -18,7 +18,10 @@ An 'IntegerTickGenerator' has been added to only return the integers from the de
 * `automaticallyAdjustXScaleOverVisiblePoints(true)` instead adjusts the X scale in response to changes in the Y scale.
 * `showAllData` adjusts both domains' extents to show all datasets. This call does not override auto domain adjustment behavior over visible points.
 
+### Pixel information included in HoverData
 * `HoverData` now includes a list of pixel positions corresponding to hovered-over elements.
+
+### Default Bar Widths
 * Bars that reside on top of an axis that is not bound to an ordinal scale with rangeType set to 'bands' now come with a default bar width.  For quantitative scales, the width is some percentage of the closest distance between any two points.  For ordinal scales in 'points' mode, the width is a percentage of the inner/outer padding between bars
 
 ## Bugfixes
