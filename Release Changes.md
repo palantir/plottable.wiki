@@ -11,7 +11,7 @@ The `.baseline()` method, invoked with no arguments, now returns the baseline va
 Plottable occasionally uses console warnings to alert developers to issues, such as deprecated classes and layout errors. To suppress these errors, set the global value `Plottable.Config.SHOW_WARNINGS` to **false**.
 
 ### IntegerTickGenerator
-An 'IntegerTickGenerator' has been added to only return the integers from the default ticks methods on quantitative scales.
+`Plottable.Formatter.integerTickGenerator()` will produce a formatter that only returns integers.
 
 ### Automated domain controls
 * By calling `automaticallyAdjustYScaleOverVisiblePoints(true)` on a Plot, the Y scale's domain will automatically be adjusted to show only points visible on the X scale's domain. The adjustment is performed immediately after a call. It disables `scale.autoDomain`.
@@ -22,7 +22,7 @@ An 'IntegerTickGenerator' has been added to only return the integers from the de
 * `HoverData` now includes a list of pixel positions corresponding to hovered-over elements.
 
 ### Default Bar Widths
-* Bars that reside on top of an axis that is not bound to an ordinal scale with rangeType set to 'bands' now come with a default bar width.  For quantitative scales, the width is some percentage of the closest distance between any two points.  For ordinal scales in 'points' mode, the width is a percentage of the inner/outer padding between bars
+Previously, bars on a Bar Plot backed by a non-`Ordinal` scale (or a `Scale.Ordinal` in "points" mode) would have their width default to **0px**. Now, the width will automatically default to the closest spacing between two data points.
 
 ## Bugfixes
 * Points from outside of `Scale.Ordinal`'s domain are not rendered.
