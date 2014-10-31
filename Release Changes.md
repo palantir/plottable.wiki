@@ -3,6 +3,7 @@
 ## Features
 * `Interaction.Key` now can listen for multiple keys; use `Interaction.Key.on(keycode, callback)` to assign new callbacks.
 * baseline getter has been added to the bar plot API, retrieving the baseline data value for the bar plot.
+* `Plottable.Config.SHOW_WARNINGS` flag determines if Plottable warnings should be logged in a console.
 
 ## Bugfixes
 * Points from outside of `Scale.Ordinal`'s domain are not rendered.
