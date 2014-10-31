@@ -33,7 +33,7 @@ An 'IntegerTickGenerator' has been added to only return the integers from the de
 * The 'onlyShowUnchanged' parameter in various formatters has been removed in favor of using an IntegerTickGenerator on Quantitative Scales.
 
 ### Typescript API Breaks
-* 'StackedBarPlot' no longer extends from 'StackedPlot'.  It now extends from 'AbstractBarPlot'.
+* `StackedBarPlot` now extends `AbstractBarPlot` instead of `StackedPlot`.
 
 ## Upgrade Instructions
 * Update all uses of `Interaction.Key` as follows:
