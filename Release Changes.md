@@ -8,6 +8,7 @@
 * `automaticallyAdjustYScaleOverVisiblePoints` sets the automatic domain adjustment over visible points for y scale, when x scale domain has been changed. The adjustment is performed immediately after a call. It disables `scale.autoDomain`.
 * `automaticallyAdjustXScaleOverVisiblePoints` same thing as above.
 * `showAllData` adjusts both domains' extents to show all datasets. This call does not override auto domain adjustment behavior over visible points.
+* `HoverData` now includes a list of pixel positions corresponding to hovered-over elements.
 
 ## Bugfixes
 * Points from outside of `Scale.Ordinal`'s domain are not rendered.
