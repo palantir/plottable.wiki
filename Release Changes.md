@@ -19,7 +19,14 @@ Plottable occasionally uses console warnings to alert developers to issues, such
 * `showAllData` adjusts both domains' extents to show all datasets. This call does not override auto domain adjustment behavior over visible points.
 
 ### Pixel information included in HoverData
-* `HoverData` now includes a list of pixel positions corresponding to hovered-over elements.
+`HoverData` now includes a list of pixel positions corresponding to hovered-over elements:
+```Typescript
+export interface HoverData {
+  data: any[];
+  pixelPositions: Point[];
+  selection: D3.Selection;
+}
+```
 
 ### Default Bar Widths
 Previously, bars on a Bar Plot backed by a non-`Ordinal` scale (or a `Scale.Ordinal` in "points" mode) would have their width default to **0px**. Now, the width will automatically default to the closest spacing between two data points.
