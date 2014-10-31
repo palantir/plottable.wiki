@@ -4,6 +4,7 @@
 * `Interaction.Key` now can listen for multiple keys; use `Interaction.Key.on(keycode, callback)` to assign new callbacks.
 * baseline getter has been added to the bar plot API, retrieving the baseline data value for the bar plot.
 * `Plottable.Config.SHOW_WARNINGS` flag determines if Plottable warnings should be logged in a console.
+* An 'IntegerTickGenerator' has been added to only return the integers from the default ticks methods on quantitative scales.
 
 ## Bugfixes
 * Points from outside of `Scale.Ordinal`'s domain are not rendered.
@@ -14,5 +15,6 @@
 * The 'onlyShowUnchanged' parameter in various formatters has been removed in favor of using an IntegerTickGenerator on Quantitative Scales.
 
 ## Upgrade Instructions
+* If one was previously relying on the 'onlyShowUnchanged' parameter to only show integer strings on an axis, they should instead use an IntegerTickGenerator on the QuantitativeScale associated with that axis.
 
 ## Future Changes
