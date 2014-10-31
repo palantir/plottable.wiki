@@ -44,7 +44,7 @@ xAxis.formatter(Plottable.Formatters.fixed(0, false)); // only shows integers
 ```
 becomes
 ```Javascript
-xScale.tickGenerator(Plottable.TickGenerators.intervaltickGenerator(1));
+xScale.tickGenerator(Plottable.TickGenerators.integerTickGenerator());
 ```
 * If one relied on 'StackedBarPlot' extending from 'StackedPlot', change the reliance to be on AbstractBarPlot or just name the variable type StackedBarPlot explicitly.
 
