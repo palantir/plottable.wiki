@@ -11,6 +11,7 @@
 ## API Breaks
 * `Interaction.Key`'s constructor no longer takes in a key code.
 * `Interaction.Key.callback()` has been removed in favor of `Interaction.Key.on()`, which allows registration of callbacks to different keys.
+* The 'onlyShowUnchanged' parameter in various formatters has been removed in favor of using an IntegerTickGenerator on Quantitative Scales.
 
 ## Upgrade Instructions
 
