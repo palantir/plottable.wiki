@@ -2,7 +2,7 @@
 
 ## Features
 ### Interaction.Key update
-* `Interaction.Key` now can listen for multiple keys; use `Interaction.Key.on(keycode, callback)` to assign new callbacks.
+`Interaction.Key` now can listen for multiple keys. Use `Interaction.Key.on(keycode, callback)` to assign a new callback to be called when the key corresponding to *keycode* is pressed.
 
 ### Retrieving Baseline Value
 The `.baseline()` method, invoked with no arguments, now returns the baseline value on a Bar Plot.
@@ -10,7 +10,7 @@ The `.baseline()` method, invoked with no arguments, now returns the baseline va
 ### Disabling Console Warnings
 Plottable occasionally uses console warnings to alert developers to issues, such as deprecated classes and layout errors. To suppress these errors, set the global value `Plottable.Config.SHOW_WARNINGS` to **false**.
 
-## IntegerTickGenerator
+### IntegerTickGenerator
 An 'IntegerTickGenerator' has been added to only return the integers from the default ticks methods on quantitative scales.
 
 ### Automated domain controls
