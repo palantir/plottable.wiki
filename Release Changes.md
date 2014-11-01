@@ -11,7 +11,7 @@ The `.baseline()` method, invoked with no arguments, now returns the baseline va
 Plottable occasionally uses console warnings to alert developers to issues, such as deprecated classes and layout errors. To suppress these errors, set the global value `Plottable.Config.SHOW_WARNINGS` to **false**.
 
 ### IntegerTickGenerator
-`Plottable.Formatter.integerTickGenerator()` will produce a formatter that only returns integers.
+`Plottable.TickGenerators.integerTickGenerator()` will produce a formatter that only returns integers.
 
 ### Automated domain controls
 * By calling `automaticallyAdjustYScaleOverVisiblePoints(true)` on a Plot, the Y scale's domain will automatically be adjusted to show only points visible on the X scale's domain. The adjustment is performed immediately after a call. It disables `scale.autoDomain`.
