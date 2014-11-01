@@ -56,6 +56,6 @@ becomes
 ```Javascript
 xScale.tickGenerator(Plottable.TickGenerators.integerTickGenerator());
 ```
-* If one relied on 'StackedBarPlot' extending from 'StackedPlot', change the reliance to be on AbstractBarPlot or just name the variable type StackedBarPlot explicitly.
+* `StackedBarPlot` is no longer a `StackedPlot`; Typescript references should be updated accordingly.
 
 ## Future Changes
