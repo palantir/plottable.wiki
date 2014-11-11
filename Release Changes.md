@@ -6,6 +6,8 @@
 Label Padding
 
 Ordinal Scale Reverse
+XY-Plots that utilize an Ordinal Scale for the Y-Axis now are flipped so that labels are read top to bottom rather than bottom to top.  Below is an example where the left picture is before and the right is after this feature change:
+![screen shot 2014-11-06 at 3 17 42 pm](https://cloud.githubusercontent.com/assets/1448299/4945769/298d61d6-660b-11e4-8b18-3b7b17903e5a.png)
 
 Color CSS
 
