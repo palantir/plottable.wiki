@@ -4,6 +4,7 @@
 `Interaction.Hover` has been enabled for `Plot.Line` and `Plot.Area`. The algorithm returns the closest point within a close range of the cursor. As `Line`s and `Area`s feature one DOM element for all the data (as opposed to one DOM element per datum, like in `Plot.Scatter`), a `<circle class="hover-target">` selection will be returned as part of the `HoverData`; this circle will be centered on the hovered-over point.
 
 ###Label Padding
+A `padding()` API has been added to Labels that allow the user to get and set the padding on a Label.  Padding is the amount of pixels surrounding the text for the label.  This can help resolve issues where a Label is crushed between two other components and a padding is desired so the text is not as crushed.
 
 ###Ordinal Scale Reverse
 XY-Plots that utilize an Ordinal Scale for the Y-Axis now are flipped so that labels are read top to bottom rather than bottom to top.  Below is an example where the left picture is before and the right is after this feature change:
