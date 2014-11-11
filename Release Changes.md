@@ -7,8 +7,11 @@
 You can now use `Label.padding(padAmount)` to the set the padding on a `Label`. Padding is the amount of pixels of blank space surrounding the text for the `Label`, which can help in separating the `Label` from adjacent `Component`s.
 
 ###Ordinal Scale Reverse
-`Plot`s that utilize a `Scale.Ordinal` for the Y-Axis now are flipped so that labels are read top-to-bottom rather than bottom-to-top:
-![screen shot 2014-11-06 at 3 17 42 pm](https://cloud.githubusercontent.com/assets/1448299/4945769/298d61d6-660b-11e4-8b18-3b7b17903e5a.png)
+`Plot`s that utilize a `Scale.Ordinal` for the Y-Axis now are flipped so that labels are read top-to-bottom rather than bottom-to-top. Before:
+![screen shot 2014-10-13 at 12 42 18 pm](https://cloud.githubusercontent.com/assets/1440449/4619204/8621f53a-5312-11e4-8482-1ea5ec576e0a.png)
+Now:
+![screen shot 2014-11-10 at 7 35 43 pm](https://cloud.githubusercontent.com/assets/1440449/4988018/d12a94ce-6910-11e4-8fc1-96b112e8108c.png)
+
 
 ###Color CSS
 The default color scale now computes its range from CSS.  Using CSS classes 'plottable-colors-{{k}}' where k is the corresponding color starting from 0, the color scale will use the background-color attribute to compute its range of colors until it finds the first class that returns a transparent background-color attribute.  Because of this change, one can override the corresponding plottable-colors classes to have these colors be transferred to the default ColorScale colors.
