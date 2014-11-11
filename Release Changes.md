@@ -1,6 +1,7 @@
 # 0.36.0
 
 ## Features
+###Interaction.Hover for Line and Area plots
 `Interaction.Hover` has been enabled for `Plot.Line` and `Plot.Area`. The algorithm returns the closest point within a close range of the cursor. As `Line`s and `Area`s feature one DOM element for all the data (as opposed to one DOM element per datum, like in `Plot.Scatter`), a `<circle class="hover-target">` selection will be returned as part of the `HoverData`; this circle will be centered on the hovered-over point.
 
 ###Label Padding
@@ -14,17 +15,23 @@ Now:
 
 
 ###Color CSS
-The default color scale now computes its range from CSS.  Using CSS classes 'plottable-colors-{{k}}' where k is the corresponding color starting from 0, the color scale will use the background-color attribute to compute its range of colors until it finds the first class that returns a transparent background-color attribute.  Because of this change, one can override the corresponding plottable-colors classes to have these colors be transferred to the default ColorScale colors.
-
-In accordance with this change, plots that have default starting colors now use the first color in the default Color Scale's range rather than Plottable.Core.Colors.INDIGO.
-
-Please note that the color computation is done when a Color Scale is instantiated, meaning that if the relevant CSS attribute is updated dynamically, the Color Scale will need to be regenerated to pick up the attribute change.
+It is now possible to initialize the default colors used in `Scale.Color` through CSS. For example:
+```CSS
+.plottable-colors-0 {
+  background-color: #ABCDEF;
+}
+```
+will set the first Plottable color to `#ABCDEF` instead of `Plottable.Core.Colors.INDIGO` (the current default). The class `plottable-colors-{{k}}` can be used to set the `k+1`th color to the value specified in `background-color`.
+**IMPORTANT**: The colors are read from CSS at the time the `Scale.Color` is instantiated, meaning that further changes to the CSS classes will not be registered unless the `Scale.Color` is regenerated.
 
 ## Bugfixes
 
 ## API Breaks
 
 ### Typescript API Breaks
+
+## Other notes
+The extra `plottable-dev.d.ts` file has been removed.
 
 ## Upgrade Instructions
 
