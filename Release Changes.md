@@ -22,6 +22,7 @@ It is now possible to initialize the default colors used in `Scale.Color` throug
 }
 ```
 will set the first Plottable color to `#ABCDEF` instead of `Plottable.Core.Colors.INDIGO` (the current default). The class `plottable-colors-{{k}}` can be used to set the `k+1`th color to the value specified in `background-color`.
+
 **IMPORTANT**: The colors are read from CSS at the time the `Scale.Color` is instantiated, meaning that further changes to the CSS classes will not be registered unless the `Scale.Color` is regenerated.
 
 ## Bugfixes
