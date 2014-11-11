@@ -15,6 +15,8 @@ The default color scale now computes its range from CSS.  Using CSS classes 'plo
 
 In accordance with this change, plots that have default starting colors now use the first color in the default Color Scale's range rather than Plottable.Core.Colors.INDIGO.
 
+Please note that the color computation is done when a Color Scale is instantiated, meaning that if the relevant CSS attribute is updated dynamically, the Color Scale will need to be regenerated to pick up the attribute change.
+
 ## Bugfixes
 
 ## API Breaks
