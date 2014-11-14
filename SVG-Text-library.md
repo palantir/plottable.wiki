@@ -1,4 +1,6 @@
-This page is dedicated for upcoming library for text manipulation on SVG - texvig.js. 
+This page is dedicated for upcoming library for text manipulation on SVG - texvig.js.
+
+### Update: You can see project [here](https://github.com/endrjuskr/svg-typewriter).
 
 # API:
 * `TextWriter` - writer for specific `d3.selection`
