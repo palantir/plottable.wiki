@@ -18,7 +18,8 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
       .addDataset(dataset)
       .project("fill", function (d, i, u, m) { return m.datasetKey; }, colorScale);
 ```
-* Expose API endpoint to customize Time Axis intervals.
+
+### Time Axis Intervals
      * Time Axis interval configuration is defined by `Axis.TimeAxisConfiguration`.
      * Each axis configuration supports up to two `Axis.TimeAxisTierConfiguration `.
      * Tier configuration says how axis should generate ticks and how format corresponding labels.
