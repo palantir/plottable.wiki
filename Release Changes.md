@@ -24,6 +24,28 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
 ![screen shot 2014-11-17 at 4 51 25 pm](https://cloud.githubusercontent.com/assets/2611549/5080817/795a4c20-6e7a-11e4-8ccc-2142b08ecc78.png)
 
 ### Time Axis Intervals
+We've been meaning for a while to provide more control over the ticks on the multi-tiered `Axis.Time`.
+
+`axisConfigurations()` can be used to get or set the current configurations of the axis. Currently, a `TimeAxisConfiguration` consists of an array of `TimeAxisTierConfiguration`s, one for each tier of the Axis:
+```Typescript
+interface TimeAxisConfiguration {
+  tierConfigurations: TimeAxisTierConfiguration[];
+}
+```
+Currently, up to two tiers are supported. A `TimeAxisTierConfiguration` consists of an *interval* (a time unit), a *step* (the number of units), and a *formatter*:
+```Typescript
+interface TimeAxisTierConfiguration {
+  interval: D3.Time.Interval;
+  step: number;
+  formatter: Formatter;
+};
+```
+For example, the following `TimeAxisTierConfiguration`:
+```Typescript
+{interval: d3.time.hour, step: 3, formatter: Formatters.time("%I %p")}
+```
+will produce a tier with ticks every three hours, formatted as 12-hour time: 12 AM, 3AM, 6AM, etc.
+
 * Time Axis interval configuration is defined by `Axis.TimeAxisConfiguration`.
 * Each axis configuration supports up to two `Axis.TimeAxisTierConfiguration `.
 * Tier configuration says how axis should generate ticks and how format corresponding labels.
