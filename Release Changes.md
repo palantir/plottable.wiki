@@ -14,6 +14,13 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
       .addDataset(dataset)
       .project("fill", function (d, i, u, m) { return m.datasetKey; }, colorScale);
 ```
+* Expose API endpoint to customize Time Axis intervals.
+     * Time Axis interval configuration is defined by `Axis.TimeAxisConfiguration`.
+     * Each axis configuration supports up to two `Axis.TimeAxisTierConfiguration `.
+     * Tier configuration says how axis should generate ticks and how format corresponding labels.
+     * User provides array of available `Axis.TimeAxisConfiguration` and axis will iterate through that collection and will try to find first configuration, which tier configurations' fits allocated width for single label.
+     * Due to performance axis does not check every generated labels if it fits. This might cause hiding particular labels and corresponding marks.
+     * To better understand how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks)
 
 ## Bugfixes
 * dataset metadata is passed correctly, so color scenario can be achieved by:
