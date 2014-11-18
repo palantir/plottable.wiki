@@ -1,6 +1,7 @@
 # v0.37.0
 
 ## Features
+* getAllBars() has been implemented for AbstractBarPlots.  When called, getAllBars() will return a D3.Selection that contains all the bars in that particular plot.  This may be useful when one wants to affect all the bars at once through an interaction.
 
 ## Bugfixes
 BarHoverInteraction no longer exists.
