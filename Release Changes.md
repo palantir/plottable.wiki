@@ -15,6 +15,14 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
 ```
 
 ## Bugfixes
+* dataset metadata is passed correctly, so color scenario can be achieved by:
+![screen shot 2014-11-17 at 5 00 58 pm](https://cloud.githubusercontent.com/assets/2611549/5080917/14a97dc6-6e7c-11e4-9d7c-dab12314e9da.png)
+```
+var dataset = new Plottable.Dataset(data, { color: red } );
+var plot = new Plottable.Plot.Scatter(xScale, yScale)
+      .addDataset(dataset)
+      .project("fill", function (d, i, u, m) { return u.color; });
+```
 
 ## API Breaks
 BarHoverInteraction has been removed, as per the warning in v0.34.0's release notes.
