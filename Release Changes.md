@@ -2,8 +2,9 @@
 
 ## Features
 ### Bar Selection
-* `getBars()` has been added to Bar Plots. The function takes in x and y pixel values or extents (`{min: number, max: number}) and returns a `D3.Selection` consisting of any bars under the point/line/area. Unlike `selectBar()`, the bars will not receive the `selected` class.
+* `getBars()` has been added to Bar Plots. The function takes in x and y pixel values or extents (`{min: number, max: number}`) and returns a `D3.Selection` consisting of any bars under the point/line/area. Unlike `selectBar()`, the bars will not receive the `selected` class.
 * `getAllBars()` has been added to Bar Plots.  When called, `getAllBars()` will return a `D3.Selection` that contains all the bars in that plot.
+
 These two methods should make it easier to write `Interaction` callbacks.
 
 ### Plot Metadata
