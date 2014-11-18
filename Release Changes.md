@@ -1,7 +1,7 @@
 # v0.37.0
 
 ## Features
-* 'selectBar()' has been renamed and reimagined into 'getBars()'.  'getBar()' will return the same bar as the one returned by the original 'selectBar()', however the selected class will not be applied/disapplied.
+* 'selectBar()' has been renamed and reimagined into 'getBars()'.  'getBars()' will return the same bar as the one returned by the original 'selectBar()', however the selected class will not be applied/disapplied.
 * `getAllBars()` has been implemented for AbstractBarPlots.  When called, `getAllBars()` will return a `D3.Selection` that contains all the bars in that particular plot.  This may be useful when one wants to affect all the bars at once through an interaction.
 * Introduce plot metadata, which makes easier application different color per dataset in plot:
 ![screen shot 2014-11-17 at 4 51 25 pm](https://cloud.githubusercontent.com/assets/2611549/5080817/795a4c20-6e7a-11e4-8ccc-2142b08ecc78.png)
