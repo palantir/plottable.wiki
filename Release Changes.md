@@ -2,6 +2,17 @@
 
 ## Features
 * `getAllBars()` has been implemented for AbstractBarPlots.  When called, `getAllBars()` will return a `D3.Selection` that contains all the bars in that particular plot.  This may be useful when one wants to affect all the bars at once through an interaction.
+* Introduce plot metadata, which enables easily apply different color per dataset in plot:
+![screen shot 2014-11-17 at 4 51 25 pm](https://cloud.githubusercontent.com/assets/2611549/5080817/795a4c20-6e7a-11e4-8ccc-2142b08ecc78.png)
+
+Can be achieved in few lines of code:
+```
+var colorScale = new Plottable.Scale.Color("Category20b");
+var dataset = new Plottable.Dataset(data);
+var plot = new Plottable.Plot.Scatter(xScale, yScale)
+      .addDataset(dataset)
+      .project("fill", function (d, i, u, m) { return m.datasetKey; }, colorScale);
+```
 
 ## Bugfixes
 
