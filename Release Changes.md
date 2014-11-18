@@ -32,7 +32,7 @@ interface TimeAxisConfiguration {
   tierConfigurations: TimeAxisTierConfiguration[];
 }
 ```
-Currently, up to two tiers are supported. A `TimeAxisTierConfiguration` consists of an *interval* (a time unit), a *step* (the number of units), and a *formatter*:
+Currently, up to two tiers are supported. A `TimeAxisTierConfiguration` specifies how the Axis should generate ticks and how to format the corresponding labels. A `TimeAxisTierConfiguration` consists of an *interval* (a time unit), a *step* (the number of units), and a *formatter*:
 ```Typescript
 interface TimeAxisTierConfiguration {
   interval: D3.Time.Interval;
@@ -44,14 +44,11 @@ For example, the following `TimeAxisTierConfiguration`:
 ```Typescript
 {interval: d3.time.hour, step: 3, formatter: Formatters.time("%I %p")}
 ```
-will produce a tier with ticks every three hours, formatted as 12-hour time: 12 AM, 3AM, 6AM, etc.
+will produce a tier with ticks every three hours, formatted as 12-hour time: 12 AM, 3AM, 6AM, etc. For more on built-in formatting, see https://github.com/mbostock/d3/wiki/Time-Formatting#format.
 
-* Time Axis interval configuration is defined by `Axis.TimeAxisConfiguration`.
-* Each axis configuration supports up to two `Axis.TimeAxisTierConfiguration `.
-* Tier configuration says how axis should generate ticks and how format corresponding labels.
-* User provides array of available `Axis.TimeAxisConfiguration` and axis will iterate through that collection and will try to find first configuration, which tier configurations' fits allocated width for single label.
-* Due to performance axis does not check every generated labels if it fits. This might cause hiding particular labels and corresponding marks.
-* To better understand how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks)
+Given an array of `TimeAxisConfiguration`s, the `Axis.Time` will iterate through the array to find the first `TimeAxisConfiguration` until it finds one where the first generated tick will fit. It will then draw using that configuration, hiding any tick labels that do not fit.
+
+For more on how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks)
 
 ## Bugfixes
 * dataset metadata is passed correctly, so color scenario can be achieved by:
