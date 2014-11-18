@@ -26,7 +26,7 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
 
 ## API Breaks
 * BarHoverInteraction has been removed, as per the warning in v0.34.0's release notes.
-* Formatters.time() -> Formatters.multiTime()
+* `Formatters.time()` -> `Formatters.multiTime()`
 
 ### Typescript API Breaks
 
