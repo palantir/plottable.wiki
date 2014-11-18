@@ -24,12 +24,12 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
 ![screen shot 2014-11-17 at 4 51 25 pm](https://cloud.githubusercontent.com/assets/2611549/5080817/795a4c20-6e7a-11e4-8ccc-2142b08ecc78.png)
 
 ### Time Axis Intervals
-     * Time Axis interval configuration is defined by `Axis.TimeAxisConfiguration`.
-     * Each axis configuration supports up to two `Axis.TimeAxisTierConfiguration `.
-     * Tier configuration says how axis should generate ticks and how format corresponding labels.
-     * User provides array of available `Axis.TimeAxisConfiguration` and axis will iterate through that collection and will try to find first configuration, which tier configurations' fits allocated width for single label.
-     * Due to performance axis does not check every generated labels if it fits. This might cause hiding particular labels and corresponding marks.
-     * To better understand how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks)
+* Time Axis interval configuration is defined by `Axis.TimeAxisConfiguration`.
+* Each axis configuration supports up to two `Axis.TimeAxisTierConfiguration `.
+* Tier configuration says how axis should generate ticks and how format corresponding labels.
+* User provides array of available `Axis.TimeAxisConfiguration` and axis will iterate through that collection and will try to find first configuration, which tier configurations' fits allocated width for single label.
+* Due to performance axis does not check every generated labels if it fits. This might cause hiding particular labels and corresponding marks.
+* To better understand how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks)
 
 ## Bugfixes
 * dataset metadata is passed correctly, so color scenario can be achieved by:
