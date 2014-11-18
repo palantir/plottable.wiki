@@ -44,43 +44,45 @@ For example, the following `TimeAxisTierConfiguration`:
 ```Typescript
 {interval: d3.time.hour, step: 3, formatter: Formatters.time("%I %p")}
 ```
-will produce a tier with ticks every three hours, formatted as 12-hour time: 12 AM, 3AM, 6AM, etc. For more on built-in formatting, see https://github.com/mbostock/d3/wiki/Time-Formatting#format.
+will produce a tier with ticks every three hours, formatted as 12-hour time: 12 AM, 3AM, 6AM, etc.
 
 Given an array of `TimeAxisConfiguration`s, the `Axis.Time` will iterate through the array to find the first `TimeAxisConfiguration` until it finds one where the first generated tick will fit. It will then draw using that configuration, hiding any tick labels that do not fit.
 
-For more on how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks)
+For more on how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks).
 
 ## Bugfixes
-* dataset metadata is passed correctly, so color scenario can be achieved by:
-![screen shot 2014-11-17 at 5 00 58 pm](https://cloud.githubusercontent.com/assets/2611549/5080917/14a97dc6-6e7c-11e4-9d7c-dab12314e9da.png)
-```
+* `Dataset` metadata is now correctly passed to accessors (see "Plot Metadata", above). Thus, an alternative way of coloring a series in a plot is:
+```Javascript
 var dataset = new Plottable.Dataset(data, { color: red } );
 var plot = new Plottable.Plot.Scatter(xScale, yScale)
       .addDataset(dataset)
       .project("fill", function (d, i, u, m) { return u.color; });
 ```
+![screen shot 2014-11-17 at 5 00 58 pm](https://cloud.githubusercontent.com/assets/2611549/5080917/14a97dc6-6e7c-11e4-9d7c-dab12314e9da.png)
 
 ## API Breaks
 * BarHoverInteraction has been removed, as per the warning in v0.34.0's release notes.
-* `Formatters.time()` -> `Formatters.multiTime()`
-* 'selectBar()' has been removed from AbstractBarPlot and has been restructured into 'getBars()'.
+* `Formatters.time()` has been moved to `Formatters.multiTime()`. `Formatters.time()` now pipes through to `d3.time.format`. For more on specifiers, please see https://github.com/mbostock/d3/wiki/Time-Formatting#format.
+* 'selectBar()' has been removed from `AbstractBarPlot` and has been restructured into 'getBars()'.
 
 ### Typescript API Breaks
 
 ## Other notes
 
 ## Upgrade Instructions
-If you were using BarHoverInteraction, you should instead attach a HoverInteraction onto an AbstractBarPlot like so:
-```
+If you were using `Interaction.BarHover`, you should instead attach an `Interaction.Hover` onto an Bar Plot like so:
+```Javascript
 var hoverInteraction = new Plottable.Interaction.Hover();
-barPlot.registerInteraction(hoverInteraction);
 hoverInteraction.onHoverOver(hoverOverCallback);
 hoverInteraction.onHoverOut(hoverOutCallback);
+barPlot.hoverMode("point"); // or "line"; "point" by default
+barPlot.registerInteraction(hoverInteraction);
 ```
-* The old 'selectBar()' behavior can be replicated by using the new 'getBars()' API and then applying the selected class as appropriate like so:
+* Replace all previous uses of `Formatters.time()` with `Formatters.multiTime()`.
+* The old behavior of 'selectBar()' can be replicated by using the new 'getBars()' API and then applying the `selected` class as appropriate:
 ```
-var barToSelect = barPlot.getBar(args);
-barToSelect.classed("selected", true/false);
+var barToSelect = barPlot.getBars(x, y);
+barToSelect.classed("selected", true);
 ```
 
 ## Future Changes
