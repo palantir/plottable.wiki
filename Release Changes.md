@@ -51,6 +51,8 @@ Given an array of `TimeAxisConfiguration`s, the `Axis.Time` will iterate through
 For more on how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks).
 
 ### Resizable DragBoxes
+* Boxes created using Plottable.Interaction.DragBox() now can be resized!
+
 
 ## Bugfixes
 * `Dataset` metadata is now correctly passed to accessors (see "Plot Metadata", above). Thus, an alternative way of coloring a series in a plot is:
@@ -68,7 +70,6 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
 * 'selectBar()' has been removed from `AbstractBarPlot` and has been restructured into 'getBars()'.
 
 ### Typescript API Breaks
-* Boxes created using Plottable.Interaction.DragBox() now can be resized!
 
 ## Other notes
 We're bringing back release songs.
