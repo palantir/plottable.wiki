@@ -68,6 +68,7 @@ var plot = new Plottable.Plot.Scatter(xScale, yScale)
 ### Typescript API Breaks
 
 ## Other notes
+We're bringing back release songs.
 
 ## Upgrade Instructions
 If you were using `Interaction.BarHover`, you should instead attach an `Interaction.Hover` onto an Bar Plot like so:
