@@ -51,7 +51,7 @@ Given an array of `TimeAxisConfiguration`s, the `Axis.Time` will iterate through
 For more on how ticks are generated please refer to [D3 Time Scales](https://github.com/mbostock/d3/wiki/Time-Scales#ticks).
 
 ### Resizable DragBoxes
-* Boxes created using Plottable.Interaction.DragBox() now can be resized!
+* `resizeEnabled` has been added to drag box interactions. When set to true, boxes created using now can be resized by dragging the sides or the corners of the box
 
 
 ## Bugfixes
