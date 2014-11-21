@@ -6,14 +6,20 @@
 ## Bugfixes
 
 ## API Breaks
+* Default accessors have been removed.  For xyPlots, there used to be the default accessors "x" and "y" that will key into your data to plot onto the "x" and "y" aspects respectively.  This hurt us architecturally as these accessors can easily return us invalid / undefined data, meaning we don't good knowledge about when the accessors are ready.  Also, we don't think these defaults are even necessarily correct defaults.  Ultimately we decided to remove the defaults so that we can deal with the easier problem of "are the accessors set?" rather than "are the valid accessors set?". The same can be said for piePlots and the "value" accessor.
 
 ### Typescript API Breaks
 
 ## Other notes
 
 ## Upgrade Instructions
+* In the usual case, you would be using the accessor as aligned to your data, but if you were using the default accessors for xyPlots, then you will need to make these 2 calls above the renderTo step:
+```
+plot.project("x", "x", xScale);
+plot.project("y", "y", yScale);
+```
 
 ## Future Changes
-
+* We are planning to lighten up the plot constructors by having them take 0 arguments.  The xScale and yScale arguments to the plot are essentially redundant since they will be applied during the relevant project calls, meaning that the constructor arguments are not too useful.
 
 ### Release Song
