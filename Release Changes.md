@@ -7,6 +7,7 @@
 
 ## API Breaks
 * Default accessors have been removed.  For xyPlots, there used to be the default accessors "x" and "y" that will key into your data to plot onto the "x" and "y" aspects respectively.  This hurt us architecturally as these accessors can easily return us invalid / undefined data, meaning we don't good knowledge about when the accessors are ready.  Also, we don't think these defaults are even necessarily correct defaults.  Ultimately we decided to remove the defaults so that we can deal with the easier problem of "are the accessors set?" rather than "are the valid accessors set?". The same can be said for piePlots and the "value" accessor.
+* The deselectAll() function has been removed from AbstractBarPlots.  The function's intention was to remove the 'selected' class from all bars in the plot, but it has been removed for the same reason that selectBar has been removed.  The idea of deselectAll can be drawn from getAllBars().
 
 ### Typescript API Breaks
 
@@ -21,6 +22,10 @@ plot.project("y", "y", yScale);
 * For piePlots, as the default "value" accessor has been removed, if you were using the default accessor, please add the line:
 ```
 plot.project("value", "value");
+```
+* If you were using deselectAll(), please replace with the following line:
+```
+barPlot.getAllBars().attr("selected", false);
 ```
 
 ## Future Changes
