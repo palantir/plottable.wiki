@@ -1,7 +1,7 @@
 # v0.38.0
 
 ## Features
-
+* StackedArea plots now have HoverInteraction enabled.
 
 ## Bugfixes
 
@@ -10,6 +10,7 @@
 * The deselectAll() function has been removed from AbstractBarPlots.  The function's intention was to remove the 'selected' class from all bars in the plot, but it has been removed for the same reason that selectBar has been removed.  The idea of deselectAll can be drawn from getAllBars().
 
 ### Typescript API Breaks
+* StackedArea plot no longer extends from Stacked plot instead extending from Area plot.
 
 ## Other notes
 * After discussion, we have decided to place an underscore before any unexposed variables (protected / private).  This is to warn the user that they should not be using any underscored functions or variables when using the library, and that using such can be prone to behavior that you may not expect / refactors on our end that can break your code silently.  Please use such variables/functions with extreme caution.
