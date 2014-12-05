@@ -12,6 +12,7 @@
 ### Typescript API Breaks
 
 ## Other notes
+* After discussion, we have decided to place an underscore before any unexposed variables (protected / private).  This is to warn the user that they should not be using any underscored functions or variables when using the library, and that using such can be prone to behavior that you may not expect / refactors on our end that can break your code silently.  Please use such variables/functions with extreme caution.
 
 ## Upgrade Instructions
 * In the usual case, you would be using the accessor as aligned to your data, but if you were using the default accessors for xyPlots, then you will need to make these 2 calls above the renderTo step:
