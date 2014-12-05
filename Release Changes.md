@@ -27,7 +27,7 @@ plot.project("value", "value");
 ```
 * If you were using deselectAll(), please replace with the following line:
 ```
-barPlot.getAllBars().attr("selected", false);
+barPlot.getAllBars().classed("selected", false);
 ```
 
 ## Future Changes
