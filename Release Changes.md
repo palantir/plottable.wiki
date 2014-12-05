@@ -34,3 +34,25 @@ barPlot.getAllBars().attr("selected", false);
 * We are planning to lighten up the plot constructors by having them take 0 arguments.  The xScale and yScale arguments to the plot are essentially redundant since they will be applied during the relevant project calls, meaning that the constructor arguments are not too useful.
 
 ### Release Song
+
+
+***
+
+# v0.39.0
+
+## Features
+* The foreground, background, and hitBox containers have been exposed through getters on components.  This is to hopefully ease users if they wanted to create their own custom interactions.
+
+## Bugfixes
+
+## API Breaks
+
+### Typescript API Breaks
+
+## Other notes
+
+## Upgrade Instructions
+
+## Future Changes
+
+### Release Song
