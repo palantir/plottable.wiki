@@ -46,3 +46,4 @@ barPlot.getAllBars().classed("selected", false);
 * [**@endrjuskr**](https://github.com/endrjuskr) has been working on a [library for manipulating SVG text](https://github.com/endrjuskr/svg-typewriter). We are looking to start using this library in Plottable, which should improve the behavior of text in `Axis`, `Legend`, and other places within Plottable.
 
 ### Release Song
+[*Katamari on the Rocks*](https://www.youtube.com/watch?v=ekOqgknkVN4)
