@@ -6,7 +6,9 @@
   * Crosshairs 
 
 * Description of Addons as Plottable sees fit
-UI enhancements that can be built to further assist in visualization of user-specified data on top of default Plottable components. The idea behind addons came about because too many knobs were being added as a part of the default. Depending on specific situations, addons can be created and utilized, and this way, Plottable can remain as a simple, flexible and modular chart library. Think of Plottable as a soldier. It is up to you what you want to equip him/her using the different addons depending on situations.
+
+
+UI enhancements that can be built to further assist in visualization of user-specified data on top of default Plottable components. The idea behind addons came about because too many control knobs were being added as a part of the default. Depending on specific situations, addons can be created and utilized, and this way, Plottable can remain as a simple, flexible and modular chart library. Think of Plottable as a soldier. It is up to you what you want to equip him/her with, using the different addons depending on situations.
 
 * Implementation. (ex. new repro called addons? folder? reference to other people's addons)
 
