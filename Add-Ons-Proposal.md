@@ -1,4 +1,3 @@
-hello my name is Terence and I will become plottable addons
 
 1. Examples of Addons:
 
