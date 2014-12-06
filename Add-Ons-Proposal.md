@@ -12,7 +12,7 @@ UI enhancements that can be built to further assist in visualization of user-spe
 
 * Implementation. 
 
-There will be a new repository for Addons, where users can build and share their own Addons. They can either choose to upload their Addon here or reference their addon repositories.
+There will be a new repository for Addons as it is for Plottable website, where users can build and share their own Addons. They can either choose to merge them to our repository or reference their addon repositories.
 
 * Plottable Endpoints
   * get closest selections/datum inside/to a box/position
