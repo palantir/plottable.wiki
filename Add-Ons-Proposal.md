@@ -14,8 +14,10 @@ UI enhancements that can be built to further assist in visualization of user-spe
 
 There will be a new repository for Addons as it is for Plottable website, where users can build and share their own Addons. They can either choose to merge them to our repository or reference their addon repositories.
 
-* Plottable Endpoints
-  * get closest selections/datum inside/to a box/position
+* Plottable endpoints
+
+To make building add-ons easier `Plottable` will come up with some endpoints to quickly retrieve particular component's properties. Here is a list of proposed endpoints:
+  * `getClosestSelection(position)` - it retrieves selection of specific component, which might have bounded data.
   * get hitbox, foreground, background of component
   * draw stop (attrToProjector _ animator)?
 
