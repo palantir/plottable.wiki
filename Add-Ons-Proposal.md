@@ -6,6 +6,7 @@
   * Crosshairs 
 
 * Description of Addons as Plottable sees fit
+UI enhancements that can be built to further assist in visualization of user-specified data on top of default Plottable components. 
 
 * Implementation. (ex. new repro called addons? folder? reference to other people's addons)
 
