@@ -34,7 +34,7 @@ barPlot.getAllBars().classed("selected", false);
 * We are planning to lighten up the plot constructors by having them take 0 arguments.  The xScale and yScale arguments to the plot are essentially redundant since they will be applied during the relevant project calls, meaning that the constructor arguments are not too useful.
 
 ### Release Song
-[Katamari Damacy Theme Song](https://www.youtube.com/watch?v=jpFFzWPzA2c)
+[Naaa na na na na na naa naaa](https://www.youtube.com/watch?v=jpFFzWPzA2c)
 
 ***
 
