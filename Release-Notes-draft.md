@@ -43,6 +43,6 @@ barPlot.getAllBars().classed("selected", false);
 ## Future Changes
 * We are planning to lighten up the `Plot` constructors by having them no longer take `Scale`s as arguments.  The `xScale` and `yScale` arguments to the `Plot` are essentially redundant since the scales will be applied during the relevant `project()` calls, meaning that the constructor arguments are not particularly useful.
 
-* 
+* [**@endrjuskr**](https://github.com/endrjuskr) has been working on a [library for manipulating SVG text](https://github.com/endrjuskr/svg-typewriter). We are looking to start using this library in Plottable, which should improve the behavior of text in `Axis`, `Legend`, and other places within Plottable.
 
 ### Release Song
