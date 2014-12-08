@@ -36,6 +36,13 @@ export interface AddonAble {
 
 This will help spotting meaningful methods for add-ons developers.
 
+To make more control of draw flow `Plottable` will expose some events, on which user can listen just before and after executed.
+
+List of exposed events:
+* anchor
+* draw
+* remove
+
 * `Gridlines` example with add-on concept
 
   * Implementation
