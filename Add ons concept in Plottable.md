@@ -37,7 +37,8 @@ export interface AddonAble {
 This will help spotting meaningful methods for add-ons developers.
 
 5. `Gridlines` example with add-on concept
-* Implentation:
+  * Implementation
+
 ``` TypeScript
 export class GridAddOn {
     private component: Plottable.Plot.AbstractPlot;
@@ -67,6 +68,8 @@ export class GridAddOn {
   }
 }
 ```
+  * Usage
+ 
 ``` Javascript
 var xScale = new Plottable.Scale.Linear();
 var yScale = new Plottable.Scale.Linear();
