@@ -18,10 +18,23 @@ Exposing simple, consistent API for add-ons and some samples will encourage user
 
 * Plottable endpoints
 
-To make building add-ons easier `Plottable` will come up with some endpoints to quickly retrieve particular component's properties. Here is a list of proposed endpoints:
-  * `getClosestSelection(position)` - it retrieves selection of specific component, which might have bounded data.
-  * get hitbox, foreground, background of component
-  * draw stop (attrToProjector _ animator)?
+To accomplish above statement `Plottable` will come up with some endpoints to quickly retrieve particular component's properties. Here is a list of proposed endpoints:
+  * `hitbox`, `foreground`, `background` - gets three major layers related to component:
+    * access to `foreground`, `background` will allow user easily choose the order of drawing
+  * `getAttributeToProjector` - gets applied (with both metadata) attributeToProjector for each dataset
+  * `getClosestSelection(position)` - retrieves `selection`, which is closest to given position:
+    * each component will come up with default implementation, but user is free to write own algorithm
+    * NOTE: this endpoint seems to be in wrong place, because add-on should implement that.
+
+Those methods might be wrap to interface:
+
+``` TypeScript
+export interface AddonAble {
+ ...
+}
+```
+
+This will help spotting meaningful methods for add-ons developers.
 
 5. Live example
 
