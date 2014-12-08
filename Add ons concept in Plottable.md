@@ -36,15 +36,43 @@ export interface AddonAble {
 
 This will help spotting meaningful methods for add-ons developers.
 
-5. Live example
+5. `Gridlines` example with add-on concept
+* Implentation:
+``` TypeScript
+export class GridAddOn {
+    private component: Plottable.Plot.AbstractPlot;
+    constructor(xScale: Plottable.Scale.Ordinal, yScale: Plottable.Scale.Ordinal, component: Plottable.Plot.AbstractPlot) {
+      (<Plottable.Scale.Ordinal> this._xScale).rangeType("bands", 0, 0);
+      (<Plottable.Scale.Ordinal> this._yScale).rangeType("bands", 0, 0);
+      this.component = component;
+    }
 
+    public draw() {
+      var drawSelection = this.component.background();
+      var datasets = this.component.datasets();
+      var attrToProjector = this.component.getAttributeToProjector();
+      if (datasets.length !== 1) {
+         thrown new Exception("Grid add-on works only with one dataset");
+      }
+      var dataElements = drawSelection.data(datasets[0].data());
+      dataElements.enter().append("rect");
+      var xStep = (<Scale.Ordinal> this._xScale).rangeBand();
+      var yStep = (<Scale.Ordinal> this._yScale).rangeBand();
+      
+      attrToProjector["width"]  = () => xStep;
+      attrToProjector["height"] = () => yStep;
+      dataElements.attr(attrToProjector);
+      dataElements.exit().remove();
+    }
+  }
+}
+```
 ``` Javascript
-var a = new AwesomeAddOn(component)
+var xScale = new Plottable.Scale.Linear();
+var yScale = new Plottable.Scale.Linear();
+var plot = ...
+var grid = new GridAddOn(xScale, yScale, plot);
 ...
-a.draw(svg)
-
-a.draw = function() {
-var v = component.getBackground();
-v.drawSomething();
+grid.draw(svg);
 }
 ```
