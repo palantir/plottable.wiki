@@ -2,6 +2,7 @@
 
 ## Features
 * The foreground, background, and hitBox containers have been exposed through getters on components.  This is to hopefully ease users if they wanted to create their own custom interactions.
+* The id's of Plottable Objects are now exposed through getters.  An id is a unique number given to a Plottable Object upon instantiation.  This may be useful to identify between Plottable Objects in your Plottable code.
 
 ## Bugfixes
 * For scales attached to plots to figure out their domain, an extent calculation on plots is used.  The extent calculation now uses datasetKeysInOrder to keep the extent calculation in accordance with the dataset order instead of using the keys from key2PlotDataset
