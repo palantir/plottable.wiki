@@ -14,6 +14,7 @@
 ### Typescript API Breaks
 
 ## Other notes
+* As Typescript got upgraded to v1.3 a few weeks ago, we have upgraded our compiler to their updated compiler.  This allows us to pick up Typescript's new features, specifically usage of the protected keyword.  The protected keyword is to reduce the scope of certain variables/functions to be only used within a type hierarchy.  After sweeping our codebase, appropriate functions/variables that were public are now made protected.  As a result, our codebase is not back-compatible with the old compiler.
 
 ## Upgrade Instructions
 
