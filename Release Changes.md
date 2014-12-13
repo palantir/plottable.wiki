@@ -8,6 +8,7 @@
 ## Bugfixes
 * For scales attached to plots to figure out their domain, an extent calculation on plots is used.  The extent calculation now uses datasetKeysInOrder to keep the extent calculation in accordance with the dataset order instead of using the keys from key2PlotDataset
 * Components now start off with no defined width / height and will only render if a width / height are set.  This is to prevent bugs that may occur if the component is setup, anchored, but not given space.
+* Components inside a group are aligned within the entire group space.
 
 ## API Breaks
 
