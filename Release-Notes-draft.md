@@ -1,5 +1,8 @@
-## Features
-### Legend upgrades
+Good afternoon,
+
+This release features a number of upgrades to `Legend`, 
+
+## Legend upgrades
 * `HorizontalLegend` and `Legend` have been merged into a single class, `Legend`.
 
 * `Legend` now features a `maxEntriesPerRow(numEntries)` API point. The `Legend` will draw at most *numEntries* entries per row (default 1), although it may draw fewer if the space is constrained. Setting `maxEntriesPerRow(Infinity)` on a `Legend` will replicate the behavior of `HorizontalLegend`.
@@ -19,12 +22,10 @@ function reverseDomain(a, b) {
 }
 ```
 
-### Other features
+## Other features
 * The `foreground`, `background`, and `hitBox` Selections on `Component` can now be retrieved with `foreground()`, `background()`, and `hitBox()`.
 
 * A Plottable object's ID can now be retrieved through the `getID()` API call. The IDs are unique per loading of the Plottable library.
-
-* Bars in ClusteredBar plots are given a default width if they use a points-mode OrdinalScale to determine position or a QuantitativeScale.  Please note that ClusteredBars do not react well on QuantitativeScales
 
 ## API Breaks
 * `HorizontalLegend` has been merged into `Legend`. Please see "Upgrade Instructions" for further details.
@@ -42,8 +43,9 @@ click.callback(function(point) {
   var entry = legend.getEntry(point);
   if (!entry.empty()) {
     // entry is a D3 selection, so apply classes, etc
+    ...
     var data = entry.data()[0]; // retrieve the data
-    // more logic
+    ...
   }
 });
 legend.registerInteraction(click);
@@ -51,3 +53,4 @@ legend.registerInteraction(click);
 * We plan to extend the capabilities of `Interaction.Hover` to `Legend` shortly. For details on a workaround, please contact us.
 
 ### Release Song
+[The Legend of Zelda Main Theme Medley](https://www.youtube.com/watch?v=qkYSuWSPkHI)
