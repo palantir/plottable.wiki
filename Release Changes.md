@@ -4,6 +4,8 @@
 * The foreground, background, and hitBox containers have been exposed through getters on components.  This is to hopefully ease users if they wanted to create their own custom interactions.
 * The id's of Plottable Objects are now exposed through getters.  An id is a unique number given to a Plottable Object upon instantiation.  This may be useful to identify between Plottable Objects in your Plottable code.
 * Bars in ClusteredBar plots are given a default width if they use a points-mode OrdinalScale to determine position or a QuantitativeScale.  Please note that ClusteredBars do not react well on QuantitativeScales
+* `Legend.maxEntriesPerRow` specifies max number for one legend row. To make vertical legend, set this value to 1.
+* `Legend.sortFunction` specifies a comparator to sort entries in legend. It does not change order of underlaying domain.
 
 ## Bugfixes
 * For scales attached to plots to figure out their domain, an extent calculation on plots is used.  The extent calculation now uses datasetKeysInOrder to keep the extent calculation in accordance with the dataset order instead of using the keys from key2PlotDataset
@@ -11,6 +13,7 @@
 * Components inside a group are aligned within the entire group space.
 
 ## API Breaks
+* Functionality of `Legend` and `HorizontalLegend` has been merged to one component `Legend`. By default `Legend` is horizontal.
 
 ### Typescript API Breaks
 
