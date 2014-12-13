@@ -2,9 +2,9 @@
 ### Legend upgrades
 * `HorizontalLegend` and `Legend` have been merged into a single class, `Legend`.
 
-* `Legend` now features a `maxEntriesPerRow(numEntries)` API point. The `Legend` will draw at most *numEntries* entries per row, although it may draw fewer if the space is constrained. Setting `maxEntriesPerRow(Infinity)` on a `Legend` will replicate the behavior of `HorizontalLegend`.
+* `Legend` now features a `maxEntriesPerRow(numEntries)` API point. The `Legend` will draw at most *numEntries* entries per row (default 1), although it may draw fewer if the space is constrained. Setting `maxEntriesPerRow(Infinity)` on a `Legend` will replicate the behavior of `HorizontalLegend`.
 
-* `Legend` also features a `getEntry(<Point>)` method, which can be used to retrieve the `Legend` entry under a given point. This method should be useful in implementing custom `Interaction` behavior on `Legend`.
+* `Legend` also features a `getEntry(<Point>)` method, which can be used to retrieve the `Legend` entry under a given point. This method should be useful in implementing custom `Interaction` behavior on `Legend`; see "API Breaks" and "Upgrade Instructions" for more details.
 
 * The order of entries on a `Legend` can now be set using the `sortFunction()` method, which takes a compareFunction similar to that supplied to [the native `sort` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort). Example comparators:
 ```Javascript
@@ -27,13 +27,27 @@ A Plottable object's ID can now be retrieved through the `getID()` API call. The
 * Bars in ClusteredBar plots are given a default width if they use a points-mode OrdinalScale to determine position or a QuantitativeScale.  Please note that ClusteredBars do not react well on QuantitativeScales
 
 ## API Breaks
+* `HorizontalLegend` has been merged into `Legend`. Please see "Upgrade Instructions" for further details.
+* `Legend` no longer has built-in API points for setting click and hover callbacks. While this structure was convenient, the correct way to build click and hover interactivity is using `Interaction`s, not by attaching the logic to `Legend`. See "Upgrade Instructions" for details on how to do this.
 
-### Typescript API Breaks
-
-## Other notes
+### Typescript Upgrade
+One month ago, Typescript 1.3 [was released](http://blogs.msdn.com/b/typescript/archive/2014/11/12/announcing-typescript-1-3.aspx). We have now upgraded to the 1.3 compiler to take advantage of its new features, in particular the **protected** keyword. We have now changed class fields to the **protected** scope where appropriate. If you are developing on Plottable, please be sure to upgrade to Typescript 1.3.
 
 ## Upgrade Instructions
-
-## Future Changes
+* All references to `HorizontalLegend` should be replaced with `Legend`. You will need to call `maxEntriesPerRow(Infinity)` on the `Legend` to get the behavior of `HorizontalLegend`.
+* As mentioned previously, the built-in click callback API point on Legend has been removed. Click interactivity on Legend can be reconstructed as follows:
+```Javascript
+var click = new Plottable.Interaction.Click();
+click.callback(function(point) {
+  var entry = legend.getEntry(point);
+  if (!entry.empty()) {
+    // entry is a D3 selection, so apply classes, etc
+    var data = entry.data()[0]; // retrieve the data
+    // more logic
+  }
+});
+legend.registerInteraction(click);
+```
+* We plan to extend the capabilities of `Interaction.Hover` to `Legend` shortly. For details on a workaround, please contact us.
 
 ### Release Song
