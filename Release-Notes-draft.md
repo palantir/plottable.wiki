@@ -1,6 +1,6 @@
 Good afternoon,
 
-This release features a number of upgrades to `Legend`, 
+This release features a number of upgrades to `Legend`.
 
 ## Legend upgrades
 * `HorizontalLegend` and `Legend` have been merged into a single class, `Legend`.
