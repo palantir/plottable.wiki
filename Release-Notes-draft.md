@@ -7,7 +7,7 @@ This release features a number of upgrades to `Legend`.
 
 * `Legend` now features a `maxEntriesPerRow(numEntries)` API point. The `Legend` will draw at most *numEntries* entries per row (default 1), although it may draw fewer if the space is constrained. Setting `maxEntriesPerRow(Infinity)` on a `Legend` will replicate the behavior of `HorizontalLegend`.
 
-* `Legend` also features a `getEntry(<Point>)` method, which can be used to retrieve the `Legend` entry under a given point. This method should be useful in implementing custom `Interaction` behavior on `Legend`; see "API Breaks" and "Upgrade Instructions" for more details.
+* `Legend` also features a `getEntry(<Point>)` method, which can be used to retrieve the `Legend` entry under a given point. This method should be useful in implementing custom `Interaction` behavior on `Legend`; see "API-Breaking changes and Upgrade Instructions", below.
 
 * The order of entries on a `Legend` can now be set using the `sortFunction()` method, which takes a compareFunction similar to that supplied to [the native `sort` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort). Example comparators:
 ```Javascript
@@ -27,16 +27,16 @@ function reverseDomain(a, b) {
 
 * A Plottable object's ID can now be retrieved through the `getID()` API call. The IDs are unique per loading of the Plottable library.
 
-## API Breaks
-* `HorizontalLegend` has been merged into `Legend`. Please see "Upgrade Instructions" for further details.
-* `Legend` no longer has built-in API points for setting click and hover callbacks. While this structure was convenient, the correct way to build click and hover interactivity is using `Interaction`s, not by attaching the logic to `Legend`. See "Upgrade Instructions" for details on how to do this.
+## Bugfixes
+* `Component`s in a `Group` now respect the alignments set using `xAlign()` and `yAlign()` ([#1255](https://github.com/palantir/plottable/issues/1255)).
+* `automaticallyAdjustXScaleOverVisiblePoints` and `automaticallyAdjustYScaleOverVisiblePoints` now work on `Plot.StackedBar` and `Plot.StackedArea`.
 
-### Typescript Upgrade
+## Typescript Upgrade
 One month ago, Typescript 1.3 [was released](http://blogs.msdn.com/b/typescript/archive/2014/11/12/announcing-typescript-1-3.aspx). We have now upgraded to the 1.3 compiler to take advantage of its new features, in particular the **protected** keyword. We have now changed class fields to the **protected** scope where appropriate. If you are developing on Plottable, please be sure to upgrade to Typescript 1.3.
 
-## Upgrade Instructions
-* All references to `HorizontalLegend` should be replaced with `Legend`. You will need to call `maxEntriesPerRow(Infinity)` on the `Legend` to get the behavior of `HorizontalLegend`.
-* As mentioned previously, the built-in click callback API point on Legend has been removed. Click interactivity on Legend can be reconstructed as follows:
+## API-Breaking changes and Upgrade Instructions
+* `HorizontalLegend` has been merged into `Legend`. All uses of `HorizontalLegend` should be replaced with `Legend`. You will need to call `maxEntriesPerRow(Infinity)` on the `Legend` to get the behavior of `HorizontalLegend`.
+* `Legend` no longer has built-in API points for setting click and hover callbacks. While this structure was convenient, the correct way to build click and hover interactivity is using `Interaction`s, not by attaching the logic to `Legend`. Click interactivity on Legend can be reconstructed as follows:
 ```Javascript
 var click = new Plottable.Interaction.Click();
 click.callback(function(point) {
