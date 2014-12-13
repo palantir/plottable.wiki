@@ -22,7 +22,7 @@ function reverseDomain(a, b) {
 ### Other features
 * The `foreground`, `background`, and `hitBox` Selections on `Component` can now be retrieved with `foreground()`, `background()`, and `hitBox()`.
 
-A Plottable object's ID can now be retrieved through the `getID()` API call. The IDs are unique per loading of the Plottable library.
+* A Plottable object's ID can now be retrieved through the `getID()` API call. The IDs are unique per loading of the Plottable library.
 
 * Bars in ClusteredBar plots are given a default width if they use a points-mode OrdinalScale to determine position or a QuantitativeScale.  Please note that ClusteredBars do not react well on QuantitativeScales
 
