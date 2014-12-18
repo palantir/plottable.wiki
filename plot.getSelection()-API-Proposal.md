@@ -5,3 +5,40 @@ However, as time went on, we have found that this restricts the user if they wan
 We want to steer in the direction of getBars so that creating interaction logic within the codebase and from the user perspective gets significantly easier.
 
 Below is a list of API endpoints that we may want to expose.
+
+* BarPlot
+ * getAllBars - already exposed
+ * getBars - already exposed
+ * getBarsForDataset - This is hidden away in our codebase but not exposed.  Seems useful
+ * getAllBarsForDataset - Essentially getAllBars pertaining to a specific dataset.
+* AreaPlot
+ * getAllAreas - Same semantics as getAllBars
+ * getClosestPoint - Hidden away and not exposed.
+ * getClosestPointForDataset
+ * getAllPoints - We only expose a single HoverTarget but there may be use in having a target per data point?
+ * getAllPointsForDataset - Same conditions as above
+ * getAreas - Same semantics as getBars
+ * getAreasForDataset
+* LinePlot
+ * getAllLines
+ * getAllPoints - Same criterion as AreaPlot's getAllPoints
+ * getAllPointsForDataset - Same as above
+ * getClosestPoint - Same as AreaPlot
+ * getClosestPointForDataset
+ * getLines
+ * getLinesForDataset
+* ClusteredBarPlot
+ * getClusters
+* StackedBarPlot
+ * getStacks
+* StackedAreaPlot
+ * getStacks
+* PiePlot
+ * getAllSectors
+ * getPie
+ * getSectors
+* ScatterPlot
+ * getAllPoints
+ * getAllPointsForDataset
+ * getPoints
+ * getPointsForDataset
