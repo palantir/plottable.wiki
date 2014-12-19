@@ -10,6 +10,7 @@
 ### Typescript API Breaks
 
 ## Other notes
+* After the merge of Plot.HorizontalBar and Plot.VerticalBar, barAlignment for BarPlots now only use "left", "center", "right" as the alignment choices regardless of the Bar plot orientation.  VerticalBar plot and HorizontalBar plot have been unaffected but they have been deprecated.
 
 ## Upgrade Instructions
 
