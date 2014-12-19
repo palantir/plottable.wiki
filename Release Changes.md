@@ -4,7 +4,7 @@
 * `Plot.HorizontalBar` and `Plot.VerticalBar` have been merged into a single class `Plot.Bar`.  In order to choose between the two, an additional parameter has been added to the `Plot.Bar` constructor specifying if the `Plot.Bar` should be vertical (default true):
 ```Typescript
 /**
- * Constructs a BarPlot.
+ * Constructs a Bar plot.
  *
  * @constructor
  * @param {Scale} xScale The x scale to use.
