@@ -25,7 +25,7 @@ The classes `Plot.Horizontal` and `Plot.Vertical` have been deprecated.
 `Plot.AbstractBar` has been renamed to `Plot.Bar`.
 
 ## Other notes
-* After the merge of Plot.HorizontalBar and Plot.VerticalBar, barAlignment for BarPlots now only use "left", "center", "right" as the alignment choices regardless of the Bar plot orientation.  VerticalBar plot and HorizontalBar plot have been unaffected but they have been deprecated.
+Aside from the now-deprecated `Plot.HorizontalBar`, the `barAlignment()` method on Bar Plots now only accepts `"left"`, `"center"`, and `"right"` as alignment choices, regardless of if the `Plot` is vertical or horizontal.
 
 ## Upgrade Instructions
 
