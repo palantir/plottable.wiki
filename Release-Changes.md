@@ -1,17 +1,17 @@
-# v0.41.0
+# v0.41.1
 
 ## Features
 
 
 ## Bugfixes
-* Scales on stacked plots now update correctly when `Dataset`s are updated.
+* Color Scales fixed to retain the behavior of allow color names as part of the range.
 
 ## API Breaks
-* `Plot.VerticalBar` and `Plot.HorizontalBar` have been removed from the codebase, as warned in the release notes for v0.40.0. Please use `Plot.Bar` from this point forward.
 
 ### Typescript API Breaks
 
 ## Other notes
+* As of this release, Plottable is now using Typescript 1.4, which introduces union types, amongst other things.  Details can be found here: http://blogs.msdn.com/b/typescript/archive/2015/01/16/announcing-typescript-1-4.aspx
 
 ## Upgrade Instructions
 
