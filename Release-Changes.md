@@ -6,20 +6,20 @@
 ```Typescript
 constructor(interpolatedColorScale: Scale.InterpolatedColor, orientation?: string, formatter?: Formatter);
 ```
-The `InterpolatedColorLegend` supports three orientations: "horizontal" (shown above), "left", and "right":
+The `InterpolatedColorLegend` supports three orientations: "horizontal" (default, shown above), "left", and "right":
 <left / right>
 
 It also accepts a `Formatter` (the same kind passed to an `Axis`), which can be used to format the labels:
 <formatter>
 
 ### getAllSelections()
-The getAllSelections() API has been introduced on plots.  In our effort to be more flexible especially for more customizable interactions, we have introduced a new API call that will allow users to retrieve all of the plot D3 selections from a given plot.  The selections gotten is specific to the plot: the rectangles on a bar plot, the circles on a scatter plot, etc.  Note that the return type is a D3 Selection.  We feel that in order for users to have flexibility, we should let D3/Javascript define the bounds of what users can do.
+The `getAllSelections()` method has been added to `Plot`s. This method retrieves the DOM nodes associated with a `Plot`'s visualization as a `D3.Selection`: on a `Plot.Line`, it will retrieve the `<path>` elements, on a `Plot.Scatter` it will retrieve the `<circle>`s, etc. This API point should open up more possibilities for dynamic styling and interactivity.
 
 ## Bugfixes
-* Pie plots now throw warnings in the console when you attempt to populate them with negative data values ([1505](https://github.com/palantir/plottable/issues/1505))
+* `Plot.Pie` now displays warnings in the console when if populated with negative data values ([1505](https://github.com/palantir/plottable/issues/1505)). As before, console warnings can be suppressed by setting `Plottable.Config.SHOW_WARNINGS` to `false`.
  
 ## API Breaks
-* `barPlot.getAllBars()` has been removed in favor of the getAllSelections() API.
+* `barPlot.getAllBars()` has been removed in favor of `getAllSelections()`.
 
 ### Typescript API Breaks
 
