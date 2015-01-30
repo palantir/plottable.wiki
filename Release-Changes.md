@@ -7,7 +7,9 @@
 constructor(interpolatedColorScale: Scale.InterpolatedColor, orientation?: string, formatter?: Formatter);
 ```
 The `InterpolatedColorLegend` supports three orientations: "horizontal" (default, shown above), "left", and "right":
-<left / right>
+| "left" |"right"|
+|--------|-------|
+|    ??  |    ?  |
 
 It also accepts a `Formatter` (the same kind passed to an `Axis`), which can be used to format the labels:
 <formatter>
