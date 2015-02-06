@@ -3,9 +3,11 @@
 ## Features
 * When allowing bar plots to set the widths of the bars automatically, the edges of the component space is considered during the width calculation to avoid spilling past the edge.
 * Ordinal Scales have been vastly revamped.  Each of the changes are outlined below.
-* Ordinal Scales used to have two modes for how they map their domain onto the range: "points" and "bands".  "Points" mode interprets each item in the domain as a point to place onto the scale, whereas "bands" mode interprets each item to take up a band (an alloted area) on the scale.  "Points" mode has been removed, since we found some features of the "bands" mode to be more useful, and maintaining two modes for the scale has led to architectural annoyances.  As a result, the rangeType API has been removed.
-* The scale function in Ordinal Scales used to scale to the beginning of the band, but now it scales to the center.  This is so aspects like merging a line plot on a bar plot would not have the line plot points to the left corner of the bar.
-* innerPadding and outerPadding API have been revamped and implemented to be a proportion of the band width.
+  * Ordinal Scales used to have two modes for how they map their domain onto the range: "points" and "bands".  "Points" mode interprets each item in the domain as a point to place onto the scale, whereas "bands" mode interprets each item to take up a band (an alloted area) on the scale.  "Points" mode has been removed, since we found some features of the "bands" mode to be more useful, and maintaining two modes for the scale has led to architectural annoyances.  As a result, the rangeType API has been removed.
+  * The scale function in Ordinal Scales used to scale to the beginning of the band, but now it scales to the center.  This is so aspects like merging a line plot on a bar plot would not have the line plot points to the left corner of the bar.
+  * innerPadding and outerPadding API have been revamped and implemented to be a proportion of the band width.
+    * innerPadding is defined as the padding in between bands.
+    * outerPadding is defined as the padding between the outer bands and the edge of the scale.
 
 ## Bugfixes
 * Axis labels are now confined to their BoundingBox within the SVG ([#1501](https://github.com/palantir/plottable/issues/1501))
