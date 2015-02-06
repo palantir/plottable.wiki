@@ -4,9 +4,9 @@
 * When allowing bar plots to set the widths of the bars automatically, the edges of the component space is considered during the width calculation to avoid spilling past the edge.
 
 ## Bugfixes
-* Axis labels are now confined to their BoundingBox within the SVG (https://github.com/palantir/plottable/issues/1501)
-* End ticks are consistently visible on both ends of a TimeAxis (https://github.com/palantir/plottable/issues/1509)
-* Tick labels now show up in regular intervals (https://github.com/palantir/plottable/issues/1196)
+* Axis labels are now confined to their BoundingBox within the SVG ([#1501](https://github.com/palantir/plottable/issues/1501))
+* End ticks are consistently visible on both ends of a TimeAxis ([#1509](https://github.com/palantir/plottable/issues/1509))
+* Tick labels now show up in regular intervals ([#1196](https://github.com/palantir/plottable/issues/1196))
  
 ## API Breaks
 
