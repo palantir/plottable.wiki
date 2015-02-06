@@ -1,56 +1,39 @@
+# v0.43.0
+
 Good afternoon,
 
-This release features a number of upgrades to `Legend`.
+This release features some major changes to `Scale.Ordinal`.
 
-## Legend upgrades
-* `HorizontalLegend` and `Legend` have been merged into a single class, `Legend`.
+## Features
+### `Scale.Ordinal` revamp
+ * Ordinal Scales used to have two modes for how they map their domain onto the range: "points" and "bands". Not only did this create confusion, but some `Plot`s would render inconsistently if the `Scale` was in the wrong mode. `Scale.Ordinal` now has only one mode.
+ * The `scale()` method on `Scale.Ordinal` now scales to the center of the band, not the start:
+![scalechange](https://cloud.githubusercontent.com/assets/1440449/6088905/4cf12d68-ae10-11e4-8e6d-96127db27d0c.png)
+ * `innerPadding()` and `outerPadding()` are now defined as proportion of the band width.
+    * `innerPadding` is defined as the padding in between bands.
+    * `outerPadding` is defined as the padding between the outer bands and the edge of the scale.
+  * `fullBandStartAndWidth()` has been removed in favor of `stepWidth()`. `stepWidth()` method returns the distance between successive values on the scale, in pixels.
 
-* `Legend` now features a `maxEntriesPerRow(numEntries)` API point. The `Legend` will draw at most *numEntries* entries per row (default 1), although it may draw fewer if the space is constrained. Setting `maxEntriesPerRow(Infinity)` on a `Legend` will replicate the behavior of `HorizontalLegend`.
-
-* `Legend` also features a `getEntry(<Point>)` method, which can be used to retrieve the `Legend` entry under a given point. This method should be useful in implementing custom `Interaction` behavior on `Legend`; see "API-Breaking changes and Upgrade Instructions", below.
-
-* The order of entries on a `Legend` can now be set using the `sortFunction()` method, which takes a compareFunction similar to that supplied to [the native `sort` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort). Example comparators:
-```Javascript
-function alphabetize(a, b) {
-  return (a < b) ? -1 : 1;
-}
-```
-```Javascript
-function reverseDomain(a, b) {
-  var domain = colorScale.domain();
-  return domain.indexOf(b) - domain.indexOf(a);
-}
-```
-
-## Other features
-* The `foreground`, `background`, and `hitBox` Selections on `Component` can now be retrieved with `foreground()`, `background()`, and `hitBox()`.
-
-* A Plottable object's ID can now be retrieved through the `getID()` API call. The IDs are unique per loading of the Plottable library.
+### `Component` Origin Methods
+Two methods have been added to `Component`s:
+ * `origin()` gets the location of the Component's upper-left-corner relative to its parent.
+ * `originToSVG()` gets the location of the Component's upper-left corner relative to the root `<svg>` node.
 
 ## Bugfixes
-* `Component`s in a `Group` now respect the alignments set using `xAlign()` and `yAlign()` ([#1255](https://github.com/palantir/plottable/issues/1255)).
-* `automaticallyAdjustXScaleOverVisiblePoints` and `automaticallyAdjustYScaleOverVisiblePoints` now work on `Plot.StackedBar` and `Plot.StackedArea`.
+* `Axis` labels are now confined to the `Axis`'s bounding-box within the `<svg>` ([#1501](https://github.com/palantir/plottable/issues/1501))
+* End ticks are consistently visible on both ends of an `Axis.Time` ([#1509](https://github.com/palantir/plottable/issues/1509))
+* Tick labels now show up at regular intervals ([#1196](https://github.com/palantir/plottable/issues/1196))
+ 
+## API Breaks
+* `innerPadding()` and `scale()` methods on `Scale.Ordinal` now behave very differently.
+* `fullBandStartAndWidth` has been renamed and revamped into `stepWidth()`
 
-## Typescript Upgrade
-One month ago, Typescript 1.3 [was released](http://blogs.msdn.com/b/typescript/archive/2014/11/12/announcing-typescript-1-3.aspx). We have now upgraded to the 1.3 compiler to take advantage of its new features, in particular the **protected** keyword. We have now changed class fields to the **protected** scope where appropriate. If you are developing on Plottable, please be sure to upgrade to Typescript 1.3.
+## Upgrade Instructions
+* The `innerPadding()` method on `Scale.Ordinal` used to return the padding in pixels; now it returns the padding as a proportion of the band width. `ordinalScale.bandWidth() * ordinalScale.innerPadding()` will calculate the padding in pixels.
+* Since `scale()` now returns the position corresponding to the middle of the band, `ordinalScale.scale(value) - ordinalScale.rangeBand() / 2` will yield the position at the start of the band.
+* `fullBandStartAndWidth()` can be replaced by the above calculation and `stepWidth()`.
 
-## API-Breaking changes and Upgrade Instructions
-* `HorizontalLegend` has been merged into `Legend`. All uses of `HorizontalLegend` should be replaced with `Legend`. You will need to call `maxEntriesPerRow(Infinity)` on the `Legend` to get the behavior of `HorizontalLegend`.
-* `Legend` no longer has built-in API points for setting click and hover callbacks. While this structure was convenient, the correct way to build click and hover interactivity is using `Interaction`s, not by attaching the logic to `Legend`. Click interactivity on Legend can be reconstructed as follows:
-```Javascript
-var click = new Plottable.Interaction.Click();
-click.callback(function(point) {
-  var entry = legend.getEntry(point);
-  if (!entry.empty()) {
-    // entry is a D3 selection, so apply classes, etc
-    ...
-    var data = entry.data()[0]; // retrieve the data
-    ...
-  }
-});
-legend.registerInteraction(click);
-```
-* We plan to extend the capabilities of `Interaction.Hover` to `Legend` shortly. For details on a workaround, please contact us.
+## Future Changes
+* As we have upgraded our library to use Typescript 1.4, we are moving in the near future to actually use some of its features like union typing.  Our library as of the current moment should still be compatible with Typescript 1.3, but we will not be compatible with it in the near future.
 
 ### Release Song
-[The Legend of Zelda Main Theme Medley](https://www.youtube.com/watch?v=qkYSuWSPkHI)
