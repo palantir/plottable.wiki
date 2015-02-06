@@ -17,6 +17,6 @@
 ## Upgrade Instructions
 
 ## Future Changes
-* As we have upgraded our library to use Typescript 1.4, we are moving in the near future to actually use some of its features like union typing.
+* As we have upgraded our library to use Typescript 1.4, we are moving in the near future to actually use some of its features like union typing.  Our library as of the current moment should still be compatible with Typescript 1.3, but we will not be compatible with it in the near future.
 
 ### Release Song
