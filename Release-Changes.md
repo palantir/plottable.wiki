@@ -9,6 +9,7 @@
     * innerPadding is defined as the padding in between bands.
     * outerPadding is defined as the padding between the outer bands and the edge of the scale.
   * fullBandStartAndWidth has been renamed and reimplemented as fullBandWidth, which is defined as the full space a band can take up including the space occupied by the inner padding.
+
 ### `Component` Origin Methods
 Two methods have been added to `Component`s:
  * `origin()` gets the location of the Component's upper-left-corner relative to its parent.
