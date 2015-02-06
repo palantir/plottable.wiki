@@ -8,6 +8,7 @@
   * innerPadding and outerPadding API have been revamped and implemented to be a proportion of the band width.
     * innerPadding is defined as the padding in between bands.
     * outerPadding is defined as the padding between the outer bands and the edge of the scale.
+  * fullBandStartAndWidth has been renamed and reimplemented as fullBandWidth, which is defined as the full space a band can take up including the space occupied by the inner padding.
 
 ## Bugfixes
 * Axis labels are now confined to their BoundingBox within the SVG ([#1501](https://github.com/palantir/plottable/issues/1501))
