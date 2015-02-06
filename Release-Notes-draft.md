@@ -6,7 +6,7 @@ This release features some major changes to `Scale.Ordinal`.
 
 ## Features
 ### `Scale.Ordinal` revamp
- * Ordinal Scales used to have two modes for how they map their domain onto the range: "points" and "bands". Not only did this create confusion, but some `Plot`s would render inconsistently if the `Scale` was in the wrong mode. `Scale.Ordinal` now has only one mode.
+ * `Scale.Ordinal` used to have two modes for how they map their domain onto the range: "points" and "bands". Not only did this create confusion, but some `Plot`s would render inconsistently if the `Scale` was in the wrong mode. `Scale.Ordinal` now has only one mode.
  * The `scale()` method on `Scale.Ordinal` now scales to the center of the band, not the start:
 ![scalechange](https://cloud.githubusercontent.com/assets/1440449/6088905/4cf12d68-ae10-11e4-8e6d-96127db27d0c.png)
  * `innerPadding()` and `outerPadding()` are now defined as proportion of the band width.
