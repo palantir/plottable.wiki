@@ -8,7 +8,7 @@
   * innerPadding and outerPadding API have been revamped and implemented to be a proportion of the band width.
     * innerPadding is defined as the padding in between bands.
     * outerPadding is defined as the padding between the outer bands and the edge of the scale.
-  * fullBandStartAndWidth has been renamed and reimplemented as fullBandWidth, which is defined as the full space a band can take up including the space occupied by the inner padding.
+  * fullBandStartAndWidth has been renamed and reimplemented as stepWidth, which is defined as the space a step takes up.
 
 ### `Component` Origin Methods
 Two methods have been added to `Component`s:
@@ -22,7 +22,7 @@ Two methods have been added to `Component`s:
  
 ## API Breaks
 * innerPadding and scale functions on OrdinalScales now behave very differently.
-* fullBandStartAndWidth has been renamed and revamped into fullBandWidth
+* fullBandStartAndWidth has been renamed and revamped into stepWidth.  It no longer takes an argument and only returns the width portion.
 
 ### Typescript API Breaks
 
@@ -31,7 +31,7 @@ Two methods have been added to `Component`s:
 ## Upgrade Instructions
 * The innerPadding() API used to return the padding in a pixel amount, but now it is returned as a proportion.  If you still want the padding amount in pixels, you can do the calculation ordinalScale.fullBandWidth() - ordinalScale.rangeBand() to achieve this value.
 * Since scale() now returns the middle of the band, this should help in interacting with merging bar plots and line plots and the like.  However if you still desire the start of the band, then subtracting ordinalScale.rangeBand() / 2 from the scaled value should achieve this.
-* If you were using fullBandStartAndWidth, then you should replace all occurrences with fullBandWidth
+* If you were using the second return argument of fullBandStartAndWidth, then you should replace all occurrences with fullBandWidth
 
 ## Future Changes
 * As we have upgraded our library to use Typescript 1.4, we are moving in the near future to actually use some of its features like union typing.  Our library as of the current moment should still be compatible with Typescript 1.3, but we will not be compatible with it in the near future.
