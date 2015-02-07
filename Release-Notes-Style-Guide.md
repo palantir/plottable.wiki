@@ -20,5 +20,6 @@ Good (morning/afternoon/evening),
 ##Bugfixes
 * Fix 1 (ticket number)
 * Fix 2 (ticket number)
+
 ...
 
