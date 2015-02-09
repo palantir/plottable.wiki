@@ -17,9 +17,18 @@ Good (morning/afternoon/evening),
 ### Feature 2
 < description >
 
-##Bugfixes
+## Bugfixes
 * Fix 1 (ticket number)
 * Fix 2 (ticket number)
+* ...
 
-...
+## API-Breaking Changes
+* Breaking Change 1
+* Breaking Change 2
 
+### Typescript API Breaks
+ * Breaking changes only in Typescript
+
+## Upgrade Instructions
+* < steps to address Breaking Change 1 >
+* < steps to address Breaking Change 2 >
