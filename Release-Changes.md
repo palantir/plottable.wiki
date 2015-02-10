@@ -14,7 +14,7 @@
 
 ## Upgrade Instructions
 * If you were using a `TimeAxisConfiguration` object to store your tier configurations, they no longer have the configurations stored in a "tierConfiguration" parameter.  Instead the `TimeAxisTierConfigration` array is instead itself a `TimeAxisConfiguration`.
-* Typescript users - Please upgrade to Typescript 1.3
+* Typescript users - Please upgrade to Typescript 1.4
 
 ## Future Changes
 
