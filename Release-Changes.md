@@ -3,7 +3,7 @@
 ## Features
 
 ## Bugfixes
-* `Interaction.Drag`'s `dragEnd()` call is now constrained within its `Component`'s hitbox ([#1445](https://github.com/palantir/plottable/issues/1445)).
+* `Interaction.Drag`'s `dragend()` call is now constrained within its `Component`'s hitbox ([#1445](https://github.com/palantir/plottable/issues/1445)).
 
 ## API-Breaking Changes
 * As per the migration to use the "type" structure, the `TimeAxisConfiguration` interface has been converted to just be an aliased type of a `TimeAxisTierConfiguration` array.  Thus the `TimeAxisConfiguration` no longer has a "tierConfiguration" parameter that holds the array.
