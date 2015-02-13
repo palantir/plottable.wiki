@@ -4,9 +4,11 @@
 * Setting a reversed domain on a `Scale.Time` will now throw an error.
 
 ## Bugfixes
-* `Interaction.Drag`'s `dragend()` call is now constrained within its `Component`'s hitbox ([#1445](https://github.com/palantir/plottable/issues/1445)).
+* Components are now hidden when the SVG is hidden in Firefox ([#1033](https://github.com/palantir/plottable/issues/1033)).
 * AreaPlot and LinePlot now retain their respective path classes after class is set via a project call ([#1286](https://github.com/palantir/plottable/issues/1286)).
-* TimeAxis rendering issues have been fixed. ([#1609](https://github.com/palantir/plottable/issues/1609)).
+* `Interaction.Drag`'s `dragend()` call is now constrained within its `Component`'s hitbox ([#1445](https://github.com/palantir/plottable/issues/1445)).
+* The `end-tick-mark` class is now accessible on TimeAxis end ticks ([#1575](https://github.com/palantir/plottable/issues/1575)).
+* TimeAxis rendering issues have been fixed ([#1609](https://github.com/palantir/plottable/issues/1609)).
 
 ## API-Breaking Changes
 * As per the migration to use the "type" structure, the `TimeAxisConfiguration` interface has been converted to just be an aliased type of a `TimeAxisTierConfiguration` array.  Thus the `TimeAxisConfiguration` no longer has a "tierConfiguration" parameter that holds the array.
