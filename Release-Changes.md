@@ -8,6 +8,7 @@
 
 ## API-Breaking Changes
 * As per the migration to use the "type" structure, the `TimeAxisConfiguration` interface has been converted to just be an aliased type of a `TimeAxisTierConfiguration` array.  Thus the `TimeAxisConfiguration` no longer has a "tierConfiguration" parameter that holds the array.
+* The `listenable` field of a `Broadcaster` has been made private (and renamed to `_listenable`).
 
 ### Typescript API Breaks
 * As of now, we are now incorporating features from Typescript 1.4 that did not exist in Typescript 1.3.  As a result, our library is now incompatible with Typescript 1.3.
