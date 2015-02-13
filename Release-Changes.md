@@ -5,6 +5,8 @@
 
 ## Bugfixes
 * `Interaction.Drag`'s `dragend()` call is now constrained within its `Component`'s hitbox ([#1445](https://github.com/palantir/plottable/issues/1445)).
+* AreaPlot and LinePlot now retain their respective path classes after class is set via a project call ([#1286](https://github.com/palantir/plottable/issues/1286)).
+* TimeAxis rendering issues have been fixed. ([#1609](https://github.com/palantir/plottable/issues/1609)).
 
 ## API-Breaking Changes
 * As per the migration to use the "type" structure, the `TimeAxisConfiguration` interface has been converted to just be an aliased type of a `TimeAxisTierConfiguration` array.  Thus the `TimeAxisConfiguration` no longer has a "tierConfiguration" parameter that holds the array.
