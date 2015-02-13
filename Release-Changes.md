@@ -1,6 +1,7 @@
 # v0.44.0
 
 ## Features
+* Setting a reversed domain on a `Scale.Time` will now throw an error.
 
 ## Bugfixes
 * `Interaction.Drag`'s `dragend()` call is now constrained within its `Component`'s hitbox ([#1445](https://github.com/palantir/plottable/issues/1445)).
