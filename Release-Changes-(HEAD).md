@@ -6,12 +6,12 @@
 
 ## API-Breaking Changes
 
-* `ResizeBroadcaster` has been removed, and the `refresh` function has been renamed `forceRedraw` in `abstractComponent.ts`. We find that the user often has a better sense of when to redraw, and with an exposed API point for redraws, users should be able to write this implementation themselves. For example, the following is a way to replicate the original ResizeBroadcaster behavior on a pie chart that occupies the entire screen:
+* `ResizeBroadcaster` has been removed, and the `refresh` function has been renamed `redraw` in `abstractComponent.ts`. We find that the user often has a better sense of when to redraw, and with an exposed API point for redraws, users should be able to write this implementation themselves. For example, the following is a way to replicate the original ResizeBroadcaster behavior on a pie chart that occupies the entire screen:
 
 ```
 var plot = new Plottable.Plot.Pie().addDataset(data).project("value", "value").renderTo(svg);
 window.addEventListener('resize', function(event) {
-    plot.forceRedraw();
+    plot.redraw();
 });
 ```
 
