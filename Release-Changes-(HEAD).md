@@ -4,6 +4,8 @@
 
 ## Bugfixes
 
+* When `Axis.Category` does its space calculation, it used to report that it would only want more space if the labels did fit and would not want more space if labels did not fit...  This has been corrected such that when labels that do not fit, `Axis.Category` will try to get more space.
+
 ## API-Breaking Changes
 
 * `ResizeBroadcaster` has been removed, and the `refresh` function has been renamed `redraw` in `abstractComponent.ts`. We find that the user often has a better sense of when to redraw, and with an exposed API point for redraws, users should be able to write this implementation themselves. For example, the following is a way to replicate the original ResizeBroadcaster behavior on a pie chart that occupies the entire screen:
