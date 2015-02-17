@@ -17,6 +17,7 @@ window.addEventListener('resize', function(event) {
 });
 ```
 
+* `Broadcaster` now passes correctly arguments to its callbacks one at a time, rather than as an array of `any[]`s ([#1583](https://github.com/palantir/plottable/issues/1583)).
 ### Typescript API Breaks
 
 ## Other notes
