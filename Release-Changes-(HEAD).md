@@ -2,7 +2,7 @@
 
 ## Features
 * `Plot.getAllSelections` now take in a string or an array of strings as arguments to the API endpoint.  The input should be the dataset key(s) that allow the plot to retrieve the selections associated with that dataset.  If no input is given, then all selections will be retrieved as per previous behavior.  If a single string is given, then only that dataset will be retrieved.  If an array is given, all specified datasets will be retrieved.  Invalid dataset keys are ignored.
-* `areaPlot.getAllSelections` now retrieve the line along with the area.
+* `areaPlot.getAllSelections` now retrieves the line path elements on an areaPlot as well as the area path elements.
 
 ## Bugfixes
 
