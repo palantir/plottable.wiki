@@ -1,9 +1,24 @@
 # v0.45.0
 
 ## Features
+### `getAllSelections()`
 * `Plot.getAllSelections` now take in a string or an array of strings as arguments to the API endpoint.  The input should be the dataset key(s) that allow the plot to retrieve the selections associated with that dataset.  If no input is given, then all selections will be retrieved as per previous behavior.  If a single string is given, then only that dataset will be retrieved.  If an array is given, all specified datasets will be retrieved.  Invalid dataset keys are ignored.
 * `areaPlot.getAllSelections` now retrieves the line path elements on an areaPlot as well as the area path elements.
 
+### Dispatchers
+A number of major changes have occurred on `Dispatcher`s:
+
+#### General
+* `Dispatcher`s now use a factory pattern. Instead of invoking the constructor directly, use the static `getDispatcher()` method of the class.
+* `Dispatcher`s no longer have to be `connect()`ed and `disconnect()`ed manually.
+
+#### `Dispatcher.Mouse`
+* `Dispatcher.Mouse` now uses a different method of computing the mouse position. A given `Dispatcher.Mouse` is associated with a particular `<svg>` and will now account for CSS `transform: scale()` effects applied to that `<svg>` (or one of its ancestor nodes).
+* `Dispatcher.Mouse` will report the new mouse position relative to its `<svg>` every time the mouse position changes. It is up to users to confirm that this position is inside a `Component` of interest, using the `Component`'s `width()`, `height()`, and `originToSVG()` methods.
+
+#### `Dispatcher.Key`
+* `Dispatcher.Keypress` has been refactored as `Dispatcher.Key`.
+* `Dispatcher.Key` now reports `keydown` events that occur anywhere on the page. It can be used in conjunction with focus-testing or `Dispatcher.Mouse` to implement more complex behaviors.
 ## Bugfixes
 
 * When `Axis.Category` does its space calculation, it used to report that it would only want more space if the labels did fit and would not want more space if labels did not fit...  This has been corrected such that when labels that do not fit, `Axis.Category` will try to get more space.
