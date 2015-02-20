@@ -26,7 +26,7 @@ A number of major changes have occurred on `Dispatcher`s:
 ## Bugfixes
 
 * When `Axis.Category` does its space calculation, it used to report that it would only want more space if the labels did fit and would not want more space if labels did not fit...  This has been corrected such that when labels that do not fit, `Axis.Category` will try to get more space.
-
+* Ticks are now only rendered on a valid domain ([#1578](https://github.com/palantir/plottable/issues/1578))
 
 ## API-Breaking Changes
 * There are a number of breaking changes related to `Dispatcher`s; please see the "Upgrade Instructions" for more details:
