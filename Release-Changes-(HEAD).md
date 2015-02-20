@@ -59,6 +59,8 @@ var callback = function(point) {
   // do something with the point
 };
 md.onMouseMove("callbackKey", callback);
+...
+md.onMouseMove("callbackKey", null); // to remove the callback
 ```
 * Here is the new way to use a `Dispatcher.Key`:
 ```Javascript
@@ -69,6 +71,8 @@ var callback = function(keyCode) {
   }
 }
 kd.onKeyDown("callbackKey", callback);
+...
+kd.onKeyDown("callbackKey", null); // to remove the callback
 ```
 
 ## Future Changes
