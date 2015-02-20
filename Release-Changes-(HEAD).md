@@ -20,7 +20,7 @@ A number of major changes have occurred on `Dispatcher`s:
 * `Dispatcher.Keypress` has been refactored as `Dispatcher.Key`.
 * `Dispatcher.Key` now reports `keydown` events that occur anywhere on the page. It can be used in conjunction with focus-testing or `Dispatcher.Mouse` to implement more complex behaviors.
 
-### `NumericAxis`
+### NumericAxis
 * NumericAxis now handles inverted domains. For example, if a NumericAxis is constructed with a `LinearScale` with domain set as `scale.domain([6, 0])`, the axis will be rendered from 6 to 0, left to right. 
 
 ## Bugfixes
