@@ -19,9 +19,12 @@ A number of major changes have occurred on `Dispatcher`s:
 #### `Dispatcher.Key`
 * `Dispatcher.Keypress` has been refactored as `Dispatcher.Key`.
 * `Dispatcher.Key` now reports `keydown` events that occur anywhere on the page. It can be used in conjunction with focus-testing or `Dispatcher.Mouse` to implement more complex behaviors.
+
+
 ## Bugfixes
 
 * When `Axis.Category` does its space calculation, it used to report that it would only want more space if the labels did fit and would not want more space if labels did not fit...  This has been corrected such that when labels that do not fit, `Axis.Category` will try to get more space.
+
 
 ## API-Breaking Changes
 
