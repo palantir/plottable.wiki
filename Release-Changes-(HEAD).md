@@ -51,6 +51,25 @@ window.addEventListener('resize', function(event) {
 ## Other notes
 
 ## Upgrade Instructions
+* Here is the new way to use a `Dispatcher.Mouse`:
+```Javascript
+svgElement = d3.select("#mySVG").node(); // get the <svg>
+var md = Plottable.Dispatcher.Mouse.getDispatcher(svgElement);
+var callback = function(point) {
+  // do something with the point
+};
+md.onMouseMove("callbackKey", callback);
+```
+* Here is the new way to use a `Dispatcher.Key`:
+```Javascript
+var kd = Plottable.Dispatcher.Key.getDispatcher();
+var callback = function(keyCode) {
+  if (keyCode === keyCodeOfInterest) {
+    // do something;
+  }
+}
+kd.onKeyDown("callbackKey", callback);
+```
 
 ## Future Changes
 
