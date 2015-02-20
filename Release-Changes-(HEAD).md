@@ -34,7 +34,7 @@ A number of major changes have occurred on `Dispatcher`s:
   - `connect()` and `disconnect()` calls removed
   - `mouseover()`, `mousemove()`, and `mouseout()` calls removed in favor of `onMouseMove()` (`Dispatcher.Mouse`)
   - `Dispatcher.Keypress` renamed to `Dispatcher.Key`, `onKeyDown` now takes different arguments.
-* `ResizeBroadcaster` has been removed, and the `resize()` method of `AbstractComponent` has been renamed `redraw()`.. We find that the user often has a better sense of when to redraw, and with an exposed API point for redraws, users should be able to write this implementation themselves. For example, the following is a way to replicate the original ResizeBroadcaster behavior on a pie chart that occupies the entire screen:
+* `ResizeBroadcaster` has been removed, and the `resize()` method of `AbstractComponent` has been renamed `redraw()`. We find that the user often has a better sense of when to redraw, and with an exposed API point for redraws, users should be able to write this implementation themselves. For example, the following is a way to replicate the original ResizeBroadcaster behavior on a pie chart that occupies the entire screen:
 
 ```
 var plot = new Plottable.Plot.Pie().addDataset(data).project("value", "value").renderTo(svg);
@@ -73,6 +73,13 @@ var callback = function(keyCode) {
 kd.onKeyDown("callbackKey", callback);
 ...
 kd.onKeyDown("callbackKey", null); // to remove the callback
+```
+* `ResizeBroadcaster` has been removed. An example of how to replicate its behavior:
+```
+var plot = new Plottable.Plot.Pie().addDataset(data).project("value", "value").renderTo(svg);
+window.addEventListener('resize', function(event) {
+    plot.redraw();
+});
 ```
 
 ## Future Changes
