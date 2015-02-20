@@ -27,7 +27,11 @@ A number of major changes have occurred on `Dispatcher`s:
 
 
 ## API-Breaking Changes
-
+* There are a number of breaking changes related to `Dispatcher`s; please see the "Upgrade Instructions" for more details:
+  - constructors should no longer be invoked directly
+  - `connect()` and `disconnect()` calls removed
+  - `mouseover()`, `mousemove()`, and `mouseout()` calls removed in favor of `onMouseMove()` (`Dispatcher.Mouse`)
+  - `Dispatcher.Keypress` renamed to `Dispatcher.Key`, `onKeyDown` now takes different arguments.
 * `ResizeBroadcaster` has been removed, and the `resize()` method of `AbstractComponent` has been renamed `redraw()`.. We find that the user often has a better sense of when to redraw, and with an exposed API point for redraws, users should be able to write this implementation themselves. For example, the following is a way to replicate the original ResizeBroadcaster behavior on a pie chart that occupies the entire screen:
 
 ```
