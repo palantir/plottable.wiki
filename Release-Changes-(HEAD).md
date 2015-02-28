@@ -20,8 +20,9 @@ md.onMouseUp("callbackKey", null); // to remove the callback
 
 ## Bugfixes
 
-* When `CategoryAxis` labels are rotated, the text wrapping that is applied is far less aggressive than before. ([1526](https://github.com/palantir/plottable/issues/1526))
-* Right oriented `CategoryAxis` respects tick marks now. ([1646](https://github.com/palantir/plottable/issues/1646))
+* When `Axis.Category` labels are rotated, the text wrapping that is applied is far less aggressive than before. ([#1526](https://github.com/palantir/plottable/issues/1526)).
+* Right oriented `Axis.Category` respects tick marks now. ([#1646](https://github.com/palantir/plottable/issues/1646)).
+* `Scale.Time` no longer locks up if both ends of the domain are set to the same value ([#1689](https://github.com/palantir/plottable/issues/1689)).
 
 ## API-Breaking Changes
 
