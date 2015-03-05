@@ -14,6 +14,8 @@ The addition is the optional `exclude` argument that is defaulted to false.  If 
 
 ## API-Breaking Changes
 
+* `Scale.Ordinal` has been refactored to `Scale.Category` because its function deviates from the vanilla D3 ordinal scale ([#1210](https://github.com/palantir/plottable/issues/1210))
+
 ## Other notes
 
 ## Upgrade Instructions
