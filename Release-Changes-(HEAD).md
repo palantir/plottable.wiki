@@ -10,7 +10,7 @@ public getAllSelections(datasetKeys?: string | string[], exclude = false): D3.Se
 
 The addition is the optional `exclude` argument that is defaulted to false.  If `exclude` is set to true, then all the datasets on the plot will be queried excluding the ones specified by the `datasetKeys` argument.
 
-### 'getAllPlotData()`
+### `getAllPlotData()`
 Using the un-augmented signature of `plot.getAllSelections()`, `plot.getAllPlotData()` returns back a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified dataset(s).
 
 ## Bugfixes
