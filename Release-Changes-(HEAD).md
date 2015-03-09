@@ -18,6 +18,8 @@ The addition is the optional `exclude` argument that is defaulted to false.  If 
 
 ## Other notes
 
+* We upgraded our version of D3 to v3.5.5.
+
 ## Upgrade Instructions
 
 ## Future Changes
