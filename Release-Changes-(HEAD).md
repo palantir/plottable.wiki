@@ -29,6 +29,8 @@ Scatter plots default to using the D3 circle symbol generator, but the symbol ge
 
 * `Scale.Ordinal` has been refactored to `Scale.Category` because its function deviates from the vanilla D3 ordinal scale ([#1210](https://github.com/palantir/plottable/issues/1210))
 
+* The animators on `Plot.Scatter` have been renamed from "circles"/"circles-reset" to "symbols"/"symbols-reset" as `Plot.Scatter` now renders symbols not circles.
+
 ## Other notes
 
 * We upgraded our version of D3 to v3.5.5.
