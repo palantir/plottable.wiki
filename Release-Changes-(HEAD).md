@@ -13,6 +13,16 @@ The addition is the optional `exclude` argument that is defaulted to false.  If 
 ### `getAllPlotData()`
 Using the un-augmented signature of `plot.getAllSelections()`, `plot.getAllPlotData()` returns back a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified dataset(s).
 
+### `Symbols on Plot.Scatter`
+Scatter plots in Plottable used to render circle elements when plotting the data points.  Now they render path elements, which are known as Symbols in Plottable.  These Symbols are created by using a `SymbolGenerator` that is passed into the plot.
+
+A `SymbolGenerator` is a function that takes in a datum and an index as arguments and returns a string expressed in the svg path language under the assumption that the resulting path resides within a 100-by-100 pixel square.
+
+In accordance, we have taken D3's Symbol Generator (https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol) and adapted it to have a set of out-of-the-box symbol generators at `Plottable.SymbolGenerators.d3Symbol`.
+
+Scatter plots default to using the D3 circle symbol generator, but the symbol generator can be configured through
+`scatterPlot.project("symbol", symbolGenerator)`.  Thus, if you wanted to use triangle-up symbols, you can configure it like so `scatterPlot.project("symbol", Plottable.SymbolGenerators.d3Symbol("triangle-up"))`
+
 ## Bugfixes
 
 ## API-Breaking Changes
