@@ -31,6 +31,9 @@ Scatter plots default to using the D3 circle symbol generator, but the symbol ge
 
 * The animators on `Plot.Scatter` have been renamed from "circles"/"circles-reset" to "symbols"/"symbols-reset" as `Plot.Scatter` now renders symbols not circles.
 
+### `content()` accessor
+`Component`s now have a `content()` call to retrieve the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn.
+
 ## Other notes
 
 * We upgraded our version of D3 to v3.5.5.
