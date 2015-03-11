@@ -24,13 +24,9 @@ Scatter plots default to using the D3 circle symbol generator, but the symbol ge
 `scatterPlot.project("symbol", symbolGenerator)`.  Thus, if you wanted to use triangle-up symbols, you can configure it like so `scatterPlot.project("symbol", Plottable.SymbolGenerators.d3Symbol("triangle-up"))`
 
 ### Symbols on `Legend`
-Legends in Plottable used to render circles next to each of the entry texts.  Now they render Symbols as defined in the previous feature.  Appropriately, there is a getter/setter API for the `SymbolGenerator` on a `Legend`.
+Legends in Plottable used to render circles next to each of the entry texts.  Now they render Symbols as defined in the previous feature.  Appropriately, there is a getter/setter API for the `SymbolGenerator` on a `Legend` through `legend.symbolGenerator`.
 
-The getter is `public symbolGenerator(): SymbolGenerator`,
-
-and the setter is `public symbolGenerator(symbolGenerator: SymbolGenerator): Legend`
-
-as common of Plottable getter/setter endpoints.
+Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
 ## Bugfixes
 
