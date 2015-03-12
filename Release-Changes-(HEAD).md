@@ -28,6 +28,32 @@ Legends in Plottable used to render circles next to each of the entry texts.  No
 
 Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
+### `generateProjectors` information hub on Plots
+When a user passes projector information through `plot.project`, Plottable would store this projector information to render those attributes on the plot (along with defaults if those attributes have not been set).  As a result, we are using a similar function to `generateProjectors` as a hub of projector information to render our plots.
+
+We felt that this information hub should be exposed to the user so that they know all the projector information going into the plot (the x/y pixel coordinates a datum point maps to on a line plot or the fill value without needing to inspect the corresponding svg element).
+
+The signature is
+`public generateProjectors(datasetKey: string): AttributeToAppliedProjector`
+
+An `AttributeToAppliedProjector` is an object that acts as a map from attribute strings to a projector, which is a function that takes in a datum and an index that returns an arbitrary value.
+
+As stated above, one usage of this is to retrieve the x/y coordinates on a line plot as the svg element itself reports this information in the svg path language... which is nontrivial to parse for points.  Instead you could use
+
+```
+var projectors = linePlot.generateProjectors(datasetKey);
+var xProjector = projectors["x"];
+var yProjector = projectors["y"];
+linePlotData.forEach(function(linePlotDatum, index) {
+  console.log(xProjector(linePlotDatum, index));
+  console.log(yProjector(linePlotDatum, index));
+}
+```
+
+You can also retrieve other visual attributes like the width on a bar plot in the same fashion.
+
+This function should be mostly helpful if you want to know the shape information of the corresponding datum visual entity.
+
 ## Bugfixes
 
 ## API-Breaking Changes
