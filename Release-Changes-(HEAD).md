@@ -38,19 +38,26 @@ scatterPlot.project("symbol", Plottable.SymbolGenerators("square");
 ```
 will cause the `Plot.Scatter` to draw squares. As usual, the projector can be data-dependent:
 ```Javascript
+var upGenerator = Plottable.SymbolGenerators.d3Symbol("triangle-up");
+var downGenerator = Plottable.SymbolGenerators("triangle-down");
 scatterPlot.project("symbol", function(d, i) {
   if (d.y > 0) {
-    return Plottable.SymbolGenerators("triangle-up")(d, i);
+    return upGenerator(d, i);
   } else {
-    return Plottable.SymbolGenerators("triangle-down")(d, i);
+    return downGenerator(d, i);
   }
 });
 ```
 The above code will cause different types of symbols to be shown depending on the `y` property of each datum:
 ![screen shot 2015-03-13 at 2 00 40 pm](https://cloud.githubusercontent.com/assets/1448299/6647236/7af8f670-c989-11e4-9708-e5f633d360e0.png)
+`Plot.Scatter` will use a circle as the default symbol if one is not specified.
 
 ### Symbols on `Legend`
-Legends in Plottable used to render circles next to each of the entry texts.  Now they render Symbols as defined in the previous feature.  Appropriately, there is a getter/setter API for the `SymbolGenerator` on a `Legend` through `legend.symbolGenerator`.
+Similarly, `Legend`s now take a `SymbolGenerator`:
+```Javascript
+legend.symbolGenerator(Plottable.SymbolGenerators.d3Symbol("square"));
+```
+Will cause the `Legend` to display squares instead of circles.
 
 Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
