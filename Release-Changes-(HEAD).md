@@ -19,6 +19,18 @@ export type PlotData = {
 }
 ```
 
+### `SymbolGenerator`s
+A `SymbolGenerator` is a function that, given a datum and index, returns a `String` representing the `d` attribute of an SVG `<path>` element:
+```Typescript
+type SymbolGenerator = (datum: any, index: number) => string;
+```
+The `SymbolGenerator` produces a path-string assuming the `<path>` has a 100px by 100px space in which to render.
+Some default `SymbolGenerator` have been included under `Plottable.SymbolGenerators.d3Symbol()`; for example,
+```Javascript
+Plottable.SymbolGenerators.d3Symbol("square");
+```
+returns a `SymbolGenerator` that draws squares. The supported symbol types are "circle", "square", "cross", "diamond", "triangle-up", and "triangle-down".
+
 ### Symbols on `Plot.Scatter`
 Scatter plots in Plottable used to render circle elements when plotting the data points.  Now they render path elements, which are known as Symbols in Plottable.  These Symbols are created by using a `SymbolGenerator` that is passed into the plot.
 
