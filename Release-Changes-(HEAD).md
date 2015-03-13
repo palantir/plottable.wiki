@@ -61,6 +61,8 @@ Will cause the `Legend` to display squares instead of circles.
 
 Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
+![screen shot 2015-03-13 at 2 19 34 pm](https://cloud.githubusercontent.com/assets/1448299/6647500/28418796-c98c-11e4-84e6-ad24fecc9f91.png)
+
 ### `generateProjectors()` information hub on Plots
 When a user passes projector information through `plot.project`, Plottable stores this "projector" information to render those attributes on the plot (along with defaults if those attributes have not been set). Users now have access to this information through the `generateProjectors()` call. This API point allow access to the "projected" information the plot uses, such as the x and y pixel values corresponding to the positions of data points, without having to inspect the rendered `<svg>`.
 
