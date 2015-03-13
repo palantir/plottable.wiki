@@ -50,10 +50,12 @@ scatterPlot.project("symbol", function(d, i) {
 ```
 The above code will cause different types of symbols to be shown depending on the `y` property of each datum:
 ![screen shot 2015-03-13 at 2 00 40 pm](https://cloud.githubusercontent.com/assets/1448299/6647236/7af8f670-c989-11e4-9708-e5f633d360e0.png)
+
 `Plot.Scatter` will use a circle as the default symbol if one is not specified.
 
 ### Symbols on `Legend`
 ![screen shot 2015-03-13 at 2 19 34 pm](https://cloud.githubusercontent.com/assets/1448299/6647500/28418796-c98c-11e4-84e6-ad24fecc9f91.png)
+
 Similarly, `Legend`s now take a `SymbolGenerator`:
 ```Javascript
 legend.symbolGenerator(Plottable.SymbolGenerators.d3Symbol("square"));
