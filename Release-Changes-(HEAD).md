@@ -32,14 +32,11 @@ Plottable.SymbolGenerators.d3Symbol("square");
 returns a `SymbolGenerator` that draws squares. The supported symbol types are "circle", "square", "cross", "diamond", "triangle-up", and "triangle-down".
 
 ### Symbols on `Plot.Scatter`
-Scatter plots in Plottable used to render circle elements when plotting the data points.  Now they render path elements, which are known as Symbols in Plottable.  These Symbols are created by using a `SymbolGenerator` that is passed into the plot.
-
-A `SymbolGenerator` is a function that takes in a datum and an index as arguments and returns a string expressed in the svg path language under the assumption that the resulting path resides within a 100-by-100 pixel square.
-
-In accordance, we have taken D3's Symbol Generator (https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol) and adapted it to have a set of out-of-the-box symbol generators at `Plottable.SymbolGenerators.d3Symbol`.
-
-Scatter plots default to using the D3 circle symbol generator, but the symbol generator can be configured through
-`scatterPlot.project("symbol", symbolGenerator)`.  Thus, if you wanted to use triangle-up symbols, you can configure it like so `scatterPlot.project("symbol", Plottable.SymbolGenerators.d3Symbol("triangle-up"))`
+`Plot.Scatter` now uses a `SymbolGenerator` to determine the type of symbol rendered, rather than always rendering circles. `project()`-ing on to the `"symbol"` property will change the type of symbol drawn. For example:
+```Javascript
+scatterPlot.project("symbol", Plottable.SymbolGenerators("square");
+```
+will cause the `Plot.Scatter` to draw squares.
 
 ### Symbols on `Legend`
 Legends in Plottable used to render circles next to each of the entry texts.  Now they render Symbols as defined in the previous feature.  Appropriately, there is a getter/setter API for the `SymbolGenerator` on a `Legend` through `legend.symbolGenerator`.
