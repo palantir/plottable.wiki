@@ -61,15 +61,19 @@ Will cause the `Legend` to display squares instead of circles.
 
 Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
-### `generateProjectors` information hub on Plots
-When a user passes projector information through `plot.project`, Plottable would store this projector information to render those attributes on the plot (along with defaults if those attributes have not been set).  As a result, we are using a similar function to `generateProjectors` as a hub of projector information to render our plots.
+### `generateProjectors()` information hub on Plots
+When a user passes projector information through `plot.project`, Plottable stores this "projector" information to render those attributes on the plot (along with defaults if those attributes have not been set). Users now have access to this information through the `generateProjectors()` call. This API point allow access to the "projected" information the plot uses, such as the x and y pixel values corresponding to the positions of data points, without having to inspect the rendered `<svg>`.
 
-We felt that this information hub should be exposed to the user so that they know all the projector information going into the plot (the x/y pixel coordinates a datum point maps to on a line plot or the fill value without needing to inspect the corresponding svg element).
+The signature is:
+```Typescript
+public generateProjectors(datasetKey: string): AttributeToAppliedProjector
+```
 
-The signature is
-`public generateProjectors(datasetKey: string): AttributeToAppliedProjector`
-
-An `AttributeToAppliedProjector` is an object that acts as a map from attribute strings to a projector, which is a function that takes in a datum and an index that returns an arbitrary value.
+An `AttributeToAppliedProjector` is an object maps attribute strings to a projector, which is a function that takes in a datum and an index that returns an arbitrary value:
+```Typescript
+type AttributeToAppliedProjector = { [attrToSet: string]: AppliedProjector; };
+type AppliedProjector = (datum: any, index: number) => any;
+```
 
 As stated above, one usage of this is to retrieve the x/y coordinates on a line plot as the svg element itself reports this information in the svg path language... which is nontrivial to parse for points.  Instead you could use
 
