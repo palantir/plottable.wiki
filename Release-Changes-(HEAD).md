@@ -63,6 +63,16 @@ This function should be mostly helpful if you want to know the shape information
 ### `content()` accessor
 `Component`s now have a `content()` call to retrieve the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn.
 
+### `Legend`s no longer apply CSS classes based on entry names
+`Legend`s no longer apply the name of the entry as a CSS class to the entry's `<g>`. To restore this behavior, add the following code:
+```Javascript
+legend.content().selectAll("." + Plottable.Component.Legend.LEGEND_ENTRY_CLASS)
+                .each(function(d) {
+                  d3.select(this).classed(mySanitizingFunction(d), true);
+                });
+```
+This allows users to specify their preferred CSS sanitizing function (for removing spaces from the applied names, for example).
+
 ### `background-fill` on `Component`s
 `Component`s now feature a `<rect>` in their background container that allows their background to be colored. For example, this CSS
 ```CSS
