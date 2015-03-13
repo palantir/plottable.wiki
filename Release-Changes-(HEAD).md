@@ -12,6 +12,11 @@ The optional `exclude` argument that defaults to **false**.  If `exclude` is set
 ### `getAllPlotData()`
 `plot.getAllPlotData()` returns a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified `Dataset`(s):
 ```Typescript
+export type PlotData = {
+  data: any[];
+  pixelPoints: Point[];
+  selection: D3.Selection;
+}
 ```
 
 ### Symbols on `Plot.Scatter`
