@@ -36,8 +36,17 @@ returns a `SymbolGenerator` that draws squares. The supported symbol types are "
 ```Javascript
 scatterPlot.project("symbol", Plottable.SymbolGenerators("square");
 ```
-will cause the `Plot.Scatter` to draw squares.
-
+will cause the `Plot.Scatter` to draw squares. As usual, the projector can be data-dependent:
+```Javascript
+scatterPlot.project("symbol", function(d, i) {
+  if (d.y > 0) {
+    return Plottable.SymbolGenerators("triangle-up")(d, i);
+  } else {
+    return Plottable.SymbolGenerators("triangle-down")(d, i);
+  }
+}
+```
+The above code will cause different types of symbols to be shown depending on the `y` property of each datum:
 ![screen shot 2015-03-13 at 2 00 40 pm](https://cloud.githubusercontent.com/assets/1448299/6647236/7af8f670-c989-11e4-9708-e5f633d360e0.png)
 
 ### Symbols on `Legend`
