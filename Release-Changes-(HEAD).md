@@ -25,7 +25,7 @@ A `SymbolGenerator` is a function that, given a datum and index, returns a `Stri
 type SymbolGenerator = (datum: any, index: number) => string;
 ```
 The `SymbolGenerator` produces a path-string assuming the `<path>` has a 100px by 100px space in which to render.
-Some default `SymbolGenerator` have been included under `Plottable.SymbolGenerators.d3Symbol()`; for example,
+Some default `SymbolGenerator`s have been included under `Plottable.SymbolGenerators.d3Symbol()`; for example,
 ```Javascript
 Plottable.SymbolGenerators.d3Symbol("square");
 ```
