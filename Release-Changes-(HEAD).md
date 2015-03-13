@@ -62,7 +62,7 @@ Will cause the `Legend` to display squares instead of circles.
 
 Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
-### `generateProjectors()` information hub on Plots
+### `generateProjectors()`
 When a user passes projector information through `plot.project`, Plottable stores this "projector" information to render those attributes on the plot (along with defaults if those attributes have not been set). Users now have access to this information through the `generateProjectors()` call. This API point allow access to the "projected" information the plot uses, such as the x and y pixel values corresponding to the positions of data points, without having to inspect the rendered `<svg>`.
 
 The signature is:
@@ -76,24 +76,22 @@ type AttributeToAppliedProjector = { [attrToSet: string]: AppliedProjector; };
 type AppliedProjector = (datum: any, index: number) => any;
 ```
 
-As stated above, one usage of this is to retrieve the x/y coordinates on a line plot as the svg element itself reports this information in the svg path language... which is nontrivial to parse for points.  Instead you could use
-
-```
+An example usage:
+```Javascript
 var projectors = linePlot.generateProjectors(datasetKey);
 var xProjector = projectors["x"];
 var yProjector = projectors["y"];
-linePlotData.forEach(function(linePlotDatum, index) {
-  console.log(xProjector(linePlotDatum, index));
-  console.log(yProjector(linePlotDatum, index));
-}
+var pixelPositions = linePlotData.map(function(datum, index) {
+  return {
+    x: xProjector(datum, index),
+    y: yProjector(datum, index)
+  };
+});
+// use the pixelPositions to calculate a closest point or something...
 ```
 
-You can also retrieve other visual attributes like the width on a bar plot in the same fashion.
-
-This function should be mostly helpful if you want to know the shape information of the corresponding datum visual entity.
-
 ### `content()` accessor
-`Component`s now have a `content()` call to retrieve the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn.
+`Component`s now have a `content()` method that retrieves the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn. See below for an example use case.
 
 ### `Legend`s no longer apply CSS classes based on entry names
 `Legend`s no longer apply the name of the entry as a CSS class to the entry's `<g>`. To restore this behavior, add the following code:
@@ -126,13 +124,13 @@ If multiple `Plot`s are in a `Group`, a more specific rule needs to be used to c
 
 ## API-Breaking Changes
 
-* `Scale.Ordinal` has been refactored to `Scale.Category` because its function deviates from the vanilla D3 ordinal scale ([#1210](https://github.com/palantir/plottable/issues/1210))
+* `Scale.Ordinal` has been renamed to `Scale.Category` because its function deviates from the vanilla D3 ordinal scale ([#1210](https://github.com/palantir/plottable/issues/1210)).
 
-* The animators on `Plot.Scatter` have been renamed from "circles"/"circles-reset" to "symbols"/"symbols-reset" as `Plot.Scatter` now renders symbols not circles.
+* The animators on `Plot.Scatter` have been renamed from "circles"/"circles-reset" to "symbols"/"symbols-reset" as `Plot.Scatter` now renders symbols instead of circles.
 
 ## Other notes
 
-* We upgraded our version of D3 to v3.5.5.
+* Plottable has upgraded D3 to v3.5.5.
 
 ## Upgrade Instructions
 
