@@ -92,6 +92,7 @@ export type PlotData = {
   selection: D3.Selection;
 }
 ```
+The `pixelPoints` property will depend on the type of `Plot`. For example, the returned `Point`s will be in the center of the symbols on a `Plot.Scatter`, but on a `Plot.Bar` the `Point`s in the center-top of the bars (or center-bottom if the bar has a negative value). 
 
 ### `generateProjectors()`
 When a user passes projector information through `plot.project`, Plottable stores this "projector" information to render those attributes on the plot (along with defaults if those attributes have not been set). Users now have access to this information through the `generateProjectors()` call. This API point allow access to the "projected" information the plot uses, such as the x and y pixel values corresponding to the positions of data points, without having to inspect the rendered `<svg>`.
