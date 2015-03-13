@@ -1,24 +1,6 @@
 # v0.48.0
 
 ## Features
-
-### Exclude argument in `getAllSelections()`
-`plot.getAllSelections()` now takes an exclude argument:
-```Typescript
-public getAllSelections(datasetKeys?: string | string[], exclude = false): D3.Selection
-```
-The optional `exclude` argument that defaults to **false**.  If `exclude` is set to **true**, then all `Dataset`s in the `Plot` will be queried *except* the ones specified by the `datasetKeys` argument.
-
-### `getAllPlotData()`
-`plot.getAllPlotData()` returns a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified `Dataset`(s):
-```Typescript
-export type PlotData = {
-  data: any[];
-  pixelPoints: Point[];
-  selection: D3.Selection;
-}
-```
-
 ### `SymbolGenerator`s
 A `SymbolGenerator` is a function that, given a datum and index, returns a `String` representing the `d` attribute of an SVG `<path>` element:
 ```Typescript
@@ -64,6 +46,53 @@ Will cause the `Legend` to display squares instead of circles.
 
 Symbols on `Legend` are marked with the class `legend-symbol` if users want to style them.
 
+### `background-fill` on `Component`s
+`Component`s now feature a `<rect>` in their background container that allows their background to be colored. For example, this CSS
+```CSS
+.plottable .plot .background-fill {
+  fill: pink;
+}
+```
+Will color the background of all `Plot`s pink:
+![screen shot 2015-03-12 at 8 47 36 pm](https://cloud.githubusercontent.com/assets/1440449/6632762/139bc420-c8f9-11e4-8bd5-19a1b0ab7fa1.png)
+
+If multiple `Plot`s are in a `Group`, a more specific rule needs to be used to color only the `background-fill` of the `Group`:
+```CSS
+.plottable .group > .background-container background-fill {
+  fill: pink;
+}
+```
+
+### `content()` accessor
+`Component`s now have a `content()` method that retrieves the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn. See below for an example use case.
+
+### `Legend`s no longer apply CSS classes based on entry names
+`Legend`s no longer apply the name of the entry as a CSS class to the entry's `<g>`. To restore this behavior, add the following code:
+```Javascript
+legend.content().selectAll("." + Plottable.Component.Legend.LEGEND_ENTRY_CLASS)
+                .each(function(d) {
+                  d3.select(this).classed(mySanitizingFunction(d), true);
+                });
+```
+This allows users to specify their preferred CSS sanitizing function (for removing spaces from the applied names, for example).
+
+### Exclude argument in `getAllSelections()`
+`plot.getAllSelections()` now takes an exclude argument:
+```Typescript
+public getAllSelections(datasetKeys?: string | string[], exclude = false): D3.Selection
+```
+The optional `exclude` argument that defaults to **false**.  If `exclude` is set to **true**, then all `Dataset`s in the `Plot` will be queried *except* the ones specified by the `datasetKeys` argument.
+
+### `getAllPlotData()`
+`plot.getAllPlotData()` returns a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified `Dataset`(s):
+```Typescript
+export type PlotData = {
+  data: any[];
+  pixelPoints: Point[];
+  selection: D3.Selection;
+}
+```
+
 ### `generateProjectors()`
 When a user passes projector information through `plot.project`, Plottable stores this "projector" information to render those attributes on the plot (along with defaults if those attributes have not been set). Users now have access to this information through the `generateProjectors()` call. This API point allow access to the "projected" information the plot uses, such as the x and y pixel values corresponding to the positions of data points, without having to inspect the rendered `<svg>`.
 
@@ -90,36 +119,6 @@ var pixelPositions = linePlotData.map(function(datum, index) {
   };
 });
 // use the pixelPositions to calculate a closest point or something...
-```
-
-### `content()` accessor
-`Component`s now have a `content()` method that retrieves the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn. See below for an example use case.
-
-### `Legend`s no longer apply CSS classes based on entry names
-`Legend`s no longer apply the name of the entry as a CSS class to the entry's `<g>`. To restore this behavior, add the following code:
-```Javascript
-legend.content().selectAll("." + Plottable.Component.Legend.LEGEND_ENTRY_CLASS)
-                .each(function(d) {
-                  d3.select(this).classed(mySanitizingFunction(d), true);
-                });
-```
-This allows users to specify their preferred CSS sanitizing function (for removing spaces from the applied names, for example).
-
-### `background-fill` on `Component`s
-`Component`s now feature a `<rect>` in their background container that allows their background to be colored. For example, this CSS
-```CSS
-.plottable .plot .background-fill {
-  fill: pink;
-}
-```
-Will color the background of all `Plot`s pink:
-![screen shot 2015-03-12 at 8 47 36 pm](https://cloud.githubusercontent.com/assets/1440449/6632762/139bc420-c8f9-11e4-8bd5-19a1b0ab7fa1.png)
-
-If multiple `Plot`s are in a `Group`, a more specific rule needs to be used to color only the `background-fill` of the `Group`:
-```CSS
-.plottable .group > .background-container background-fill {
-  fill: pink;
-}
 ```
 
 ## Bugfixes
