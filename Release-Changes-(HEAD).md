@@ -10,7 +10,9 @@ public getAllSelections(datasetKeys?: string | string[], exclude = false): D3.Se
 The optional `exclude` argument that defaults to **false**.  If `exclude` is set to **true**, then all `Dataset`s in the `Plot` will be queried *except* the ones specified by the `datasetKeys` argument.
 
 ### `getAllPlotData()`
-Using the un-augmented signature of `plot.getAllSelections()`, `plot.getAllPlotData()` returns back a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified dataset(s).
+`plot.getAllPlotData()` returns a `PlotData` object containing all of the data, pixelPoints, and the selections for the specified `Dataset`(s):
+```Typescript
+```
 
 ### Symbols on `Plot.Scatter`
 Scatter plots in Plottable used to render circle elements when plotting the data points.  Now they render path elements, which are known as Symbols in Plottable.  These Symbols are created by using a `SymbolGenerator` that is passed into the plot.
