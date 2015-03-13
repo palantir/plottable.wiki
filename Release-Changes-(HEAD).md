@@ -38,6 +38,8 @@ scatterPlot.project("symbol", Plottable.SymbolGenerators("square");
 ```
 will cause the `Plot.Scatter` to draw squares.
 
+![screen shot 2015-03-13 at 2 00 40 pm](https://cloud.githubusercontent.com/assets/1448299/6647236/7af8f670-c989-11e4-9708-e5f633d360e0.png)
+
 ### Symbols on `Legend`
 Legends in Plottable used to render circles next to each of the entry texts.  Now they render Symbols as defined in the previous feature.  Appropriately, there is a getter/setter API for the `SymbolGenerator` on a `Legend` through `legend.symbolGenerator`.
 
