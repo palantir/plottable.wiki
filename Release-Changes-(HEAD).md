@@ -60,6 +60,26 @@ You can also retrieve other visual attributes like the width on a bar plot in th
 
 This function should be mostly helpful if you want to know the shape information of the corresponding datum visual entity.
 
+### `content()` accessor
+`Component`s now have a `content()` call to retrieve the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn.
+
+### `background-fill` on `Component`s
+`Component`s now feature a `<rect>` in their background container that allows their background to be colored. For example, this CSS
+```CSS
+.plottable .plot .background-fill {
+  fill: pink;
+}
+```
+Will color the background of all `Plot`s pink:
+![screen shot 2015-03-12 at 8 47 36 pm](https://cloud.githubusercontent.com/assets/1440449/6632762/139bc420-c8f9-11e4-8bd5-19a1b0ab7fa1.png)
+
+If multiple `Plot`s are in a `Group`, a more specific rule needs to be used to color only the `background-fill` of the `Group`:
+```CSS
+.plottable .group > .background-container background-fill {
+  fill: pink;
+}
+```
+
 ## Bugfixes
 
 ## API-Breaking Changes
@@ -67,9 +87,6 @@ This function should be mostly helpful if you want to know the shape information
 * `Scale.Ordinal` has been refactored to `Scale.Category` because its function deviates from the vanilla D3 ordinal scale ([#1210](https://github.com/palantir/plottable/issues/1210))
 
 * The animators on `Plot.Scatter` have been renamed from "circles"/"circles-reset" to "symbols"/"symbols-reset" as `Plot.Scatter` now renders symbols not circles.
-
-### `content()` accessor
-`Component`s now have a `content()` call to retrieve the `D3.Selection` that they draw in, in the event that users want to use D3 to manipulate elements the `Component` has drawn.
 
 ## Other notes
 
