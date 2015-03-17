@@ -2,6 +2,17 @@
 
 ## Features
 
+### The new `GridPlot` built on `RectanglePlot`
+
+`RectanglePlot` is a new type of plot that was created for the sole purpose of drawing rectangles given values for `x1/x2` and `y1/y2`. We are going to be gradually migrating all rectangle-based plots to this; in the meantime, there probably won't be a need for you to use `RectanglePlot` directly unless you're doing some really crazy stuff (and if you are, we would love to hear about it!)
+
+`GridPlot` is the first sort of plot that has been rearchitected to leverage `RectanglePlot`. As a consequence, `GridPlot` can now be used on both Category and Quantitative scales. `GridPlot` is initialized with an xScale, a yScale, and a colorScale. Projections on `GridPlot` from various scales are as follows
+
+* `CategoryScale` - In order to project data onto a `GridPlot` using a `CategoryScale`, we need to project the `x`/`y` attribute on the `xScale`/`yScale`.
+* `QuantitativeScale` - In order to project data onto a `GridPlot` using a `QuantitativeScale` (could include `TimeScale`, `LinearScale`, `LogScale`), you have to project the lower bound as `x/y` and the upper bound as `x2/y2`.
+
+TODO: Add examples of these things, it's much easier to explain in code than in words.
+
 ## Bugfixes
 
 ## API-Breaking Changes
