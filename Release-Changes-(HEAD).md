@@ -13,6 +13,19 @@
 
 TODO: Add examples of these things, it's much easier to explain in code than in words.
 
+### `getClosestPlotData()` on `Plot`s
+
+Similar to how `Plot`s have a `getAllPlotData` API, there is now a `getClosestPlotData()` API on `Plot`s.  The signature is
+```typescript
+public getAllPlotData(queryPoint: Point, withinDistance = Infinity, datasetKeys: string | string[] = this.datasetOrder())
+```
+
+As seen from the signature above, `getAllPlotData` takes in a `Point` to find the `PlotData` closest to that point within the `withinDistance` for all datasets listed in `datasetKeys`.
+
+The calculation is done by looping through each of the `pixelPoint`s in `getAllPlotData` and finding the closest point and reporting the appropriate `selection` / `data` information under the given circumstances.
+
+Note that this is done without regard of the shapes of the selections, so this calculation may be inaccurate if a user were to expect to query a `Plot.Bar` in regards to the rectangle shapes instead of the singular point on the rectangle.  As a first step and as well as because Plottable is not intended to be a graphics calculation library, Plottable will take the simpler approach of comparing simple points to calculate the information.  If users want to achieve a more accurate representation of `getClosestPlotData`, note that `getAllPlotData` has been implemented using only the public API, and that there is flexibility in using the `generateProjectors` API to figure out shape information.
+
 ## Bugfixes
 
 ## API-Breaking Changes
