@@ -40,6 +40,8 @@ It defaults to broadcasting the event information through the broadcaster as wel
 
 ## Bugfixes
 
+* `Plot.Line` used to report a line selection per datum, even though the line is represented by the entire dataset.  Now there is only a line selection per dataset.
+
 ## API-Breaking Changes
 
 ## Other notes
