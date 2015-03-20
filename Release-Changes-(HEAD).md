@@ -28,6 +28,10 @@ The calculation is done by looping through each of the `pixelPoint`s in `getAllP
 
 Note that this is done without regard of the shapes of the selections, so this calculation may be inaccurate if a user were to expect to query a `Plot.Bar` in regards to the rectangle shapes instead of the singular point on the rectangle.  As a first step and as well as because Plottable is not intended to be a graphics calculation library, Plottable will take the simpler approach of comparing simple points to calculate the information.  If users want to achieve a more accurate representation of `getClosestPlotData`, note that `getAllPlotData` has been implemented using only the public API, and that there is flexibility in using the `generateProjectors` API to figure out shape information.
 
+### `onWheel` API on `Dispatcher.Mouse`
+
+When scrolling using the mouse wheel on a document, these would generate a `wheel` event that could be listened to.  Thus, the `onWheel` API has been created on `Dispatcher.Mouse` to expose a callback to call if the `wheel` event has been intercepted.  It defaults to broadcasting the event information through the broadcaster as well as the mouse position as with the best of the event API and can be set/get through the setter/getter API.
+
 ## Bugfixes
 
 ## API-Breaking Changes
