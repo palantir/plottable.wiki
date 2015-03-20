@@ -28,6 +28,18 @@ The calculation is done by looping through each of the `pixelPoint`s in `getAllP
 
 Note that this is done without regard of the shapes of the selections, so this calculation may be inaccurate if a user were to expect to query a `Plot.Bar` in regards to the rectangle shapes instead of the singular point on the rectangle.  As a first step and as well as because Plottable is not intended to be a graphics calculation library, Plottable will take the simpler approach of comparing simple points to calculate the information.  If users want to achieve a more accurate representation of `getClosestPlotData`, note that `getAllPlotData` has been implemented using only the public API, and that there is flexibility in using the `generateProjectors` API to figure out shape information.
 
+### `Interaction.Pointer`
+`Interaction.Pointer` has been added. This `Interaction` triggers callbacks when the user mouses into a `Component`, moves the mouse within the `Component`, or mouses out of the `Component`. Example usage:
+```Javascript
+var pointerInteraction = new Plottable.Interaction.Pointer();
+pointerInteraction.onMouseMove(function(p) {
+  // do something with the point p, maybe call getClosestPoint()
+});
+pointerInteraction.onMouseOut(function(p) {
+  // some code that cleans up
+});
+```
+
 ### `onWheel()` API on `Dispatcher.Mouse`
 The `onWheel()` method has been added `Dispatcher.Mouse`. This method can be used to register callbacks to be called when the scroll-wheel on the mouse is activated. The signature is
 ```typescript
