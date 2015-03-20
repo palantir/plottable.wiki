@@ -3,10 +3,9 @@
 ## Features
 
 ### The new `Plot.Grid` built on `Plot.Rectangle`
-
 `Plot.Rectangle` is a new type of plot that draws rectangles given values for `x1/x2` and `y1/y2`. We are going to be gradually migrating all rectangle-based plots to this; in the meantime, there probably won't be a need for you to use `Plot.Rectangle` directly unless you're doing some really crazy stuff (and if you are, we would love to hear about it!)
 
-`Plot.Grid` is the first sort of plot that has been rearchitected to leverage `Plot.Rectangle`. As a consequence, `Plot.Grid` can now be used on both `Category` and `Quantitative` scales. `Plot.Grid` is initialized with an xScale, a yScale, and a colorScale. Projections on `Plot.Grid` from various scales are as follows
+`Plot.Grid` has been rearchitected to leverage `Plot.Rectangle`. As a consequence, `Plot.Grid` can now be used on both `Category` and `Quantitative` scales. `Plot.Grid` is initialized with an xScale, a yScale, and a colorScale. Projections on `Plot.Grid` from various scales are as follows
 
 * `Scale.Category` - In order to project data onto a `GridPlot` using a `Scale.Category`, we need to project the `x`/`y` attribute on the `xScale`/`yScale`.
 * `Quantitative` `Scale`s - In order to project data onto a `GridPlot` using a `Quantitative` `Scale` (could include `Scale.Time`, `Scale.Linear`, `Scale.ModifiedLog`), you have to project the lower bound as `x/y` and the upper bound as `x2/y2`.
@@ -38,6 +37,7 @@ pointerInteraction.onMouseMove(function(p) {
 pointerInteraction.onMouseOut(function(p) {
   // some code that cleans up
 });
+plot.registerInteraction(pointerInteraction);
 ```
 
 ### `onWheel()` API on `Dispatcher.Mouse`
@@ -49,7 +49,7 @@ Wheel data can be retrieved from the `Event` passed to the `MouseCallback`.
 
 ## Bugfixes
 
-* `Plot.Line` used to return a `<line>` selection per datum, even though the line is represented by the entire dataset.  Now there is only a `<line>` selection per `Dataset` .
+* `Plot.Line` used to return a `<line>` selection per datum, even though the line is represented by the entire dataset.  Now there is only a `<line>` selection per `Dataset`.
 
 ## API-Breaking Changes
 
