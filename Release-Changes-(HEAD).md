@@ -8,8 +8,8 @@
 
 `GridPlot` is the first sort of plot that has been rearchitected to leverage `RectanglePlot`. As a consequence, `GridPlot` can now be used on both Category and Quantitative scales. `GridPlot` is initialized with an xScale, a yScale, and a colorScale. Projections on `GridPlot` from various scales are as follows
 
-* `CategoryScale` - In order to project data onto a `GridPlot` using a `CategoryScale`, we need to project the `x`/`y` attribute on the `xScale`/`yScale`.
-* `QuantitativeScale` - In order to project data onto a `GridPlot` using a `QuantitativeScale` (could include `TimeScale`, `LinearScale`, `LogScale`), you have to project the lower bound as `x/y` and the upper bound as `x2/y2`.
+* `Scale.Category` - In order to project data onto a `GridPlot` using a `Scale.Category`, we need to project the `x`/`y` attribute on the `xScale`/`yScale`.
+* `Quantitative` `Scale`s - In order to project data onto a `GridPlot` using a `Quantitative` `Scale` (could include `Scale.Time`, `Scale.Linear`, `Scale.ModifiedLog`), you have to project the lower bound as `x/y` and the upper bound as `x2/y2`.
 
 Existing instances of `GridPlot` should continue to work with no modification needed; this feature simply added more functionality to the existing API points.
 
