@@ -11,7 +11,7 @@
 * `CategoryScale` - In order to project data onto a `GridPlot` using a `CategoryScale`, we need to project the `x`/`y` attribute on the `xScale`/`yScale`.
 * `QuantitativeScale` - In order to project data onto a `GridPlot` using a `QuantitativeScale` (could include `TimeScale`, `LinearScale`, `LogScale`), you have to project the lower bound as `x/y` and the upper bound as `x2/y2`.
 
-TODO: Add examples of these things, it's much easier to explain in code than in words.
+Examples of `GridPlot` with (1) a `TimeScale` on the X-axis and a `QuantitativeScale` on the X-axis and (2) a `TimeScale` on the X-axis and a `CategoryScale` on the Y-axis can be found at the following link: http://jsfiddle.net/L861y4s1/1/
 
 ### `getClosestPlotData()` on `Plot`s
 
