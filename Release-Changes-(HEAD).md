@@ -30,7 +30,13 @@ Note that this is done without regard of the shapes of the selections, so this c
 
 ### `onWheel` API on `Dispatcher.Mouse`
 
-When scrolling using the mouse wheel on a document, these would generate a `wheel` event that could be listened to.  Thus, the `onWheel` API has been created on `Dispatcher.Mouse` to expose a callback to call if the `wheel` event has been intercepted.  It defaults to broadcasting the event information through the broadcaster as well as the mouse position as with the best of the event API and can be set/get through the setter/getter API.
+When scrolling using the mouse wheel on a document, these would generate a `wheel` event that could be listened to.  Thus, the `onWheel` API has been created on `Dispatcher.Mouse` to expose a callback to call if the `wheel` event has been intercepted.  The signature is
+
+```typescript
+public onWheel(key: any, callback: MouseCallback): Dispatcher.Mouse
+```
+
+It defaults to broadcasting the event information through the broadcaster as well as the mouse position as with the best of the event API and can be set through the setter API.
 
 ## Bugfixes
 
