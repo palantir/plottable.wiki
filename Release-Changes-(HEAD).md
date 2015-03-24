@@ -2,7 +2,13 @@
 
 ## Features
 ### `component.above` and `component.below` API
-Before, there was a `merge` API that allowed users to place components into a component group for the sake of the components sharing the same cell in the Plottable table.  However, this `merge` API does not describe where the components will render in terms of which component will be on top and which component will be on bottom visually.  In fact, `merge` essentially placed the calling component below the argument component (even though this is not well described).  Thus, `merge` has been renamed to `below` and `above` has been created as its foil, where `a.above(b)` will place `a` on top of `b` and `a.below(b)` will place `a` below `b`.
+Before, there was a `merge` API that allowed users to place components into a component group for the sake of the components sharing the same cell in the Plottable table.
+
+However, this `merge` API does not describe where the components will render in terms of which component will be on top and which component will be on bottom visually.
+
+In fact, `merge` essentially placed the calling component below the argument component (even though this is not well described).
+
+Thus, `merge` has been renamed to `below` and `above` has been created as its foil, where `a.above(b)` will place `a` on top of `b` and `a.below(b)` will place `a` below `b`.
 
 The signatures of both API are as follows:
 ```typescript
