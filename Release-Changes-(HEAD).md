@@ -21,6 +21,9 @@ public below(c: AbstractComponent): Component.Group;
 ## API-Breaking Changes
 * `Component.merge` has been renamed into `Component.below` and `Component.above` now exists as its foil.
 
+## Typescript API-Breaking Changes
+* `Interaction.DoubleClick` no longer extends from `Interaction.Click` as we are modifying the architecture of `Interaction.Click` without disrupting the behavior of `Interaction.DoubleClick`
+
 ## Other notes
 * `Interaction.Hover` has been deprecated due to `Interaction.Pointer` being released in the last release, which uses the new `Interaction` architecture / structure.
 
