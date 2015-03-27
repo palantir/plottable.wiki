@@ -18,6 +18,7 @@ public below(c: AbstractComponent): Component.Group;
 
 ## Bugfixes
 * If undefined points are handed to `Plot.Scatter`, those points are not rendered as consistent with previous behavior.
+* As consistent with other browsers, the `stroke-width` on symbols on `Plot.Scatter` does not scale with the transform by default.
 
 ## API-Breaking Changes
 * `Component.merge` has been renamed into `Component.below` and `Component.above` now exists as its foil.
