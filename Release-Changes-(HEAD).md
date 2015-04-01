@@ -4,6 +4,16 @@
 ### `Interaction.Click` Restructured
 * `Interaction.Click` has been restructured to the new `Interaction` architecture, so that it does not use a concept of a hitBox and reported coordinates are done by `Interaction` translation.
 
+Example Usage:
+```typescript
+var click = new Plottable.Interaction.Click().onClick(function(p){
+    var closestPlotData = scatterPlot.getClosestPlotData(p);
+    closestPlotData.selection.attr("fill", "blue");
+});
+    
+scatterPlot.registerInteraction(click);
+```
+
 ## Bugfixes
 
 ## API-Breaking Changes
