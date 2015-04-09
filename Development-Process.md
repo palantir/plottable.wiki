@@ -1,9 +1,14 @@
 # Bugfixes / Enhancement Requests
-0. Pull latest **develop**
-1. Create a branch off of **develop**, usually named after the ticket (ex: "`1791fix1", "`1684ER`", etc).
-2. Work and commit on branch.
-3. Be sure to write a test for your new feature or the bug you fixed!
-3. Push branch to remote.
-4. [Create a pull request](https://github.com/palantir/plottable/compare) from your branch into **develop**.
-5. Assign a developer to review (probably one of @jtlan or @bluong).
-6. If you receive a [-1], back to step *2* to address concerns.
+1. Pull latest **develop**
+2. Create a branch off of **develop**, usually named after the ticket (ex: "`1791fix1`", "`1684ER`", etc).
+3. Work and commit on branch.
+4. Be sure to write a test for your new feature or the bug you fixed!
+5. Push branch to remote.
+6. [Create a pull request](https://github.com/palantir/plottable/compare) from your branch into **develop**.
+7. Assign a developer to review (probably one of @jtlan or @bluong).
+8. If you receive a [-1], back to step *3* to address concerns.
+
+# Larger Features
+1. Pull latest **develop**.
+2. Create a *feature branch* off of **develop**.
+3. Follow steps **2 through 8** above, but cutting off and merging into your **feature branch** instead of **develop.
