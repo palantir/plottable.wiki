@@ -18,6 +18,7 @@ scatterPlot.registerInteraction(click);
 
 ## Bugfixes
 * `Component.Group` no longer produces extra whitespace. Essentially, `Group` will behave with the combined effect of each of its constituent `Component`s added to a `Table` cell individually ([#1791](https://github.com/palantir/plottable/issues/1791)).
+* An `Axis.Time` with only single-tier configurations no longer occupies extra space where the extra tier would have been ([#1800](https://github.com/palantir/plottable/issues/1800)).
 
 ## API-Breaking Changes
 * `Interaction.Click`'s `callback` setter has been replaced with an `onClick` getter/setter API.
