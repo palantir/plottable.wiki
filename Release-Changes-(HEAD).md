@@ -4,7 +4,7 @@
 Adding a `Component` to a `Table` cell that is already occupied will now merge it above the `Component` that is already there, creating a `Group`. If the `Component` being added or the `Component` already there is a `Group`, they will be combined using `above()`.
 
 ### `Interaction.Click` Restructured
-* `Interaction.Click` has been restructured to the new `Interaction` architecture, so that it does not use a concept of a hitBox and reported coordinates are done by `Interaction` translation.
+* `Interaction.Click` now uses the new `Interaction` architecture. The callback registration method has been renamed to `onClick()`.
 
 Example Usage:
 ```typescript
