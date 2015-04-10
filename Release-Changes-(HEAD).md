@@ -15,6 +15,7 @@ scatterPlot.registerInteraction(click);
 ```
 
 ## Bugfixes
+* `Component.Group` now behaves as though it's not there during layout. Essentially, `Group` will behave with the combined effect of each of its constituent `Component`s added to that cell individually.
 
 ## API-Breaking Changes
 * `Interaction.Click`'s `callback` setter has been replaced with an `onClick` getter/setter API.
