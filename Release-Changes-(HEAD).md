@@ -3,7 +3,7 @@
 ### Adding `Component`s to filled cells in `Table`
 Adding a `Component` to a `Table` cell that is already occupied will now merge it above the `Component` that is already there, creating a `Group`. If the `Component` being added or the `Component` already there is a `Group`, they will be combined using `above()`.
 
-See it in action: http://jsfiddle.net/3h567a36/
+See it in action: http://jsfiddle.net/3h567a36/1/
 
 ### `Interaction.Click` Restructured
 * `Interaction.Click` now uses the new `Interaction` architecture. The callback registration method has been renamed to `onClick()`.
@@ -17,7 +17,7 @@ clickInteraction.onClick(function(point){
 });
 plot.registerInteraction(clickInteraction);
 ```
-See it in action: http://jsfiddle.net/uztbyhnz/
+See it in action: http://jsfiddle.net/uztbyhnz/1/
 
 ## Bugfixes
 * `Component.Group` no longer produces extra whitespace. Essentially, `Group` will behave with the combined effect of each of its constituent `Component`s added to a `Table` cell individually ([#1791](https://github.com/palantir/plottable/issues/1791)).
