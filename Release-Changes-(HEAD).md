@@ -1,6 +1,6 @@
 # v0.52.0
 ### Adding `Component`s to filled cells in `Table`
-Adding a `Component` to a filled cell will now merge it above the `Component` that is already there, creating a `Group`. If the `Component` being added or the `Component` already there is a `Group`, they will be combined using `above()`.
+Adding a `Component` to a `Table` cell that is already occupied will now merge it above the `Component` that is already there, creating a `Group`. If the `Component` being added or the `Component` already there is a `Group`, they will be combined using `above()`.
 
 ## Features
 ### `Interaction.Click` Restructured
