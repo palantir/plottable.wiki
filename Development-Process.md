@@ -11,4 +11,4 @@
 # Larger Features
 1. Pull latest **develop**.
 2. Create a *feature branch* off of **develop**.
-3. Follow steps **2 through 8** above, but cutting off and merging into your **feature branch** instead of **develop.
+3. Follow steps **2 through 8** above, but cutting off and merging into your **feature branch** instead of **develop. Tag any pull requests with the [Side Branch] tag.
