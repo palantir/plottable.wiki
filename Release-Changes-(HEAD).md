@@ -2,6 +2,7 @@
 ## Features
 
 ## Bugfixes
+* Plottable stops reading colors from CSS when a maximum of 256 colors is reached (#1834)
 
 ## API-Breaking Changes
 
