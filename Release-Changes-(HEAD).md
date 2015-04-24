@@ -48,6 +48,14 @@ These are subclasses of `DragBoxLayer` that only allow selection in a single dim
 
 Try them out: http://jsfiddle.net/c9focghu/5/
 
+### `Interaction.DoubleClick`
+`Interaction.DoubleClick` has been refactored.  You can register for the doubleclick event with the following method:
+* `onDoubleClick(callback)`: The callback will be passed the point that was double-clicked.
+
+Note that a doubleclick event is defined by two consecutive mouse click-downs and click-ups within the span of the system-determined doubleclick speed.
+
+Try it out: http://jsfiddle.net/te4kzpp4/1/
+
 ## Bugfixes
 * `Interaction.Drag` now works under CSS transforms ([#1497](https://github.com/palantir/plottable/issues/1497)) and zooming in IE9 ([#1491](https://github.com/palantir/plottable/issues/1491)).
 
