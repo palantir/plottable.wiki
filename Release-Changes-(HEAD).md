@@ -48,6 +48,8 @@ export type Bounds = {
   bottomRight: Point;
 }
 ```
+In a `Bounds` object, the `topLeft` is always the top-left `Point` of the drag box, regardless of how the user is creating or resizing the box.
+
 The box can be shown or hidden using the `boxVisible()` method. Note that the visible box does not necessarily occupy all of the space in the `SelectionBoxLayer`.
 Try it out: http://jsfiddle.net/4pb2yw1y/1/
 
@@ -91,6 +93,9 @@ Each [Touch](https://developer.mozilla.org/en-US/docs/Web/API/Touch) has a uniqu
 
 ## Bugfixes
 * `Interaction.Drag` now works under CSS transforms ([#1497](https://github.com/palantir/plottable/issues/1497)) and zooming in IE9 ([#1491](https://github.com/palantir/plottable/issues/1491)).
+* Constrained tick labels on `Axis.Numeric` now display better ([#1118](https://github.com/palantir/plottable/issues/1118)).
+
+
 
 ## API-Breaking Changes and Upgrade Instructions
 ### `Interaction.Drag` callbacks
@@ -108,7 +113,18 @@ New way: Create a `Component.DragBoxLayer` and combine it with the `Plot` using 
 Old way: Create an `Interaction.Dragbox` and register it to the `Plot`.
 - example: http://jsfiddle.net/dLz743gd/5/
 
-In addition, callbacks registered with `DragBoxLayer` are now passed the `bounds()` of the `DragBoxLayer`. In a `Bounds` object, the `topLeft` is always the top-left `Point` of the drag box, regardless of how the user is creating or resizing the box.
+The methods for registering callbacks on `DragBoxLayer` have also been renamed:
+  * `.dragstart()` → `onDragStart()`
+  * `.drag()` → `onDrag()`
+  * `.dragend()` → `onDragEnd()`
+
+Callbacks registered to `onDragStart()`, `onDrag()`, and `onDragEnd()` are now passed the `Bounds` of the `DragBoxLayer`:
+```Typescript
+export type Bounds = {
+  topLeft: Point;
+  bottomRight: Point;
+}
+```
 
 ## Typescript-only API-Breaking Changes
 
