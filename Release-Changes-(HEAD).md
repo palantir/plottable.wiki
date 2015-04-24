@@ -29,6 +29,8 @@ Try it out: http://jsfiddle.net/xs3zps5w/
 * `onDrag(callback)`: The callback will be passed the starting point and current location of the drag gesture.
 * `onDragEnd(callback)`: The callback will be passed the starting point and ending point of the drag gesture.
 
+In addition, `setupZoomCallback()` has been removed (it was broken anyway). See the section on `Component.DragBoxLayer` to see how to implement this functionality.
+
 Try it out: http://jsfiddle.net/fgns88L7/1/
 
 ### `Component.SelectionBoxLayer`
@@ -64,7 +66,7 @@ Finally, the box can be made resizable by calling `resize(true)` on the `DragBox
 
 Try it out: http://jsfiddle.net/w3e1ax4f/2/
 
-`DragBoxLayer` replaces `Interaction.DragBox`; see below for how to make the transition.
+`DragBoxLayer` replaces `Interaction.DragBox`; see "API-Breaking Changes and Upgrade Instructions" for how to make the transition.
 
 ### `XDragBoxLayer` and `YDragBoxLayer`
 These are subclasses of `DragBoxLayer` that only allow selection in a single dimension.
@@ -72,10 +74,10 @@ These are subclasses of `DragBoxLayer` that only allow selection in a single dim
 Try them out: http://jsfiddle.net/c9focghu/6/
 
 ### `Interaction.DoubleClick`
-`Interaction.DoubleClick` has been refactored.  You can register for the doubleclick event with the following method:
+`Interaction.DoubleClick` has been refactored.  You can register for the double-click event with the following method:
 * `onDoubleClick(callback)`: The callback will be passed the point that was double-clicked.
 
-Note that a doubleclick event is defined by two consecutive mouse click-downs and click-ups within the span of the system-determined doubleclick speed.
+Note that a double-click event is defined by two consecutive mouse click-downs and click-ups within the span of the system-determined double-click speed.
 
 Try it out: http://jsfiddle.net/te4kzpp4/1/
 
