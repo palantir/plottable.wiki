@@ -11,11 +11,13 @@ var twoTierAxisConfig = [
 var threeTierAxisConfig = [
   tier1Config,
   tier2Config,
+  tier3Config
 ];
 
 timeAxis.axisConfigurations([
   twoTierConfig,
-  threeTierConfig
+  threeTierConfig,
+  ...
 ]);
 ```
 Try it out: http://jsfiddle.net/xs3zps5w/
