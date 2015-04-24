@@ -30,11 +30,11 @@ Note that the visible box does not necessarily occupy all of the space in the `S
 Try it out: http://jsfiddle.net/4pb2yw1y/1/
 
 ### `DragBoxLayer`
-A `DragBoxLayer` is a `SelectionBoxLayer` with an `Interaction.Drag` already hooked up. Since this is a `Component` with a built-in `Interaction`, it is in the new `Component.Interactive` namespace.
-You can register for events on `DragBoxLayer`:
+A `DragBoxLayer` is a `SelectionBoxLayer` with an `Interaction.Drag` already hooked up. You can register for events on `DragBoxLayer`:
 * `onDragStart(callback)`
 * `onDrag(callback)`
 * `onDragEnd(callback)`
+
 The callbacks passed to the above methods will be called with the current `bounds()` of the box.
 
 Finally, the box can be made resizable by calling `resize(true)` on the `DragBoxLayer`.
