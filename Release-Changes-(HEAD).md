@@ -91,10 +91,12 @@ type TouchCallback = (ids: number[], idToPoint: { [id: number]: Point; }, e: Tou
 
 Each [Touch](https://developer.mozilla.org/en-US/docs/Web/API/Touch) has a unique identifier, stored in the `ids` array. `idToPoint` stores the location of the touch with a given identifier.
 
+
 ## Bugfixes
 * `Interaction.Drag` now works under CSS transforms ([#1497](https://github.com/palantir/plottable/issues/1497)) and zooming in IE9 ([#1491](https://github.com/palantir/plottable/issues/1491)).
 * Constrained tick labels on `Axis.Numeric` now display better ([#1118](https://github.com/palantir/plottable/issues/1118)).
-
+* `Component`s that are already rendered can be moved into `Group`s ([1823](https://github.com/palantir/plottable/issues/1823).
+* `Plot.StackedBar`, `Plot.StackedArea`, `Plot.Pie`, and `Plot.Grid` now handle `NaN` and `undefined` data more gracefully ([#1838](https://github.com/palantir/plottable/issues/1838), [#1844](https://github.com/palantir/plottable/issues/1844), [#1850](https://github.com/palantir/plottable/issues/1850), [#1851](https://github.com/palantir/plottable/issues/1851))
 
 
 ## API-Breaking Changes and Upgrade Instructions
