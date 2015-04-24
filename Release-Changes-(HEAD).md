@@ -50,7 +50,7 @@ The box can be shown or hidden using the `boxVisible()` method. Note that the vi
 Try it out: http://jsfiddle.net/4pb2yw1y/1/
 
 The box can be re-styled by changing the CSS rules for `.plottable .selection-box-layer .selection-area`.
-Try it out: http://jsfiddle.net/4pb2yw1y/2/
+Try it out: http://jsfiddle.net/4pb2yw1y/3/
 
 ### `DragBoxLayer`
 A `DragBoxLayer` is a `SelectionBoxLayer` with an `Interaction.Drag` already hooked up. You can register for events on `DragBoxLayer`:
@@ -62,14 +62,14 @@ The callbacks passed to the above methods will be called with the current `bound
 
 Finally, the box can be made resizable by calling `resize(true)` on the `DragBoxLayer`.
 
-Try it out: http://jsfiddle.net/w3e1ax4f/
+Try it out: http://jsfiddle.net/w3e1ax4f/2/
 
 `DragBoxLayer` replaces `Interaction.DragBox`; see below for how to make the transition.
 
 ### `XDragBoxLayer` and `YDragBoxLayer`
 These are subclasses of `DragBoxLayer` that only allow selection in a single dimension.
 
-Try them out: http://jsfiddle.net/c9focghu/5/
+Try them out: http://jsfiddle.net/c9focghu/6/
 
 ### `Interaction.DoubleClick`
 `Interaction.DoubleClick` has been refactored.  You can register for the doubleclick event with the following method:
