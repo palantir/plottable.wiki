@@ -46,11 +46,11 @@ export type Bounds = {
   bottomRight: Point;
 }
 ```
-The box can be shown or hidden using the `boxVisible()` method.
-
-Note that the visible box does not necessarily occupy all of the space in the `SelectionBoxLayer`.
-
+The box can be shown or hidden using the `boxVisible()` method. Note that the visible box does not necessarily occupy all of the space in the `SelectionBoxLayer`.
 Try it out: http://jsfiddle.net/4pb2yw1y/1/
+
+The box can be re-styled by changing the CSS rules for `.plottable .selection-box-layer .selection-area`.
+Try it out: http://jsfiddle.net/4pb2yw1y/2/
 
 ### `DragBoxLayer`
 A `DragBoxLayer` is a `SelectionBoxLayer` with an `Interaction.Drag` already hooked up. You can register for events on `DragBoxLayer`:
