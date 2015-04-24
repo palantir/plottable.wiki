@@ -82,16 +82,18 @@ Try it out: http://jsfiddle.net/te4kzpp4/1/
 ## Bugfixes
 * `Interaction.Drag` now works under CSS transforms ([#1497](https://github.com/palantir/plottable/issues/1497)) and zooming in IE9 ([#1491](https://github.com/palantir/plottable/issues/1491)).
 
-## API-Breaking Changes
-* The methods for registering callbacks on `Interaction.Drag` have been renamed:
+## API-Breaking Changes and Upgrade Instructions
+### `Interaction.Drag` callbacks
+The methods for registering callbacks on `Interaction.Drag` have been renamed, although the signatures of the callbacks passed in have not:
   * `.dragstart()` → `onDragStart()`
   * `.drag()` → `onDrag()`
   * `.dragend()` → `onDragEnd()`
 
+### `Interaction.DragBox` replaced by `Component.DragBox`.
+
+
 ## Typescript-only API-Breaking Changes
 
 ## Other notes
-
-## Upgrade Instructions
 
 ### Release Song
