@@ -82,12 +82,12 @@ Note that a double-click event is defined by two consecutive mouse click-downs a
 Try it out: http://jsfiddle.net/te4kzpp4/1/
 
 ### `Dispatcher.Touch` can work on multiple touches
-The callbacks in the API for `Dispatcher.Touch` now have a different signature to account for multiple touches on the screen:
-```typescript
-(ids: number[], idToPoint: { [id: number]: Point; }, e: TouchEvent) => any;
+The callbacks in the API for `Dispatcher.Touch` now have a different signature to account for multiple touches:
+```Typescript
+type TouchCallback = (ids: number[], idToPoint: { [id: number]: Point; }, e: TouchEvent) => any;
 ```
 
-Each Touch is encapsulated into an instance that is ID'd stored in ids.  Thus, `onTouchStart` will store in `ids` the ids of the Touch instances that have been started.  `idToPoint` allows a user to use an id to get to the point correlated with that Touch instance.
+Each [Touch](https://developer.mozilla.org/en-US/docs/Web/API/Touch) has a unique identifier, stored in the `ids` array. `idToPoint` stores the location of the touch with a given identifier.
 
 ## Bugfixes
 * `Interaction.Drag` now works under CSS transforms ([#1497](https://github.com/palantir/plottable/issues/1497)) and zooming in IE9 ([#1491](https://github.com/palantir/plottable/issues/1491)).
