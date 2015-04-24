@@ -89,7 +89,7 @@ The methods for registering callbacks on `Interaction.Drag` have been renamed, a
   * `.drag()` → `onDrag()`
   * `.dragend()` → `onDragEnd()`
 
-### `Interaction.DragBox` replaced by `Component.DragBox`.
+### `Interaction.DragBox` replaced by `Component.DragBoxLayer`.
 
 
 ## Typescript-only API-Breaking Changes
