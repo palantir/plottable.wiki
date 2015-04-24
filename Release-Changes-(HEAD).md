@@ -1,5 +1,26 @@
 # v0.54.0
 ## Features
+### Arbitrary number of tiers on `Axis.Time`
+Previously, `Axis.Time` supported a maximum of two tiers; now it supports any number of tiers. To use this feature, pass a larger number of `TierConfiguration`s into the `axisConfigurations()` method:
+```Javascript
+var twoTierAxisConfig = [
+  tier1Config,
+  tier2Config
+];
+
+var threeTierAxisConfig = [
+  tier1Config,
+  tier2Config,
+];
+
+timeAxis.axisConfigurations([
+  twoTierConfig,
+  threeTierConfig
+]);
+```
+Try it out: http://jsfiddle.net/xs3zps5w/
+
+
 ### `Interaction.Drag`
 `Interaction.Drag` has been refactored. You can register for events with the following methods:
 * `onDragStart(callback)`: The callback will be passed the starting point of the drag gesture.
