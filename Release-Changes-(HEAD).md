@@ -99,12 +99,14 @@ The methods for registering callbacks on `Interaction.Drag` have been renamed, a
 
 ### `Component.DragBoxLayer` replaces `Interaction.DragBox`
 To add a drag box to a `Plot`:
-New way: Create a `Component.DragBoxLayer` and combine it with the `Plot` using a `Group.
-  example: http://jsfiddle.net/77p0z2mj/1/
-Old way: Create an `Interaction.Dragbox` and register it to the `Plot`.
-  example: http://jsfiddle.net/dLz743gd/5/
 
-In addition, callbacks registered with `DragBoxLayer` are now passed the `bounds()` of the `DragBoxLayer`. With the bounds, the top-left `Point` is always the top-left point of the drag box, regardless of how the user is creating or resizing the box.
+New way: Create a `Component.DragBoxLayer` and combine it with the `Plot` using a `Group`.
+- example: http://jsfiddle.net/77p0z2mj/1/
+
+Old way: Create an `Interaction.Dragbox` and register it to the `Plot`.
+- example: http://jsfiddle.net/dLz743gd/5/
+
+In addition, callbacks registered with `DragBoxLayer` are now passed the `bounds()` of the `DragBoxLayer`. In a `Bounds` object, the `topLeft` is always the top-left `Point` of the drag box, regardless of how the user is creating or resizing the box.
 
 ## Typescript-only API-Breaking Changes
 
