@@ -5,11 +5,29 @@
 * `onDragStart(callback)`: The callback will be passed the starting point of the drag gesture.
 * `onDrag(callback)`: The callback will be passed the starting point and current location of the drag gesture.
 * `onDragEnd(callback)`: The callback will be passed the starting point and ending point of the drag gesture.
+
 Try it out here: http://jsfiddle.net/fgns88L7/1/
 
+### `Component.SelectionBoxLayer`
+This `Component` draws a translucent box in the space it occupies. The bounds of the box can be set using the `bounds()` method:
+```Typescript
+bounds(newBounds: Bounds): SelectionBoxLayer;
+```
+A `Bounds` object is used to specify the location of the corners of the box:
+```
+/**
+ * The corners of a box.
+ */
+export type Bounds = {
+  topLeft: Point;
+  bottomRight: Point;
+}
+```
+The box can be shown or hidden using the `boxVisible()` method.
 
+Note that the visible box does not necessarily occupy all of the space in the `SelectionBoxLayer`.
 
-
+Try it out: http://jsfiddle.net/4pb2yw1y/
 ### `DragBoxLayer`
 `DragBoxLayer` is a `Component` that can be used to add a drag-created selection-box. When placed in a cell in a `Table`, it draws a visible box when the user drags inside the 
 
