@@ -1,0 +1,23 @@
+This page tracks changes that have been made on the [`apiRefactor`](https://github.com/palantir/plottable/tree/apiRefactor) branch.
+
+### Module Renames
+* `Component` -> `Components`
+* `Plot` -> `Plots`
+* `Drawer` -> `Drawers`
+* `Scale` -> `Scales`
+* `Animator` -> `Animators`
+* `Axis` -> `Axes`
+* `Dispatcher` -> `Dispatchers`
+* `Interaction` -> `Interactions`
+* `_Util` -> `Utils`
+
+### Removal of Abstract Classes
+* `Plottable.Components.AbstractComponent` -> `Plottable.Component`
+* `Plottable.Plots.AbstractPlot` -> `Plottable.Plot`
+* `Plottable.Plots.AbstractXYPlot` -> `Plottable.XYPlot`
+* `Plottable.Drawers.AbstractDrawer` -> `Plottable.Drawer`
+* `Plottable.Scales.AbstractScale` -> `Plottable.Scale`
+* `Plottable.Scales.AbstractQuantitative` -> `Plottable.QuantitativeScale`
+* `Plottable.Components.AbstractComponentContainer` -> `Plottable.ComponentContainer` (we'll probably convert this into an interface)
+* `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
+* `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
