@@ -9,5 +9,5 @@
 ![creatingpr](https://cloud.githubusercontent.com/assets/1440449/6310875/45b190fa-b910-11e4-988d-3f39f9a7d124.png)
 8. Create the release (aimed at **`master`**), tagged {VERSION}. Add release notes based on [Release Changes page](https://github.com/palantir/plottable/wiki/Release-Changes). Attach **plottable.zip**:
 
-![releasenotes_800](https://cloud.githubusercontent.com/assets/1440449/6311155/8982f320-b913-11e4-8575-d33ea543fea9.png)
+![releasenotes_800](https://cloud.githubusercontent.com/assets/1440449/7335156/571b28b0-eb60-11e4-93b2-a4b26b27f19b.png)
 
