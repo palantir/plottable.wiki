@@ -23,5 +23,13 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
 ## Individual Classes
+### `Component`
+* `_anchor()` -> `anchor()`, now `public`
+* `_computeLayout()` -> `computeLayout()`, now `public`
+* `computeLayout()` now has the following signature:
+```Typescript
+public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
+```
+
 ### `Plot.Bar`
 `barLabelsEnabled()` -> `labelsEnabled()`.
