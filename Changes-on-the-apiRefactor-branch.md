@@ -21,3 +21,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `Plottable.Components.AbstractComponentContainer` -> `Plottable.ComponentContainer` (we'll probably convert this into an interface)
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
+
+## Individual Classes
+### `Plot.Bar`
+`barLabelsEnabled()` -> `labelsEnabled()`.
