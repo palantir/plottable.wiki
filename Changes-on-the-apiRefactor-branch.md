@@ -33,3 +33,7 @@ public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: 
 
 ### `Plot.Bar`
 `barLabelsEnabled()` -> `labelsEnabled()`.
+
+### `Dispatcher`s
+*`onEvent(key, callback)` -> `onEvent(callback)`
+*`onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
