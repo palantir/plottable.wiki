@@ -31,9 +31,20 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
 ```
 
-### `Plot.Bar`
-`barLabelsEnabled()` -> `labelsEnabled()`.
-
 ### `Dispatcher`s
 *`onEvent(key, callback)` -> `onEvent(callback)`
 *`onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
+
+### `Plot.Bar`
+`barLabelsEnabled()` -> `labelsEnabled()`.
+
+### `Scale`s
+* Instead of registering extents, added the following methods:
+  * `public addExtentProvider(provider: Scales.ExtentProvider<D>)`
+  * `public removeExtentProvider(provider: Scales.ExtentProvider<D>)`
+An `ExtentProvider` is a function that supplies an array of extents to a `Scale`:
+```
+export interface ExtentProvider<D> {
+  (scale: Scale<D, any>): D[][];
+}
+```
