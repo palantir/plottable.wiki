@@ -34,6 +34,8 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `_render()` -> `render(immediately: boolean)`
 * `remove()` -> `destroy()`
 * `_requestedSpace()` -> `requestedSpace()`
+* `_isFixedWidth()` -> `fixedWidth()`
+* `_isFixedHeight()` -> `fixedHeight()`
 
 ### `ComponentContainer`
 * `_addComponent(component)` -> `add(component)`
@@ -52,7 +54,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
   * `public addExtentProvider(provider: Scales.ExtentProvider<D>)`
   * `public removeExtentProvider(provider: Scales.ExtentProvider<D>)`
 An `ExtentProvider` is a function that supplies an array of extents to a `Scale`:
-```
+```Typescript
 export interface ExtentProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
