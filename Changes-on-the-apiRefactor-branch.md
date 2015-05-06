@@ -43,7 +43,8 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 *`onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 
 ### `Plot.Bar`
-`barLabelsEnabled()` -> `labelsEnabled()`.
+`barLabelFormatter()` -> `labelFormatter()`
+`barLabelsEnabled()` -> `labelsEnabled()`
 
 ### `Scale`s
 * Instead of registering extents, added the following methods:
