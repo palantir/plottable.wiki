@@ -33,6 +33,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `public _doRender()` -> `protected _render()`
 * `_render()` -> `render(immediately: boolean)`
 * `remove()` -> `destroy()`
+* `_requestedSpace()` -> `requestedSpace()`
 
 ### `ComponentContainer`
 * `_addComponent(component)` -> `add(component)`
