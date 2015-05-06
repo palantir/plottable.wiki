@@ -35,7 +35,7 @@ public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: 
 
 ### `ComponentContainer`
 * `_addComponent(component)` -> `add(component)`
-* `_removeComponent(component)` -> `remove(component)
+* `_removeComponent(component)` -> `remove(component)`
 
 ### `Dispatcher`s
 *`onEvent(key, callback)` -> `onEvent(callback)`
