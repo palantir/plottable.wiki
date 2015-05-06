@@ -26,11 +26,12 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 ### `Component`
 * `_anchor()` -> `anchor()`
 * `_computeLayout()` -> `computeLayout()`
-* `computeLayout()` now has the following signature:
-```Typescript
-public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
-```
-* `_render()` -> `render()`
+  * `computeLayout()` now has the following signature:
+  ```Typescript
+  public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
+  ```
+* `public _doRender()` -> `protected _render()`
+* `_render()` -> `render(immediately: boolean)`
 * `remove()` -> `destroy()`
 
 ### `ComponentContainer`
