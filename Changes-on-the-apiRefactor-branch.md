@@ -31,6 +31,11 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
 ```
 * `_render()` -> `render()`
+* `remove()` -> `destroy()`
+
+### `ComponentContainer`
+* `_addComponent(component)` -> `add(component)`
+* `_removeComponent(component)` -> `remove(component)
 
 ### `Dispatcher`s
 *`onEvent(key, callback)` -> `onEvent(callback)`
@@ -49,3 +54,7 @@ export interface ExtentProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
 ```
+
+### `Table`
+* `addComponent(row, col, component)` -> `addComponent(component, row, col)`
+* `_removeComponent(component)` -> `removeComponent(component)`
