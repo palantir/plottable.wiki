@@ -24,12 +24,13 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 
 ## Individual Classes
 ### `Component`
-* `_anchor()` -> `anchor()`, now `public`
-* `_computeLayout()` -> `computeLayout()`, now `public`
+* `_anchor()` -> `anchor()`
+* `_computeLayout()` -> `computeLayout()`
 * `computeLayout()` now has the following signature:
 ```Typescript
 public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
 ```
+* `_render()` -> `render()`
 
 ### `Dispatcher`s
 *`onEvent(key, callback)` -> `onEvent(callback)`
