@@ -45,7 +45,13 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 *`onEvent(key, callback)` -> `onEvent(callback)`
 *`onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 
-### `Plot.Bar`
+### `Plot`s
+* `datasetOrder()` has been removed.
+* `datasets()` can be used to set order of `Dataset`s.
+* `addDataset()` and `removeDataset()` now only accept `Dataset`s.
+* `getAllSelections` and `getAllPlotData` now take in `Dataset[]`.
+
+### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
 `barLabelsEnabled()` -> `labelsEnabled()`
 
