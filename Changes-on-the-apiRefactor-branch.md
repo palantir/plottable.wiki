@@ -42,8 +42,8 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `_removeComponent(component)` -> `remove(component)`
 
 ### `Dispatcher`s
-*`onEvent(key, callback)` -> `onEvent(callback)`
-*`onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
+* `onEvent(key, callback)` -> `onEvent(callback)`
+* `onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 
 ### `Plot`s
 * `datasetOrder()` has been removed.
