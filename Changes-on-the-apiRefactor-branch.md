@@ -50,6 +50,10 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `datasets()` can be used to set order of `Dataset`s.
 * `addDataset()` and `removeDataset()` now only accept `Dataset`s.
 * `getAllSelections` and `getAllPlotData` now take in `Dataset[]`.
+* `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`:
+```Typescript
+(datum: any, index: number, dataset: Dataset, m: PlotMetadata) => any
+```
 
 ### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
