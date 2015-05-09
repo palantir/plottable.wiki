@@ -1,6 +1,6 @@
 This page tracks changes that have been made on the [`apiRefactor`](https://github.com/palantir/plottable/tree/apiRefactor) branch.
 
-### Module Renames
+# Module Renames
 * `Component` -> `Components`
 * `Plot` -> `Plots`
 * `Drawer` -> `Drawers`
@@ -11,7 +11,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `Interaction` -> `Interactions`
 * `_Util` -> `Utils`
 
-### Removal of Abstract Classes
+# Removal of Abstract Classes
 * `Plottable.Components.AbstractComponent` -> `Plottable.Component`
 * `Plottable.Plots.AbstractPlot` -> `Plottable.Plot`
 * `Plottable.Plots.AbstractXYPlot` -> `Plottable.XYPlot`
@@ -22,8 +22,8 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
-## Individual Classes
-### `Component`
+# Individual Classes
+## `Component`
 * `_anchor()` -> `anchor()`
 * `_computeLayout()` -> `computeLayout()`
   * `computeLayout()` now has the following signature:
@@ -38,15 +38,15 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `_isFixedHeight()` -> `fixedHeight()`
 * `xAlign()` and `yAlign()` now function as getters.
 
-### `ComponentContainer`
+## `ComponentContainer`
 * `_addComponent(component)` -> `add(component)`
 * `_removeComponent(component)` -> `remove(component)`
 
-### `Dispatcher`s
+## `Dispatcher`s
 * `onEvent(key, callback)` -> `onEvent(callback)`
 * `onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 
-### `Plot`s
+## `Plot`s
 * `datasetOrder()` has been removed.
 * `datasets()` can be used to set order of `Dataset`s.
 * `addDataset()` and `removeDataset()` now only accept `Dataset`s.
@@ -56,11 +56,11 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 (datum: any, index: number, dataset: Dataset, m: PlotMetadata) => any
 ```
 
-#### `Plots.Bar`
+### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
 `barLabelsEnabled()` -> `labelsEnabled()`
 
-### `Scale`s
+## `Scale`s
 * Instead of registering extents, added the following methods:
   * `public addExtentProvider(provider: Scales.ExtentProvider<D>)`
   * `public removeExtentProvider(provider: Scales.ExtentProvider<D>)`
@@ -70,12 +70,12 @@ export interface ExtentProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
 ```
-#### QuantitativeScale ####
+### QuantitativeScale
 * `clamp()` removed
 * `interpolate()` removed
 * `numTicks()` removed
 * `rangeRound()` removed
 
-### `Table`
+## `Table`
 * `addComponent(row, col, component)` -> `addComponent(component, row, col)`
 * `_removeComponent(component)` -> `removeComponent(component)`
