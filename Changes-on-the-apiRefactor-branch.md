@@ -56,7 +56,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 (datum: any, index: number, dataset: Dataset, m: PlotMetadata) => any
 ```
 
-### `Plots.Bar`
+#### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
 `barLabelsEnabled()` -> `labelsEnabled()`
 
@@ -70,6 +70,11 @@ export interface ExtentProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
 ```
+#### QuantitativeScale ####
+* `clamp()` removed
+* `interpolate()` removed
+* `numTicks()` removed
+* `rangeRound()` removed
 
 ### `Table`
 * `addComponent(row, col, component)` -> `addComponent(component, row, col)`
