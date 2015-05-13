@@ -60,6 +60,9 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 `barLabelFormatter()` -> `labelFormatter()`
 `barLabelsEnabled()` -> `labelsEnabled()`
 
+### `Plots.Grid`
+* Constructor no longer takes in a `Scales.Color`
+
 ## `Scale`s
 * Instead of registering extents, added the following methods:
   * `public addExtentProvider(provider: Scales.ExtentProvider<D>)`
