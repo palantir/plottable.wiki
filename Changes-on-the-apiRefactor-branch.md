@@ -73,6 +73,9 @@ export interface ExtentProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
 ```
+
+### `Scales.Log`
+* Has been completely deleted
 ### QuantitativeScale
 * `clamp()` removed
 * `interpolate()` removed
