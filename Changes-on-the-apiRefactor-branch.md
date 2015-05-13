@@ -85,3 +85,4 @@ export interface ExtentProvider<D> {
 ## `Table`
 * `addComponent(row, col, component)` -> `addComponent(component, row, col)`
 * `_removeComponent(component)` -> `removeComponent(component)`
+* The type `_IterateLayoutResult` was incorrectly exposed.  Hidden now.
