@@ -22,6 +22,9 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
+# Type exposure
+* `SpaceRequest` is now publically exposed instead of being private `_SpaceRequest`
+
 # Individual Classes
 ## `Component`
 * `_anchor()` -> `anchor()`
