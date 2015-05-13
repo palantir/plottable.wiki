@@ -90,3 +90,7 @@ export interface ExtentProvider<D> {
 ## `Labels`
 * `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`
 * `Plottable.Components.AxisLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.AXIS_LABEL_CLASS`
+* `orient()` -> `orientation()`
+
+## `Axis`
+* `orient()` -> `orientation()`
