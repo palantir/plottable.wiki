@@ -86,3 +86,7 @@ export interface ExtentProvider<D> {
 * `addComponent(row, col, component)` -> `addComponent(component, row, col)`
 * `_removeComponent(component)` -> `removeComponent(component)`
 * The type `_IterateLayoutResult` was incorrectly exposed.  Hidden now.
+
+## `Labels`
+* `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`
+* `Plottable.Components.AxisLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.AXIS_LABEL_CLASS`
