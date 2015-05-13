@@ -37,6 +37,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `_isFixedWidth()` -> `fixedWidth()`
 * `_isFixedHeight()` -> `fixedHeight()`
 * `xAlign()` and `yAlign()` now function as getters.
+* `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
 
 ## `ComponentContainer`
 * `_addComponent(component)` -> `add(component)`
