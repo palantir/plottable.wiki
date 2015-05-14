@@ -70,14 +70,15 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 
 ## `Scale`s
 * Instead of registering extents, added the following methods:
-  * `public addExtentProvider(provider: Scales.ExtentProvider<D>)`
-  * `public removeExtentProvider(provider: Scales.ExtentProvider<D>)`
-An `ExtentProvider` is a function that supplies an array of extents to a `Scale`:
+  * `public addExtentsProvider(provider: Scales.ExtentsProvider<D>)`
+  * `public removeExtentsProvider(provider: Scales.ExtentsProvider<D>)`
+An `ExtentsProvider` is a function that supplies an array of extents to a `Scale`:
 ```Typescript
-export interface ExtentProvider<D> {
+export interface ExtentsProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
 ```
+* `copy` endpoint has been removed
 
 ### `Scales.Log`
 * Has been completely deleted
