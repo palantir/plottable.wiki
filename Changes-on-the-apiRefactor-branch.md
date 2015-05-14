@@ -30,10 +30,10 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 ## `Component`
 * `_anchor()` -> `anchor()`
 * `_computeLayout()` -> `computeLayout()`
-  * `computeLayout()` now has the following signature:
-  ```Typescript
-  public computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
-  ```
+* `computeLayout()` now has the following signature:
+```Typescript
+computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
+```
 * `public _doRender()` -> `protected _render()`
 * `_render()` -> `render(immediately: boolean)`
 * `remove()` -> `destroy()`
@@ -60,6 +60,12 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 ```Typescript
 (datum: any, index: number, dataset: Dataset, m: PlotMetadata) => any
 ```
+* `project()` has been removed in favor of property setters; see below for more details.
+* `attr()` now does no magic; any attributes set using `attr()` will be applied directly to the DOM.
+
+### `XYPlot`
+* `x(accessor, scale)` is now used to set the x property.
+* `y(accessor, scale)` is now used to set the y property.
 
 ### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
