@@ -98,6 +98,10 @@ export interface ExtentsProvider<D> {
 * `addComponent(row, col, component)` -> `addComponent(component, row, col)`
 * `_removeComponent(component)` -> `removeComponent(component)`
 * The type `_IterateLayoutResult` was incorrectly exposed.  Hidden now.
+* `colWeight()` -> `columnWeight()`
+* `rowWeight()` and `columnWeight()` now have getters
+* `padding()` has been split up into `rowPadding()` and `columnPadding()`
+* `rowPadding()` and `columnPadding()` have getters
 
 ## `Labels`
 * `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`
