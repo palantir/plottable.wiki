@@ -98,3 +98,4 @@ export interface ExtentProvider<D> {
 
 ## `Axis`
 * `orient()` -> `orientation()`
+* Now are generic typed to the domain type of the input scale
