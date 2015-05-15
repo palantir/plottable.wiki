@@ -22,7 +22,15 @@ interface AccessorScaleBinding {
 }
 
 ##`x()`, `y()`, and other property setters
-There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
+There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` function and a `Scale`. An `Accessor` has this signature:
+```Typescript
+interface Accessor<T> {
+  (datum: any, index: number, dataset: Dataset, plotMetadata: Plots.PlotMetadata): T;
+}
+```
+Note that the third argument is now the `Dataset`, rather than just the `metadata()` from the `Dataset`.
+
+Here's an example property setter:
 ```Typescript
 x(x: number | Accessor<number>): XYPlot<X, Y>;
 x(x: X | Accessor<X>, xScale: Scale<X, number>): XYPlot<X, Y>;
