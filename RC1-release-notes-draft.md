@@ -1,5 +1,13 @@
 ## Replacing `project()`
-`project()` previously performed a lot of magic in the background. For example, calling `.project("fill", () => "red")`, would set the `"fill"` attribute in the DOM to `"red"`, but calling `.project("x", ...)` set a variety of DOM attributes depending on what kind of `Plot` was used.
+`project()` previously performed a lot of magic in the background. For example, calling
+```Typescript
+plot.project("fill", function(d) { return "red"; });
+```
+would set the `"fill"` attribute in the DOM to `"red"`, but calling
+```Typescript
+plot.project("x", ...);
+```
+set a variety of DOM attributes depending on what kind of `Plot` was used.
 Furthermore, if the second argument to `project()` was a `string`, it would automatically be used as a key into the data (unless the string began with "#"...), meaning that `.project("fill", "red")` didn't do what might be expected.
 
 We have decided to remedy this by splitting the functionality of `project()` into different functions.
