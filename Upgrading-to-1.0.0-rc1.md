@@ -87,8 +87,8 @@ With a global find-replace (with regular expressions):
 * `project("y2", ...)` --> `y2(...)`
 
 With a global find-replace (with regular expressions):
-**FIND**: `\.attr\("(x|y|y0|size|symbol|x1|y1|x2|y2)",\s*`
-**REPLACE**: `.$1(`
+- **FIND**: `\.attr\("(x|y|y0|size|symbol|x1|y1|x2|y2)",\s*`
++ **REPLACE**: `.$1(`
 
 ### Step 3: Converting `Plots.Pie` `project()` calls to property-setter calls
 * `project("inner-radius", ...)` --> `innerRadius(...)`
