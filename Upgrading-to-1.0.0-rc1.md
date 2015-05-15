@@ -104,3 +104,21 @@ With a global find-replace (with regular expressions):
 
 
 # Layout changes
+## Adding `Component`s to `Group` and `Table`
+The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component to a `Group`:
+```Typescript
+group.append(component);
+```
+
+To add a `Component` to a `Table`:
+```Typescript
+table.add(component, rowIndex, columnIndex);
+```
+
+## `above()` and `below()` removed
+These methods had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
+
+Consequently, we have removed these API points. A `Group` must be explicitly created to group multiple `Component`s.
+
+## No automagic `Group`s in `Table`s.
+Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error.
