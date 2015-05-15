@@ -25,6 +25,7 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 # Type exposure
 * `SpaceRequest` is now publically exposed instead of being private `_SpaceRequest`
 * `SelectionArea` type has been removed
+* `Accessor` is now publically exposed instead of being private `_Accessor` and is also generic based on the return type of the function
 
 # Individual Classes
 ## `Component`
