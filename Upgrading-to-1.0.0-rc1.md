@@ -62,6 +62,7 @@ Here is the list of property setters:
 * `Plots.Pie`: `innerRadius()`, `outerRadius()`, and `sectorValue()`
 * `Plots.Scatter`: `size()` and `symbol()`
 
+## Upgrading
 The conversion process to the new API is as follows:
 ### Step 0: `project()` --> `attr()`
 Rename all invocations of `project()` to `attr()`. With a global find-replace:
@@ -100,3 +101,6 @@ With a global find-replace (with regular expressions):
 + **REPLACE**: `.$1Radius(`
 - **FIND**: `\.attr\("value",\s*`
 + **REPLACE**: `.sectorValue(`
+
+
+# Layout changes
