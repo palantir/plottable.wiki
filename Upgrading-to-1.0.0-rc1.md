@@ -109,11 +109,15 @@ The semantics of adding `Component`s to `Group`s and `Table`s has been improved.
 ```Typescript
 group.append(component);
 ```
+This method was previously named `addComponent()` and took a `boolean` flag to signify which end of the `Group` to add to.
 
 To add a `Component` to a `Table`:
 ```Typescript
 table.add(component, rowIndex, columnIndex);
 ```
+This method was previously `addComponent(rowIndex, columnIndex, component)`. To convert:
+- **FIND**: `addComponent\((\d+),\s*(\d+),\s*([^)]+)\)`
++ **REPLACE**: `add($3, $1, $2)`
 
 ## `above()` and `below()` removed
 These methods had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
