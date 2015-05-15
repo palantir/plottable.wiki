@@ -35,7 +35,7 @@ type SpaceRequest = {
 * `SelectionArea` type has been removed.
 * `_Accessor` --> `Accessor` and now takes a generic. The signature has also changed:
 ```Typescript
-export interface Accessor<T> {
+interface Accessor<T> {
   (datum: any, index: number, dataset: Dataset, plotMetadata: Plots.PlotMetadata): T;
 }
 ```
