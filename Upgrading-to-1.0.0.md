@@ -126,3 +126,19 @@ Consequently, we have removed these API points. A `Group` must be explicitly cre
 
 ## No automagic `Group`s in `Table`s.
 Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error.
+
+# Registering for events
+Previously, registering a callback would have been done like this:
+```Typescript
+clickInteraction.onClick(callback);
+```
+and removing it like this:
+```Typescript
+clickInteraction.onClick(null);
+```
+Now, to remove a callback:
+```Typescript
+clickInteraction.offClick(callback); // === operator used to decide which callback to remove
+```
+
+This change means that all `Interactions` now support multiple callbacks.
