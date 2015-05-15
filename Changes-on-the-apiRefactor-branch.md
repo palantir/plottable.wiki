@@ -52,6 +52,9 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 ```
 * `public _doRender()` -> `protected _render()`
 * `_render()` -> `render(immediately: boolean)`
+* `_render()` -> `public renderImmediately()`
+* `render(immediately: boolean)` -> `render()`
+* `renderImmediately()` now returns `this`
 * `remove()` -> `destroy()`
 * `_requestedSpace()` -> `requestedSpace()`
 * `_isFixedWidth()` -> `fixedWidth()`
