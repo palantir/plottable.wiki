@@ -12,7 +12,7 @@ The following modules have been renamed:
 * `Interaction` -> `Interactions`
 * `_Util` -> `Utils`
 
-# Removal of Abstract Classes
+# Abstract Classes Renamed
 Abstract classes been moved up a level and "Abstract" removed from their names:
 * `Plottable.Components.AbstractComponent` -> `Plottable.Component`
 * `Plottable.Plots.AbstractPlot` -> `Plottable.Plot`
