@@ -82,9 +82,12 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 * `project()` has been removed in favor of property setters; see below for more details.
 * `attr()` now does no magic; any attributes set using `attr()` will be applied directly to the DOM.
 
-### `XYPlot`
-* `x(accessor, scale)` is now used to set the x property.
-* `y(accessor, scale)` is now used to set the y property.
+### `XYPlot`s
+* `x(accessor, scale)` is now used to set the `x` property.
+* `y(accessor, scale)` is now used to set the `y` property.
+
+### `Plots.Area`
+* `y0(accessor, scale)` is now used to set the `y0` property.
 
 ### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
@@ -92,6 +95,12 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 
 ### `Plots.Grid`
 * Constructor no longer takes in a `Scales.Color`
+* `x2(accessor, scale)` is now used to set the `x2` property.
+* `y2(accessor, scale)` is now used to set the `y2` property.
+
+### `Plots.Scatter`
+* `size(accessor, scale)` is now used to set the size of symbols.
+* `symbol(accessor)` is now used to set the symbol type.
 
 ## `Scale`s
 * Instead of registering extents, added the following methods:
