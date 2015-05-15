@@ -1,0 +1,39 @@
+## Replacing `project()`
+`project()` previously performed a lot of magic in the background. For example, calling `.project("fill", () => "red")`, would set the `"fill"` attribute in the DOM to `"red"`, but calling `.project("x", ...)` set a variety of DOM attributes depending on what kind of `Plot` was used.
+Furthermore, if the second argument to `project()` was a `string`, it would automatically be used as a key into the data (unless the string began with "#"...), meaning that `.project("fill", "red")` didn't do what might be expected.
+
+We have decided to remedy this by splitting the functionality of `project()` into different functions.
+##`attr()`
+`attr()` previously existed as an alias for `project()`. Now, it directly sets DOM attributes to the results of an `Accessor` and a `Scale`:
+```Typescript
+attr(attr: string, attrValue: number | string | Accessor<number> | Accessor<string>): Plot;
+attr<A>(attr: string, attrValue: A | Accessor<A>, scale: Scale<A, number | string>): Plot;
+```
+Example invocations:
+* `plot.attr("stroke-width", 2);`
+* `plot.attr("fill", "pink");`
+* `plot.attr("fill", function(d) { return d.value >= 0 ? "green" : "red"; });`
+* `plot.attr("stroke", function(d) { return d.type; }, colorScale);`
+
+`attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
+interface AccessorScaleBinding {
+  accessor: Accessor;
+  scale?: Scale;
+}
+
+##`x()`, `y()`, and other property setters
+There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
+```Typescript
+x(x: number | Accessor<number>): XYPlot<X, Y>;
+x(x: X | Accessor<X>, xScale: Scale<X, number>): XYPlot<X, Y>;
+```
+`x()` is used to set the "x" property on an `XYPlot`: the previous invocation would have been something like `project("x", function(d) { return d.x; }, xScale)`. Now, instead:
+```Typescript
+plot.x(function(d) { return d.x; }, xScale);
+```
+Here is the list of property setters:
+* All `XYPlot`s: `x()` and `y()`
+* `Plots.Area`: `y0`
+* `Plots.Grid`: `x2()` and `y2()`
+* `Plots.Pie`: `innerRadius()`, `outerRadius()`, and `sectorValue()`
+* `Plots.Scatter`: `size()` and `symbol()`
