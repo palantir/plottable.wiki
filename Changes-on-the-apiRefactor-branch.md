@@ -1,6 +1,7 @@
 This page tracks changes that have been made on the [`apiRefactor`](https://github.com/palantir/plottable/tree/apiRefactor) branch.
 
 # Module Renames
+The following modules have been renamed:
 * `Component` -> `Components`
 * `Plot` -> `Plots`
 * `Drawer` -> `Drawers`
@@ -12,20 +13,32 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 * `_Util` -> `Utils`
 
 # Removal of Abstract Classes
+Abstract classes been moved up a level and "Abstract" removed from their names:
 * `Plottable.Components.AbstractComponent` -> `Plottable.Component`
 * `Plottable.Plots.AbstractPlot` -> `Plottable.Plot`
 * `Plottable.Plots.AbstractXYPlot` -> `Plottable.XYPlot`
 * `Plottable.Drawers.AbstractDrawer` -> `Plottable.Drawer`
 * `Plottable.Scales.AbstractScale` -> `Plottable.Scale`
 * `Plottable.Scales.AbstractQuantitative` -> `Plottable.QuantitativeScale`
-* `Plottable.Components.AbstractComponentContainer` -> `Plottable.ComponentContainer` (we'll probably convert this into an interface)
+* `Plottable.Components.AbstractComponentContainer` -> `Plottable.ComponentContainer`
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
-# Type exposure
-* `SpaceRequest` is now publically exposed instead of being private `_SpaceRequest`
-* `SelectionArea` type has been removed
-* `Accessor` is now publically exposed instead of being private `_Accessor` and is also generic based on the return type of the function
+# Types
+* `_SpaceRequest` -> `SpaceRequest`. The signature of this type has also changed:
+```Typescript
+type SpaceRequest = {
+  minWidth: number;
+  minHeight: number;
+}
+```
+* `SelectionArea` type has been removed.
+* `_Accessor` --> `Accessor` and now takes a generic. The signature has also changed:
+```Typescript
+export interface Accessor<T> {
+  (datum: any, index: number, dataset: Dataset, plotMetadata: Plots.PlotMetadata): T;
+}
+```
 
 # Individual Classes
 ## `Component`
