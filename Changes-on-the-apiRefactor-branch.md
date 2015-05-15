@@ -29,7 +29,9 @@ This page tracks changes that have been made on the [`apiRefactor`](https://gith
 
 # Individual Classes
 ## `Component`
+* `above()` removed.
 * `_anchor()` -> `anchor()`
+* `below()` removed.
 * `_computeLayout()` -> `computeLayout()`
 * `computeLayout()` now has the following signature:
 ```Typescript
@@ -43,10 +45,13 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 * `_isFixedHeight()` -> `fixedHeight()`
 * `xAlign()` and `yAlign()` now function as getters.
 * `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
+* added `onAnchor(ComponentCallback)`/`offAnchor(ComponentCallback)`
+* added `onDetach(ComponentCallback)`/`offDetach(ComponentCallback)`
 
-## `ComponentContainer`
-* `_addComponent(component)` -> `add(component)`
-* `_removeComponent(component)` -> `remove(component)`
+## `Group`
+* `.addComponent(Component, boolean)` -> `append(Component)`
+* Added `has(Component)`.
+* `removeComponent(component)` -> `remove(component)`
 
 ## `Dispatcher`s
 * `onEvent(key, callback)` -> `onEvent(callback)`
@@ -89,6 +94,7 @@ export interface ExtentsProvider<D> {
 
 ### `Scales.Log`
 * Has been completely deleted
+
 ### QuantitativeScale
 * `clamp()` removed
 * `interpolate()` removed
@@ -96,13 +102,13 @@ export interface ExtentsProvider<D> {
 * `rangeRound()` removed
 
 ## `Table`
-* `addComponent(row, col, component)` -> `addComponent(component, row, col)`
-* `_removeComponent(component)` -> `removeComponent(component)`
+* `addComponent(row, col, component)` -> `add(component, row, col)`
+* `_removeComponent(component)` -> `remove(component)`
 * The type `_IterateLayoutResult` was incorrectly exposed.  Hidden now.
 * `colWeight()` -> `columnWeight()`
-* `rowWeight()` and `columnWeight()` now have getters
+* `rowWeight()` and `columnWeight()` also function as getters
 * `padding()` has been split up into `rowPadding()` and `columnPadding()`
-* `rowPadding()` and `columnPadding()` have getters
+* `rowPadding()` and `columnPadding()` also function as getters
 
 ## `Labels`
 * `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`
