@@ -21,7 +21,7 @@ interface AccessorScaleBinding {
   scale?: Scale;
 }
 
-##`x()`, `y()`, and other property setters
+##Property setters
 There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` function and a `Scale`. An `Accessor` has this signature:
 ```Typescript
 interface Accessor<T> {
