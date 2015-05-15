@@ -36,8 +36,8 @@ attr<A>(attr: string, attrValue: A | Accessor<A>, scale: Scale<A, number | strin
 Example invocations:
 * `plot.attr("stroke-width", 2);`
 * `plot.attr("fill", "pink");`
-* `plot.attr("fill", function(d) { return d.value >= 0 ? "green" : "red"; });
-* `plot.attr("stroke", function(d) { return d.type; }, colorScale);
+* `plot.attr("fill", function(d) { return d.value >= 0 ? "green" : "red"; });`
+* `plot.attr("stroke", function(d) { return d.type; }, colorScale);`
 
 `attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
 interface AccessorScaleBinding {
