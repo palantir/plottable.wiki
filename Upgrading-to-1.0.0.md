@@ -144,3 +144,13 @@ clickInteraction.offClick(callback); // === operator used to decide which callba
 ```
 
 This change means that all `Interactions` now support multiple callbacks.
+
+# Bugfixes
+If you were previously using a `Scales.Color` inside an `Accessor`:
+```Typescript
+plot.project("fill", function(d) { return colorScale.scale(d.type); });
+```
+The `Scale`'s domain would have expanded to cover all the data, which was an error. `Scale`s must be passed as the third argument to `attr()` (or the second argument to the property setters) for the `Scale` to `autoDomain()` over all the data. Instead, do this:
+```Typescript
+plot.attr("fill", function(d) { return d.type; }, colorScale);
+```
