@@ -23,6 +23,8 @@ Example invocations:
 * `plot.attr("fill", function(d) { return d.value >= 0 ? "green" : "red"; });`
 * `plot.attr("stroke", function(d) { return d.type; }, colorScale);`
 
+The `Scale` *must be passed as the third argument* for it to `autoDomain()` over the data passing through it.
+
 `attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
 interface AccessorScaleBinding {
   accessor: Accessor;
@@ -53,3 +55,11 @@ Here is the list of property setters:
 * `Plots.Grid`: `x2()` and `y2()`
 * `Plots.Pie`: `innerRadius()`, `outerRadius()`, and `sectorValue()`
 * `Plots.Scatter`: `size()` and `symbol()`
+
+
+# Bugfixes
+If you were previously using a `Scales.Color` inside an `Accessor`:
+```Typescript
+plot.project("fill", function(d) { return colorScale.scale(d.type); });
+```
+The `Scale`'s domain would have expanded to cover all the data, which was an error. `Scale`s must be passed as the third argument to `attr()` (or the second argument to the property setters) for the `Scale` to `autoDomain()` over all the data.
