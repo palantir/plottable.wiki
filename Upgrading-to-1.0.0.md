@@ -39,6 +39,8 @@ Example invocations:
 * `plot.attr("fill", function(d) { return d.value >= 0 ? "green" : "red"; });`
 * `plot.attr("stroke", function(d) { return d.type; }, colorScale);`
 
+The `Scale` *must be passed as the third argument* for it to `autoDomain()` over the data passing through it.
+
 `attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
 interface AccessorScaleBinding {
   accessor: Accessor;
