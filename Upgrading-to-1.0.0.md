@@ -277,6 +277,11 @@ var group = new Plottable.Components.Group([componentB, componentA]);
 var group = new Plottable.Components.Group([componentB, componentA]); 
 ```
 
+```Typescript
+// previously: group.below(component);
+group.append(component);
+```
+
 ## No automagic `Group`s in `Table`s.
 Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error.
 
