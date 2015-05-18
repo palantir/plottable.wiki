@@ -63,6 +63,7 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 * `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
 * added `onAnchor(ComponentCallback)`/`offAnchor(ComponentCallback)`
 * added `onDetach(ComponentCallback)`/`offDetach(ComponentCallback)`
+* `hitBox()` removed.
 
 ## `Group`
 * `.addComponent(Component, boolean)` -> `append(Component)`
