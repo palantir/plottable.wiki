@@ -1,4 +1,4 @@
-## Theme of release 1.0.0-rc1
+## Theme of the 1.0.0-rc series
 
 We are preparing for the 1.0 release by cleaning up a number of known issues in the Plottable API to commit to maintaining backwards compatibility after we release 1.0.  That means there are a number of backwards-incompatible changes in this release.
 
