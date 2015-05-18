@@ -148,10 +148,12 @@ Example invocations:
 The `Scale` *must be passed as the third argument* for it to `autoDomain()` over the data passing through it.
 
 `attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
+```Typescript
 interface AccessorScaleBinding {
   accessor: Accessor;
   scale?: Scale;
 }
+```
 
 ## `x()`, `y()`, and other property setters
 There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
@@ -163,6 +165,9 @@ x(x: X | Accessor<X>, xScale: Scale<X, number>): XYPlot<X, Y>;
 ```Typescript
 plot.x(function(d) { return d.x; }, xScale);
 ```
+
+Invoking a property setter with no arguments will return an `AccessorScaleBinding` for that property.
+
 Here is the list of property setters:
 * All `XYPlot`s: `x()` and `y()`
 * `Plots.Area`: `y0`
@@ -209,6 +214,32 @@ With a global find-replace (with regular expressions):
 + **REPLACE**: `.$1Radius(`
 - **FIND**: `\.attr\("value",\s*`
 + **REPLACE**: `.sectorValue(`
+
+
+# Working with `Dataset`s
+Since keys are no longer used to register `Dataset`s, operations involving `Dataset`s are now done by using the `Dataset`s directly. For example, to loop over all `Dataset`s in a `Plot`:
+```Typescript
+var datasets = plot.datasets(); // Dataset[]
+datasets.forEach((dataset) => {
+  ...
+});
+```
+
+Methods that previously accepted keys associated with `Dataset`s now take the `Dataset` directly. For example, to get the `Selection`s associated with a particular `Dataset`:
+```Typescript
+var selectionsOfInterest = plot.getAllSelections(datasetOfInterest);
+```
+
+Previously `generateProjectors()` was used to get the projectors (scaled `Accessor`s) associated with particular `Dataset` keys. Since the property-setting methods and `attr()` [now function as getters](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project), they can be used to retrieve instead:
+```Typescript
+var yBinding = plot.y();
+var yAccessor = yBinding.accessor;
+plot.datasets().forEach((dataset) => {
+  var yValues = dataset.data().map((datum, index) => yAccessor(datum, index, dataset));
+  // do something with the y-values
+  ...
+});
+```
 
 
 # Layout changes
