@@ -17,6 +17,7 @@ Abstract classes have been renamed as follows:
 * `Plottable.Plots.AbstractXYPlot` -> `Plottable.XYPlot`
 * `Plottable.Drawers.AbstractDrawer` -> `Plottable.Drawer`
 * `Plottable.Scales.AbstractScale` -> `Plottable.Scale`
+* `Plottable.Axes.AbstractAxis` -> `Plottable.Axis`
 * `Plottable.Scales.AbstractQuantitative` -> `Plottable.QuantitativeScale`
 * `Plottable.Components.AbstractComponentContainer` -> `Plottable.ComponentContainer`
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
