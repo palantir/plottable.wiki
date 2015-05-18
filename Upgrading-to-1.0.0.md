@@ -284,8 +284,18 @@ Now, to remove a callback:
 ```Typescript
 clickInteraction.offClick(callback); // === operator used to decide which callback to remove
 ```
-
 This change means that all `Interactions` now support multiple callbacks.
+
+# Attaching and Removing Interactions
+The semantics for attaching `Interaction`s has been changed to make it clearer that an `Interaction` can only be attached to one `Component` at a time:
+```Typescript
+// previously: component.registerInteraction(interaction);
+interaction.attachTo(component);
+```
+
+`Interaction`s can now also be detached from `Component`s:
+```Typescript
+interaction.detachFrom(component);
 
 # Bugfixes
 If you were previously using a `Scales.Color` inside an `Accessor`:
