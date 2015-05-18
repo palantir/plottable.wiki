@@ -13,4 +13,4 @@ Code Formatting
   * For example, Github allows the usage of "```typescript" in order to achieve formatting and syntax highlighting in Typescript.
 
 Markdown issues
-* Always include a space after a ## for headers.  The wiki accepts `##Header` but the releases page only accepts `## Header`
+* Always include a space after a `#` for headers.  The wiki accepts `##Header` but the releases page only accepts `## Header`
