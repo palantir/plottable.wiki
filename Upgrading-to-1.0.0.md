@@ -50,6 +50,7 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 * `hitBox()` removed.
 * `_isFixedWidth()` -> `fixedWidth()`
 * `_isFixedHeight()` -> `fixedHeight()`
+* `registerInteraction()` removed; see ["Attaching and Removing `Interaction`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#attaching-and-removing-interactions) for details.
 * `remove()` -> `destroy()`
 * `_render()` -> `public renderImmediately()`
 * `_requestedSpace()` -> `requestedSpace()`
@@ -264,9 +265,17 @@ This method was previously `addComponent(rowIndex, columnIndex, component)`. To 
 + **REPLACE**: `add($3, $1, $2)`
 
 ## `above()` and `below()` removed
-These methods had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
+`above()` and `below()` had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
+Consequently, we have removed these API points. A `Group` must be explicitly created to group multiple `Component`s:
+```Typescript
+// previously: componentA.above(componentB);
+var group = new Plottable.Components.Group([componentB, componentA]); 
+```
 
-Consequently, we have removed these API points. A `Group` must be explicitly created to group multiple `Component`s.
+```Typescript
+// previously: componentB.below(componentA);
+var group = new Plottable.Components.Group([componentB, componentA]); 
+```
 
 ## No automagic `Group`s in `Table`s.
 Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error.
@@ -286,7 +295,7 @@ clickInteraction.offClick(callback); // === operator used to decide which callba
 ```
 This change means that all `Interactions` now support multiple callbacks.
 
-# Attaching and Removing Interactions
+# Attaching and Removing `Interaction`s
 The semantics for attaching `Interaction`s has been changed to make it clearer that an `Interaction` can only be attached to one `Component` at a time:
 ```Typescript
 // previously: component.registerInteraction(interaction);
