@@ -11,3 +11,6 @@ Functions need Parentheses
 Code Formatting
 * When writing down code, please use some sort of formatting tool so that the code can be more easily read.
   * For example, Github allows the usage of "```typescript" in order to achieve formatting and syntax highlighting in Typescript.
+
+Markdown issues
+* Always include a space after a ## for headers.  The wiki accepts `##Header` but the releases page only accepts `## Header`
