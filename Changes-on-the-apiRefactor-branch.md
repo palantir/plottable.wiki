@@ -39,6 +39,7 @@ interface Accessor<T> {
   (datum: any, index: number, dataset: Dataset, plotMetadata: Plots.PlotMetadata): T;
 }
 ```
+* `_IterateLayoutResult` no longer exported.
 
 # Individual Classes
 ## `Component`
@@ -51,9 +52,7 @@ interface Accessor<T> {
 computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
 ```
 * `public _doRender()` -> `protected _render()`
-* `_render()` -> `render(immediately: boolean)`
 * `_render()` -> `public renderImmediately()`
-* `render(immediately: boolean)` -> `render()`
 * `renderImmediately()` now returns `this`
 * `remove()` -> `destroy()`
 * `_requestedSpace()` -> `requestedSpace()`
@@ -130,7 +129,6 @@ export interface ExtentsProvider<D> {
 ## `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
 * `_removeComponent(component)` -> `remove(component)`
-* The type `_IterateLayoutResult` was incorrectly exposed.  Hidden now.
 * `colWeight()` -> `columnWeight()`
 * `rowWeight()` and `columnWeight()` also function as getters
 * `padding()` has been split up into `rowPadding()` and `columnPadding()`
