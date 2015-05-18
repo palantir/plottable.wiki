@@ -67,7 +67,7 @@ See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrad
 
 ## `Plot`s
 * `datasetOrder()` removed.
-* `datasets()` can be used to set order of `Dataset`s.
+* `datasets()` can be used to set order of `Dataset`s; see ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `addDataset()` and `removeDataset()` now only accept `Dataset`s:
 ```Typescript
 public addDataset(dataset: Dataset);
@@ -223,6 +223,11 @@ var datasets = plot.datasets(); // Dataset[]
 datasets.forEach((dataset) => {
   ...
 });
+```
+
+Reversing the order of `Dataset`s in a `Plot`:
+```Typescript
+plot.datasets(plot.datasets().reverse());
 ```
 
 Methods that previously accepted keys associated with `Dataset`s now take the `Dataset` directly. For example, to get the `Selection`s associated with a particular `Dataset`:
