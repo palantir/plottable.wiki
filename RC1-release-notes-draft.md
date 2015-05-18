@@ -7,9 +7,9 @@ To provide the best experience to our users, we are rolling out incremental rele
 
 ## Theme of the 1.0.0-rc series
 
-This is backwards-incompatible series, and we hope that these release candidates will help make the upgrade as smooth as possible for you all, by allowing you to test early, and often.
+Because of the breaking changes between v0.54.0 and v1.0.0, our goal is that these release candidates will help make the upgrade as smooth as possible for you all, by allowing you to test early, and often.
 
-We're asking our users to **please test with these release candidates** and make sure they're able to migrate to the new feature set without losing functionality.  _If you encounter any issues, please file issues here._
+**Please test with these release candidates** and make sure you're able to migrate to the new feature set without losing functionality.  _If you encounter any issues, please file issues here._
 
 A description of the major changes is below.  Full instructions on migrating from v0.54.0 to v1.0.0 will be kept updated in our [Upgrading to 1.0.0 Guide](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0)
 
