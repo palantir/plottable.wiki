@@ -43,10 +43,12 @@ Example invocations:
 The `Scale` *must be passed as the third argument* for it to `autoDomain()` over the data passing through it.
 
 `attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
+```Typescript
 interface AccessorScaleBinding {
   accessor: Accessor;
   scale?: Scale;
 }
+```
 
 ## Property setters
 There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` function and a `Scale`. An `Accessor` has this signature:
