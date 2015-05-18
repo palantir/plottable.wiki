@@ -1,3 +1,11 @@
+## Theme of release 1.0.0-rc1
+
+We are preparing for the 1.0 release by cleaning up a number of known issues in the Plottable API to commit to maintaining backwards compatibility after we release 1.0.  That means there are a number of backwards-incompatible changes in this release.
+
+We're asking our users to please test with these release candidates and make sure they're able to migrate to the new feature set without losing functionality.  If you encounter any issues, please file issues here.
+
+A description of the major changes is below.  Full instructions on migrating from the 0.54.0 release to 1.0.0 will be kept updated here: <https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0>
+
 ## Replacing `project()`
 `project()` previously performed a lot of magic in the background. For example, calling
 ```Typescript
@@ -58,6 +66,8 @@ Here is the list of property setters:
 
 
 # Bugfixes
+* `Interaction.PanZoom` now works well when attaching a `Scale.ModifiedLog` to it.
+* Registering `Interaction.PanZoom` before the plot has rendered does not break.
 If you were previously using a `Scales.Color` inside an `Accessor`:
 ```Typescript
 plot.project("fill", function(d) { return colorScale.scale(d.type); });
