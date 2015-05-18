@@ -1,10 +1,20 @@
+# Overview
+
+## Why 1.0.0?
+
+There a number of known issues in the Plottable API that require breaking backwards compatibility to fix. **That means there are a number of backwards-incompatible changes in this release.** We are working hard to remedy these problems, and get the API in a state that will allow us to maintain backwards compatibility for all releases after 1.0.0.
+
+To provide the best experience to our users, we are rolling out incremental release candidate releases to allow for pre-integration testing with products our team works closely with. These release candidates are not meant for production consumption, but are meant as testing resources.
+
 ## Theme of the 1.0.0-rc series
 
-We are preparing for the 1.0 release by cleaning up a number of known issues in the Plottable API to commit to maintaining backwards compatibility after we release 1.0.  That means there are a number of backwards-incompatible changes in this release.
+This is backwards-incompatible series, and we hope that these release candidates will help make the upgrade as smooth as possible for you all, by allowing you to test early, and often.
 
-We're asking our users to please test with these release candidates and make sure they're able to migrate to the new feature set without losing functionality.  If you encounter any issues, please file issues here.
+We're asking our users to **please test with these release candidates** and make sure they're able to migrate to the new feature set without losing functionality.  _If you encounter any issues, please file issues here._
 
-A description of the major changes is below.  Full instructions on migrating from the 0.54.0 release to 1.0.0 will be kept updated here: <https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0>
+A description of the major changes is below.  Full instructions on migrating from the 0.54.0 release to 1.0.0 will be kept updated in our [Upgrading to 1.0.0 Guide](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0)
+
+# Major changes
 
 ## Replacing `project()`
 `project()` previously performed a lot of magic in the background. For example, calling
