@@ -68,7 +68,7 @@ Here is the list of property setters:
 # Bugfixes
 * `Interaction.PanZoom` now works well when attaching a `Scale.ModifiedLog` to it.
 * Registering `Interaction.PanZoom` before the plot has rendered does not break.
-If you were previously using a `Scales.Color` inside an `Accessor`:
+* If you were previously using a `Scales.Color` inside an `Accessor`:
 ```Typescript
 plot.project("fill", function(d) { return colorScale.scale(d.type); });
 ```
