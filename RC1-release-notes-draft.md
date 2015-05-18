@@ -64,6 +64,9 @@ Here is the list of property setters:
 * `Plots.Pie`: `innerRadius()`, `outerRadius()`, and `sectorValue()`
 * `Plots.Scatter`: `size()` and `symbol()`
 
+## Method Renames
+
+A number of methods and protected fields have changed.  These are documented in the upgrading guide: <https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0>
 
 # Bugfixes
 * `Interaction.PanZoom` now works well when attaching a `Scale.ModifiedLog` to it.
