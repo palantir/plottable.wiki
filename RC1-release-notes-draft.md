@@ -19,7 +19,7 @@ set a variety of DOM attributes depending on what kind of `Plot` was used.
 Furthermore, if the second argument to `project()` was a `string`, it would automatically be used as a key into the data (unless the string began with "#"...), meaning that `.project("fill", "red")` didn't do what might be expected.
 
 We have decided to remedy this by splitting the functionality of `project()` into different functions.
-##Using `attr()` to set attributes
+## Using `attr()` to set attributes
 `attr()` previously existed as an alias for `project()`. Now, it directly sets DOM attributes to the results of an `Accessor` and a `Scale`:
 ```Typescript
 attr(attr: string, attrValue: number | string | Accessor<number> | Accessor<string>): Plot;
@@ -39,7 +39,7 @@ interface AccessorScaleBinding {
   scale?: Scale;
 }
 
-##Property setters
+## Property setters
 There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` function and a `Scale`. An `Accessor` has this signature:
 ```Typescript
 interface Accessor<T> {
