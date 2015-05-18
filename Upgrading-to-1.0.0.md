@@ -1,4 +1,4 @@
-#Module Renames
+# Module Renames
 The following modules have been renamed:
 * `Component` -> `Components`
 * `Plot` -> `Plots`
@@ -10,7 +10,7 @@ The following modules have been renamed:
 * `Interaction` -> `Interactions`
 * `_Util` -> `Utils`
 
-#Abstract Class Renames
+# Abstract Class Renames
 Abstract classes have been renamed as follows:
 * `Plottable.Components.AbstractComponent` -> `Plottable.Component`
 * `Plottable.Plots.AbstractPlot` -> `Plottable.Plot`
@@ -22,12 +22,117 @@ Abstract classes have been renamed as follows:
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
-#Removal of `project()`
+# Changes to Types
+* `_SpaceRequest` -> `SpaceRequest`. The signature of this type has also changed:
+```Typescript
+type SpaceRequest = {
+  minWidth: number;
+  minHeight: number;
+}
+```
+* `SelectionArea` type has been removed.
+* `_Accessor` --> `Accessor` and now takes a generic. The signature has also changed:
+```Typescript
+interface Accessor<T> {
+  (datum: any, index: number, dataset: Dataset, plotMetadata: Plots.PlotMetadata): T;
+}
+```
+
+# Method Renames (by class)
+## `Component`
+* `_anchor()` -> `anchor()`
+* `_computeLayout()` -> `computeLayout()`. The signature of this method has also been changed to:
+```Typescript
+computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
+```
+* `public _doRender()` -> `protected _render()`
+* `hitBox()` removed.
+* `_isFixedWidth()` -> `fixedWidth()`
+* `_isFixedHeight()` -> `fixedHeight()`
+* `remove()` -> `destroy()`
+* `_render()` -> `public renderImmediately()`
+* `_requestedSpace()` -> `requestedSpace()`
+* `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
+
+## `Group`
+* `.addComponent(Component, boolean)` -> `append(Component)`
+* Added `has(Component)`.
+* `removeComponent(component)` -> `remove(component)`
+
+## `Dispatcher`s
+* `onEvent(key, callback)` -> `onEvent(callback)`
+* `onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
+See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#registering-for-events) for details.
+
+## `Plot`s
+* `datasetOrder()` removed.
+* `datasets()` can be used to set order of `Dataset`s.
+* `addDataset()` and `removeDataset()` now only accept `Dataset`s:
+```Typescript
+public addDataset(dataset: Dataset);
+public removeDataset(dataset: Dataset);
+```
+* `getAllSelections` and `getAllPlotData` now take in `Dataset[]`.
+* `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
+* `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
+* `attr()` now does no magic; any attributes set using `attr()` will be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
+
+## `Plots.Bar`
+`barLabelFormatter()` -> `labelFormatter()`
+`barLabelsEnabled()` -> `labelsEnabled()`
+
+## `Plots.Grid`
+* Constructor no longer takes in a `Scales.Color`.
+
+## `Scale`s
+* Instead of registering extents, added the following methods:
+  * `public addExtentsProvider(provider: Scales.ExtentsProvider<D>)`
+  * `public removeExtentsProvider(provider: Scales.ExtentsProvider<D>)`
+An `ExtentsProvider` is a function that supplies an array of extents to a `Scale`:
+```Typescript
+export interface ExtentsProvider<D> {
+  (scale: Scale<D, any>): D[][];
+}
+```
+* `copy()` removed.
+
+### `Scales.Log`
+* Has been completely deleted
+
+### QuantitativeScale
+* `clamp()` removed
+* `interpolate()` removed
+* `numTicks()` removed
+* `rangeRound()` removed
+
+## `Table`
+* `addComponent(row, col, component)` -> `add(component, row, col)`
+* `_removeComponent(component)` -> `remove(component)`
+* `colWeight()` -> `columnWeight()`
+* `padding()` has been split into `rowPadding()` and `columnPadding()`
+
+## `Labels`
+* `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`. To recreate its functionality:
+```Typescript
+var titleLabel = new Plottable.Components.Label("My Title");
+titleLabel.classed(Plottable.Components.Label.TITLE_LABEL_CLASS, true);
+```
+* `Plottable.Components.AxisLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.AXIS_LABEL_CLASS`. To recreate its functionality:
+```Typescript
+var axisLabel = new Plottable.Components.Label("My Axis");
+axisLabel.classed(Plottable.Components.Label.AXIS_LABEL_CLASS, true);
+```
+* `orient()` -> `orientation()`
+
+## `Axis`
+* `orient()` -> `orientation()`
+
+# Removal of `project()`
 `project()` previously performed a lot of magic in the background. For example, calling `.project("fill", () => "red")`, would set the `"fill"` attribute in the DOM to `"red"`, but calling `.project("x", ...)` set a variety of DOM attributes depending on what kind of `Plot` was used.
 Furthermore, if the second argument to `project()` was a `string`, it would automatically be used as a key into the data (unless the string began with "#"...), meaning that `.project("fill", "red")` didn't do what might be expected.
 
 We have decided to remedy this by splitting the functionality of `project()` into different functions.
-##`attr()`
+## `attr()`
 `attr()` previously existed as an alias for `project()`. Now, it directly sets DOM attributes to the results of an `Accessor` and a `Scale`:
 ```Typescript
 attr(attr: string, attrValue: number | string | Accessor<number> | Accessor<string>): Plot;
@@ -47,7 +152,7 @@ interface AccessorScaleBinding {
   scale?: Scale;
 }
 
-##`x()`, `y()`, and other property setters
+## `x()`, `y()`, and other property setters
 There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
 ```Typescript
 x(x: number | Accessor<number>): XYPlot<X, Y>;
