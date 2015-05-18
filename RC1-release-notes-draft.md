@@ -64,7 +64,7 @@ Here is the list of property setters:
 * `Plots.Pie`: `innerRadius()`, `outerRadius()`, and `sectorValue()`
 * `Plots.Scatter`: `size()` and `symbol()`
 
-## Method Renames
+## Methods and Fields Renamed
 
 A number of methods and protected fields have changed.  These are documented in the upgrading guide: <https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0>
 
