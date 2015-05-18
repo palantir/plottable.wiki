@@ -230,9 +230,9 @@ Reversing the order of `Dataset`s in a `Plot`:
 plot.datasets(plot.datasets().reverse());
 ```
 
-Methods that previously accepted keys associated with `Dataset`s now take the `Dataset` directly. For example, to get the `Selection`s associated with a particular `Dataset`:
+Methods that previously accepted keys associated with `Dataset`s now take an array of `Dataset`s. For example, to get the `Selection`s associated with a particular `Dataset`:
 ```Typescript
-var selectionsOfInterest = plot.getAllSelections(datasetOfInterest);
+var selectionsOfInterest = plot.getAllSelections([datasetOfInterest]);
 ```
 
 Previously `generateProjectors()` was used to get the projectors (scaled `Accessor`s) associated with particular `Dataset` keys. Since the property-setting methods and `attr()` [now function as getters](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project), they can be used to retrieve instead:
