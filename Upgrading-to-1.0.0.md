@@ -197,17 +197,17 @@ This method was previously `addComponent(rowIndex, columnIndex, component)`. To 
 - **FIND**: `addComponent\((\d+),\s*(\d+),\s*([^)]+)\)`
 + **REPLACE**: `add($3, $1, $2)`
 
-## 10. Remove `above()` and `below()` references
+## 10. Remove uses of `above()` and `below()`
 `above()` and `below()` had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
 Consequently, we have removed these API points. A `Group` must be explicitly created to group multiple `Component`s:
 ```Typescript
-// previously: componentA.above(componentB);
-var group = new Plottable.Components.Group([componentB, componentA]); 
+// previously: component1.above(component2);
+var group = new Plottable.Components.Group([component2, component1]); 
 ```
 
 ```Typescript
-// previously: componentB.below(componentA);
-var group = new Plottable.Components.Group([componentB, componentA]); 
+// previously: component1.below(component2);
+var group = new Plottable.Components.Group([component1, component2]); 
 ```
 
 ```Typescript
