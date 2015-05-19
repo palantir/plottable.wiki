@@ -137,15 +137,18 @@ gridPlot.attr("fill", function(d) { return d.value; }, interpolatedColorScale);
 ```
 
 ### `Scale`s
-* Instead of registering extents, added the following methods:
-  * `public addExtentsProvider(provider: Scales.ExtentsProvider<D>)`
-  * `public removeExtentsProvider(provider: Scales.ExtentsProvider<D>)`
-An `ExtentsProvider` is a function that supplies an array of extents to a `Scale`:
+`Scale`s now work with `ExtentsProviders`. An `ExtentsProvider` is a function that returns an array of desired domains, or "extent"s:
 ```Typescript
 export interface ExtentsProvider<D> {
   (scale: Scale<D, any>): D[][];
 }
 ```
+`ExtentsProvider`s are added and removed from a `Scale` with the following methods on `Scale`:
+* `public addExtentsProvider(provider: Scales.ExtentsProvider<D>)`
+* `public removeExtentsProvider(provider: Scales.ExtentsProvider<D>)`
+
+When `autoDomain()` is called, the `Scale` queries all its `ExtentProvider`s, then combines the desired domains into the actual domain.
+
 * `copy()` removed.
 
 #### `Scales.Log`
