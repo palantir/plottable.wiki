@@ -285,15 +285,27 @@ Methods that previously accepted keys associated with `Dataset`s now take an arr
 var selectionsOfInterest = plot.getAllSelections([datasetOfInterest]);
 ```
 
-Previously `generateProjectors()` was used to get the projectors (scaled `Accessor`s) associated with particular `Dataset` keys. Since the property-setting methods and `attr()` [now function as getters](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project), they can be used to retrieve instead:
+Previously `generateProjectors()` was used to get the projectors (scaled `Accessor`s) associated with particular `Dataset` keys. Since the property-setting methods and `attr()` [now function as getters](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project), they can be used to retrieve the `AccessorScaleBinding` instead:
 ```Typescript
 var yBinding = plot.y();
 var yAccessor = yBinding.accessor;
+var yScale = yBinding.scale;
 plot.datasets().forEach((dataset) => {
   var yValues = dataset.data().map((datum, index) => yAccessor(datum, index, dataset));
+  var scaledYValues = yValues.map((value) => yScale.scale(value));
   // do something with the y-values
   ...
 });
+```
+
+If a `Scale` was not originally set with `attr()` or the property setter, no `Scale` will be present in the `AccessorScaleBinding`:
+```Typescript
+plot.attr("fill", (datum) => datum.color);
+...
+...
+var fillBinding = plot.attr("fill");
+var fillAccessor = fillBinding.accessor;
+var fillScale = fillBinding.scale; // will be undefined
 ```
 
 ## Registering for events
