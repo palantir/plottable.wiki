@@ -98,7 +98,7 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 * `_isFixedHeight()` -> `fixedHeight()`
 * `registerInteraction()` removed; see ["Attaching and Removing `Interaction`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#attaching-and-removing-interactions) for details.
 * `remove()` -> `destroy()`
-* `_render()` -> `public renderImmediately()`
+* `_render()` -> `render()`
 * `_requestedSpace()` -> `requestedSpace()`
 * `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
 
