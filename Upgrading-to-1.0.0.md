@@ -113,8 +113,8 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#registering-for-events) for details.
 
 ### `Plot`s
+`Dataset`s are now manipulated by direct references rather than `string` keys. See ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `datasetOrder()` removed. Use `datasets()` to set the order of the `Dataset`s.
-* `datasets()` can now be used to set order of `Dataset`s; see ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `addDataset()` and `removeDataset()` now only accept `Dataset`s:
 ```Typescript
 public addDataset(dataset: Dataset);
@@ -123,7 +123,7 @@ public removeDataset(dataset: Dataset);
 * `getAllSelections` and `getAllPlotData` now take in `Dataset[]`.
 * `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
 * `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
-* `attr()` now does no magic; any attributes set using `attr()` will be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
+* Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
 
 ### `Plots.Bar`
 * `barLabelFormatter()` -> `labelFormatter()`
