@@ -6,9 +6,7 @@ This Guide consists of a few sections to help you get started
 
 # Upgrade Steps
 
-## Find and Replace
-
-### 1. Rename All Modules
+## 1. Rename All Modules
 The following modules have been renamed:
 * `Component` -> `Components`
 * `Plot` -> `Plots`
@@ -20,7 +18,7 @@ The following modules have been renamed:
 * `Interaction` -> `Interactions`
 * `_Util` -> `Utils`
 
-### 2. Rename All Abstract Classes
+## 2. Rename All Abstract Classes
 Abstract classes have been renamed as follows:
 * `Plottable.Components.AbstractComponent` -> `Plottable.Component`
 * `Plottable.Plots.AbstractPlot` -> `Plottable.Plot`
@@ -33,20 +31,20 @@ Abstract classes have been renamed as follows:
 * `Plottable.Dispatchers.AbstractDispatcher` -> `Plottable.Dispatcher`
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
-### 3. Convert `project()` --> `attr()`
+## 3. Convert `project()` --> `attr()`
 Rename all invocations of `project()` to `attr()`. With a global find-replace:
 
 - **FIND**: `project(`
 + **REPLACE**: `attr(`
 
-### 4. Unpack all key-strings into `Accessor`s.
+## 4. Unpack all key-strings into `Accessor`s.
 Previously, a `string` passed in as the second argument to `project()` would be used as a key into the data (unless it began with "#"), so `project("fill", "color")` was the same as `project("fill", function(d) { return d.color; })`. This functionality has been removed.
 
 With a global find-replace (with regular expressions):
 - **FIND**: `\.attr\("([^"]+)",\s*("[^"]+")`
 + **REPLACE**: `.attr("$1", function(d) { return d[$2]; }`
 
-### 5. Convert `XYPlot` `project()` calls to property-setter calls
+## 5. Convert `XYPlot` `project()` calls to property-setter calls
 `project()` calls that did not directly set DOM attributes have been spun off into their own methods:
 * `project("x", ...)` --> `x(...)`
 * `project("y", ...)` --> `y(...)`
@@ -60,7 +58,7 @@ With a global find-replace (with regular expressions):
 - **FIND**: `\.attr\("(x|y|y0|size|symbol|x1|y1|x2|y2)",\s*`
 + **REPLACE**: `.$1(`
 
-### 6. Convert `Plots.Pie` `project()` calls to property-setter calls
+## 6. Convert `Plots.Pie` `project()` calls to property-setter calls
 * `project("inner-radius", ...)` --> `innerRadius(...)`
 * `project("outer-radius", ...)` --> `outerRadius(...)`
 * `project("value", ...)` --> `sectorValue(...)`
@@ -71,7 +69,7 @@ With a global find-replace (with regular expressions):
 - **FIND**: `\.attr\("value",\s*`
 + **REPLACE**: `.sectorValue(`
 
-### 7. Fix Changes to Types
+## 7. Fix Changes to Types
 * `_SpaceRequest` -> `SpaceRequest`. The signature of this type has also changed:
 ```Typescript
 type SpaceRequest = {
@@ -87,8 +85,8 @@ interface Accessor<T> {
 }
 ```
 
-### 8. Rename Methods (by class)
-#### `Component`
+## 8. Rename Methods (by class)
+### `Component`
 * `_anchor()` -> `anchor()`
 * `_computeLayout()` -> `computeLayout()`. The signature of this method has also been changed to:
 ```Typescript
@@ -104,17 +102,17 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 * `_requestedSpace()` -> `requestedSpace()`
 * `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
 
-#### `Group`
+### `Group`
 * `.addComponent(Component, boolean)` -> `append(Component)`
 * Added `has(Component)`.
 * `removeComponent(component)` -> `remove(component)`
 
-#### `Dispatcher`s
+### `Dispatcher`s
 * `onEvent(key, callback)` -> `onEvent(callback)`
 * `onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#registering-for-events) for details.
 
-#### `Plot`s
+### `Plot`s
 * `datasetOrder()` removed.
 * `datasets()` can be used to set order of `Dataset`s; see ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `addDataset()` and `removeDataset()` now only accept `Dataset`s:
@@ -127,14 +125,14 @@ public removeDataset(dataset: Dataset);
 * `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
 * `attr()` now does no magic; any attributes set using `attr()` will be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
 
-#### `Plots.Bar`
+### `Plots.Bar`
 `barLabelFormatter()` -> `labelFormatter()`
 `barLabelsEnabled()` -> `labelsEnabled()`
 
-#### `Plots.Grid`
+### `Plots.Grid`
 * Constructor no longer takes in a `Scales.Color`.
 
-#### `Scale`s
+### `Scale`s
 * Instead of registering extents, added the following methods:
   * `public addExtentsProvider(provider: Scales.ExtentsProvider<D>)`
   * `public removeExtentsProvider(provider: Scales.ExtentsProvider<D>)`
@@ -146,22 +144,22 @@ export interface ExtentsProvider<D> {
 ```
 * `copy()` removed.
 
-##### `Scales.Log`
+#### `Scales.Log`
 * Has been completely deleted
 
-##### QuantitativeScale
+#### QuantitativeScale
 * `clamp()` removed
 * `interpolate()` removed
 * `numTicks()` removed
 * `rangeRound()` removed
 
-#### `Table`
+### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
 * `_removeComponent(component)` -> `remove(component)`
 * `colWeight()` -> `columnWeight()`
 * `padding()` has been split into `rowPadding()` and `columnPadding()`
 
-#### `Labels`
+### `Labels`
 * `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`. To recreate its functionality:
 ```Typescript
 var titleLabel = new Plottable.Components.Label("My Title");
@@ -174,10 +172,10 @@ axisLabel.classed(Plottable.Components.Label.AXIS_LABEL_CLASS, true);
 ```
 * `orient()` -> `orientation()`
 
-#### `Axis`
+### `Axis`
 * `orient()` -> `orientation()`
 
-### 9. Add `Component`s to `Group` and `Table`
+## 9. Add `Component`s to `Group` and `Table`
 The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component to a `Group`:
 ```Typescript
 group.append(component);
@@ -192,7 +190,7 @@ This method was previously `addComponent(rowIndex, columnIndex, component)`. To 
 - **FIND**: `addComponent\((\d+),\s*(\d+),\s*([^)]+)\)`
 + **REPLACE**: `add($3, $1, $2)`
 
-### 10. Remove `above()` and `below()` references
+## 10. Remove `above()` and `below()` references
 `above()` and `below()` had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
 Consequently, we have removed these API points. A `Group` must be explicitly created to group multiple `Component`s:
 ```Typescript
@@ -210,7 +208,7 @@ var group = new Plottable.Components.Group([componentB, componentA]);
 group.append(component);
 ```
 
-### 11. No automagic `Group`s in `Table`s.
+## 11. No automagic `Group`s in `Table`s.
 Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error.
 
 # Detailed Explanations
