@@ -130,7 +130,11 @@ public removeDataset(dataset: Dataset);
 * `barLabelsEnabled()` -> `labelsEnabled()`
 
 ### `Plots.Grid`
-* Constructor no longer takes in a `Scales.Color`.
+* Constructor no longer takes in a `Scales.InterpolatedColor`. Instead, the `Scales.InterpolatedColor` to be used should be set using `attr()`:
+```Typescript
+var interpolatedColorScale = new Plottable.Scales.InterpolatedColor();
+gridPlot.attr("fill", function(d) { return d.value; }, interpolatedColorScale);
+```
 
 ### `Scale`s
 * Instead of registering extents, added the following methods:
