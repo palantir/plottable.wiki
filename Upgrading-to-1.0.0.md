@@ -319,11 +319,15 @@ clickInteraction.onClick(null);
 ```
 Now, to remove a callback:
 ```Typescript
-clickInteraction.offClick(callback); // === operator used to decide which callback to remove
+clickInteraction.offClick(callback); // === operator is used to decide which callback to remove
 ```
 This change means that all `Interactions` now support multiple callbacks.
 
-## Attaching and Removing `Interaction`s
+## `Interaction` changes
+Previously, `Component`s used a [transparent hitbox](https://github.com/palantir/plottable/blob/v0.54.0/src/components/abstractComponent.ts#L354) to detect events; `Interaction`s would attach event listeners to the hitbox. However, this mechanism created a problem because the hitboxes of `Component`s higher up in a `Group` would block the hitboxes of `Component`s below them.
+
+All of Plottable's `Interaction`s have been changed to use a different event-detecting mechanism that does not require a hitbox, so the hitbox and its associated retrieval call `hitBox()` have been removed.
+
 The semantics for attaching `Interaction`s has been changed to make it clearer that an `Interaction` can only be attached to one `Component` at a time:
 ```Typescript
 // previously: component.registerInteraction(interaction);
