@@ -216,7 +216,7 @@ group.append(component);
 ```
 
 ## 11. No automagic `Group`s in `Table`s.
-Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error.
+Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error. To put multiple `Component`s in the same cell of a `Table`, add the `Component`s to a `Group`, then place the `Group` in that cell.
 
 # Detailed Explanations
 ## Removal of `project()`
