@@ -32,8 +32,8 @@ Abstract classes have been renamed as follows:
 * `Plottable.Interactions.AbstractInteraction` -> `Plottable.Interaction`
 
 ## 3. Convert `project()` --> `attr()`
+The way display properties are set on `Plot`s has changed: see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for a more detailed explanation as to *why*.
 Rename all invocations of `project()` to `attr()`. With a global find-replace:
-
 - **FIND**: `project(`
 + **REPLACE**: `attr(`
 
