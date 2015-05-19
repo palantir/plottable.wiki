@@ -126,8 +126,8 @@ public removeDataset(dataset: Dataset);
 * `attr()` now does no magic; any attributes set using `attr()` will be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
 
 ### `Plots.Bar`
-`barLabelFormatter()` -> `labelFormatter()`
-`barLabelsEnabled()` -> `labelsEnabled()`
+* `barLabelFormatter()` -> `labelFormatter()`
+* `barLabelsEnabled()` -> `labelsEnabled()`
 
 ### `Plots.Grid`
 * Constructor no longer takes in a `Scales.Color`.
