@@ -176,7 +176,7 @@ axisLabel.classed(Plottable.Components.Label.AXIS_LABEL_CLASS, true);
 * `orient()` -> `orientation()`
 
 ## 9. Add `Component`s to `Group` and `Table`
-The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component to a `Group`:
+The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component` to a `Group`:
 ```Typescript
 group.append(component);
 ```
