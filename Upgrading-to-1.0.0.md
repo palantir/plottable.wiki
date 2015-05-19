@@ -182,20 +182,21 @@ axisLabel.classed(Plottable.Components.Label.AXIS_LABEL_CLASS, true);
 ### `Axis`
 * `orient()` -> `orientation()`
 
-## 9. Add `Component`s to `Group` and `Table`
+## 9. Rename `Component`-adding methods on `Group` and `Table`
 The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component` to a `Group`:
 ```Typescript
+// previously: group.addComponent(component);
 group.append(component);
 ```
-This method was previously named `addComponent()` and took a `boolean` flag to signify which end of the `Group` to add to.
 
 To add a `Component` to a `Table`:
 ```Typescript
+// previously: table.addComponent(rowIndex, columnIndex, component);
 table.add(component, rowIndex, columnIndex);
 ```
-This method was previously `addComponent(rowIndex, columnIndex, component)`. To convert:
-- **FIND**: `addComponent\((\d+),\s*(\d+),\s*([^)]+)\)`
-+ **REPLACE**: `add($3, $1, $2)`
+To convert to the new API:
+- **FIND**: `\.addComponent\((\d+),\s*(\d+),\s*([^)]+)\)`
++ **REPLACE**: `\.add($3, $1, $2)`
 
 ## 10. Remove uses of `above()` and `below()`
 `above()` and `below()` had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
