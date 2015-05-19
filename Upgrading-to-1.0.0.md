@@ -152,13 +152,13 @@ When `autoDomain()` is called, the `Scale` queries all its `ExtentProvider`s, th
 * `copy()` removed.
 
 #### `Scales.Log`
-* Has been completely deleted
+`Scales.Log` has been deprecated for a while, and has now been removed. `ModifiedLog` is recommended as a replacement due to its better behavior when `autoDomain()`ing, as well as its better support for negative numbers.
 
 #### QuantitativeScale
 * `clamp()` removed
 * `interpolate()` removed
-* `numTicks()` removed
 * `rangeRound()` removed
+* `numTicks()` has been removed because it didn't actually deliver on its intended functionality: `numTicks(count)` did not guarantee exactly *count* ticks would be drawn. In many cases, setting an exact number of ticks would also lead to non-round numbers. We're working on building out a better API point that better conveys the intended functionality.
 
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
