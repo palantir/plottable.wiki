@@ -113,8 +113,8 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#registering-for-events) for details.
 
 ### `Plot`s
-* `datasetOrder()` removed.
-* `datasets()` can be used to set order of `Dataset`s; see ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
+* `datasetOrder()` removed. Use `datasets()` to set the order of the `Dataset`s.
+* `datasets()` can now be used to set order of `Dataset`s; see ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `addDataset()` and `removeDataset()` now only accept `Dataset`s:
 ```Typescript
 public addDataset(dataset: Dataset);
