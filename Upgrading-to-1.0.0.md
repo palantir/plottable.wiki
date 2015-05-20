@@ -224,6 +224,17 @@ group.append(component);
 ## 11. No automagic `Group`s in `Table`s.
 Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error. To put multiple `Component`s in the same cell of a `Table`, add the `Component`s to a `Group`, then place the `Group` in that cell.
 
+## 12. Remove callbacks using direct reference
+Previously, a callback was removed like this:
+```Typescript
+clickInteraction.onClick(null);
+```
+Now, to remove a callback:
+```Typescript
+clickInteraction.offClick(callback); // === operator is used to decide which callback to remove
+```
+where `callback` is the callback that was originally passed in to the registration call (`onClick()` in this case).
+
 # Detailed Explanations
 ## Removal of `project()`
 `project()` previously performed a lot of magic in the background. For example, calling `.project("fill", () => "red")`, would set the `"fill"` attribute in the DOM to `"red"`, but calling `.project("x", ...)` set a variety of DOM attributes depending on what kind of `Plot` was used.
@@ -313,21 +324,6 @@ var fillBinding = plot.attr("fill");
 var fillAccessor = fillBinding.accessor;
 var fillScale = fillBinding.scale; // will be undefined
 ```
-
-## Registering for events
-Previously, registering a callback would have been done like this:
-```Typescript
-clickInteraction.onClick(callback);
-```
-and removing it like this:
-```Typescript
-clickInteraction.onClick(null);
-```
-Now, to remove a callback:
-```Typescript
-clickInteraction.offClick(callback); // === operator is used to decide which callback to remove
-```
-This change means that all `Interactions` now support multiple callbacks.
 
 ## `Interaction` changes
 Previously, `Component`s used a [transparent hitbox](https://github.com/palantir/plottable/blob/v0.54.0/src/components/abstractComponent.ts#L354) to detect events; `Interaction`s would attach event listeners to the hitbox. However, this mechanism created a problem because the hitboxes of `Component`s higher up in a `Group` would block the hitboxes of `Component`s below them.
