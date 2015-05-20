@@ -1,4 +1,9 @@
 # API Changes
+## `Plots.Bar`
+* The third argument has been removed, thus having `Plots.Bar` defaulting to a vertical orientation.  The orientation can be changed to horizontal through
+```typescript
+barPlot.orientation(Plottable.Orientation.HORIZONTAL);
+```
 ## `Legend`
 * `.sortFunction()` -> `.comparator()`
 
