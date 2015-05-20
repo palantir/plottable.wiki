@@ -239,10 +239,11 @@ where `callback` is the callback that was originally passed in to the registrati
 
 # Detailed Explanations
 ## Removal of `project()`
+### Motivation
 `project()` previously performed a lot of magic in the background. For example, calling `.project("fill", () => "red")`, would set the `"fill"` attribute in the DOM to `"red"`, but calling `.project("x", ...)` set a variety of DOM attributes depending on what kind of `Plot` was used.
 Furthermore, if the second argument to `project()` was a `string`, it would automatically be used as a key into the data (unless the string began with "#"...), meaning that `.project("fill", "red")` didn't do what might be expected.
 
-We have decided to remedy this by splitting the functionality of `project()` into different functions.
+We have decided to remedy this by splitting the functionality of `project()` into `attr()` and "property setters".
 ### `attr()`
 `attr()` previously existed as an alias for `project()`. Now, it directly sets DOM attributes to the results of an `Accessor` and a `Scale`:
 ```Typescript
@@ -257,7 +258,7 @@ Example invocations:
 
 The `Scale` *must be passed as the third argument* for it to `autoDomain()` over the data passing through it.
 
-`attr()` can also be invoked at as a getter that returns the `Accessor`-`Scale` binding for a particular attribute:
+`attr()` can also be invoked at as a getter that returns the `AccessorScaleBinding` for a particular attribute:
 ```Typescript
 interface AccessorScaleBinding {
   accessor: Accessor;
@@ -265,8 +266,8 @@ interface AccessorScaleBinding {
 }
 ```
 
-### `x()`, `y()`, and other property setters
-There are now methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
+### Property Setters
+Property setters are methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
 ```Typescript
 x(x: number | Accessor<number>): XYPlot<X, Y>;
 x(x: X | Accessor<X>, xScale: Scale<X, number>): XYPlot<X, Y>;
