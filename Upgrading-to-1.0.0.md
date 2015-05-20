@@ -93,7 +93,7 @@ interface Accessor<T> {
 computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number);
 ```
 * `_doRender()` -> `renderImmediately()`
-* `hitBox()` removed. See ["`Interaction` changes"](#interaction-changes) for a more detailed explanation.
+* `hitBox()` removed. See ["`Interaction` changes"](#interaction-changes) for details.
 * `_isFixedWidth()` -> `fixedWidth()`
 * `_isFixedHeight()` -> `fixedHeight()`
 * `registerInteraction()` removed. To attach an `Interaction` to a `Component`:
@@ -101,7 +101,7 @@ computeLayout(origin?: Point, availableWidth?: number, availableHeight?: number)
 // previously: component.registerInteraction(interaction);
 interaction.attachTo(component);
 ```
-See ["Attaching and Removing `Interaction`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#attaching-and-removing-interactions) for details. 
+See ["`Interaction` changes"](#interaction-changes) for details. 
 * `remove()` -> `destroy()`
 * `_render()` -> `render()`
 * `_requestedSpace()` -> `requestedSpace()`
