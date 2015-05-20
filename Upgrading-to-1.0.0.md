@@ -154,16 +154,18 @@ export interface ExtentsProvider<D> {
 
 When `autoDomain()` is called, the `Scale` queries all its `ExtentProvider`s, then combines the desired domains into the actual domain.
 
-* `copy()` removed.
+* `copy()` removed. If this method is important to your use-case, please contact us or file an issue and we'll help you out.
 
 #### `Scales.Log`
 `Scales.Log` has been deprecated for a while, and has now been removed. `ModifiedLog` is recommended as a replacement due to its better behavior when `autoDomain()`ing, as well as its better support for negative numbers.
 
 #### QuantitativeScale
-* `clamp()` removed
-* `interpolate()` removed
-* `rangeRound()` removed
+* `clamp()` removed.
+* `interpolate()` removed.
+* `rangeRound()` removed.
 * `numTicks()` has been removed because it didn't actually deliver on its intended functionality: `numTicks(count)` did not guarantee exactly *count* ticks would be drawn. In many cases, setting an exact number of ticks would also lead to non-round numbers. We're working on building out a better API point that better conveys the intended functionality.
+
+If any of the above methods are important to your use-case, please contact us or file an issue and we'll help you out.
 
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
