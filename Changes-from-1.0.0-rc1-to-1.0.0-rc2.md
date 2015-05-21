@@ -13,6 +13,13 @@ barPlot.orientation(Plottable.Orientation.HORIZONTAL);
 ## `Accessor`
 * The signature for an `Accessor` has been changed to not include the `PlotMetadata` as an argument.
 
+## `Label`
+* `orientation(orientation: string)` is now `angle(angle: number)`
+* Orientation has been removed from the constructor, resulting in the following signature (default angle is 0)
+```typescript
+Plottable.Label(displayText = "")
+```
+
 # Deletions
 
 * `Plottable.Core.Colors` has been deleted.
