@@ -9,6 +9,14 @@ new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_VERTICAL);
 new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
 ```
 
+## `Plots.XYPlot`
+The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The qutorange functionality is now set as follows:
+```Typescript
+xyPlot.autorange("x"); // to adjust the x scale based on the y domain
+xyPlot.autorange("y"); // to adjust the y scale based on the x domain
+xyPlot.autorange("none"); // to disable this functionality completely.
+```
+
 ## `Legend`
 * `.sortFunction()` -> `.comparator()`
 
