@@ -139,6 +139,10 @@ xyPlot.autorange("y"); // to adjust the y scale based on the x domain
 xyPlot.autorange("none"); // to disable autorange functionality.
 ```
 
+### `StackedPlot`
+`StackedPlot` was transformed into a set of `static` utilities called `Plottable.StackedPlotUtils`. **This will move to `Plots.StackedPlotUtils` in rc3.**
+
+
 ### `Plots.Bar`
 * The orientation is now set in the constructor as follows:
 ```Typescript
