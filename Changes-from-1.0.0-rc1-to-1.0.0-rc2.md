@@ -68,4 +68,4 @@ Calling both `domainMin(min)` and `domainMax(max) is equivalent to calling `doma
 
 Calling `autoDomain()` will clear both set values, the same way calling `autoDomain()` overrides `domain()`.
 
-Example fiddle: http://jsfiddle.net/temt44gx/7/
+Example fiddle: http://jsfiddle.net/fv2a2jej/
