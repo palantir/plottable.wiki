@@ -80,8 +80,8 @@ type SpaceRequest = {
 * `SelectionArea` type has been removed. `SelectionArea` was no longer needed after `DragBoxLayer` was added in [**v0.54.0**](https://github.com/palantir/plottable/releases/tag/v0.54.0), but the type was mistakenly left in.
 * `_Accessor` --> `Accessor` and now takes a generic. The signature has also changed:
 ```Typescript
-interface Accessor<T> {
-  (datum: any, index: number, dataset: Dataset, plotMetadata: Plots.PlotMetadata): T;
+export interface Accessor<T> {
+  (datum: any, index: number, dataset: Dataset): T;
 }
 ```
 
