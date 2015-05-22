@@ -199,9 +199,9 @@ If any of the above methods are important to your use-case, please contact us or
 
 ### `Labels`
 * `orientation(orientation: string)` is now `angle(angle: number)`. Supported angles are -90, 0 (horizontal), and 90.
-* The angle can be set in the constructor:
+* The orientation is no longer set in the constructor:
 ```Typescript
-Plottable.Label(displayText = "", angle = 0)
+Plottable.Label(displayText = "")
 ```
 
 ### `Axis`
