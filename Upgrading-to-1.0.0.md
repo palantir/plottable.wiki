@@ -132,7 +132,7 @@ public removeDataset(dataset: Dataset);
 * Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
 
 ### `XYPlot`
-The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The qutorange functionality is now set as follows:
+The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The autorange functionality is now set as follows:
 ```Typescript
 xyPlot.autorange("x"); // to adjust the x scale based on the y domain
 xyPlot.autorange("y"); // to adjust the y scale based on the x domain
