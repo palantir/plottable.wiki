@@ -3,10 +3,12 @@
 * `generateProjectors()` has been removed.
 
 ## `Plots.Bar`
-* The third argument has been removed, thus having `Plots.Bar` defaulting to a vertical orientation.  The orientation can be changed to horizontal through
-```typescript
-barPlot.orientation(Plottable.Orientation.HORIZONTAL);
+The orientation of `Plots.Bar` is now set as follows:
+```Typescript
+new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_VERTICAL);
+new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
 ```
+
 ## `Legend`
 * `.sortFunction()` -> `.comparator()`
 
@@ -15,9 +17,9 @@ barPlot.orientation(Plottable.Orientation.HORIZONTAL);
 
 ## `Label`
 * `orientation(orientation: string)` is now `angle(angle: number)`
-* Orientation has been removed from the constructor, resulting in the following signature (default angle is 0)
+* Angle can be set in the constructor:
 ```typescript
-Plottable.Label(displayText = "")
+Plottable.Label(displayText = "", angle = 0)
 ```
 
 # Deletions
