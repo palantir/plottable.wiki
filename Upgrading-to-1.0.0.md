@@ -195,7 +195,11 @@ If any of the above methods are important to your use-case, please contact us or
 * `padding()` has been split into `rowPadding()` and `columnPadding()`
 
 ### `Labels`
-* `orient()` -> `orientation()`
+* `orientation(orientation: string)` is now `angle(angle: number)`. Supported angles are -90, 0 (horizontal), and 90.
+* The angle can be set in the constructor:
+```Typescript
+Plottable.Label(displayText = "", angle = 0)
+```
 
 ### `Axis`
 * `orient()` -> `orientation()`
