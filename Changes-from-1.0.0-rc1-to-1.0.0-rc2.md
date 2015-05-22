@@ -21,7 +21,30 @@ new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
 ```typescript
 Plottable.Label(displayText = "", angle = 0)
 ```
+## `Domainer` functionality moved to `QuantitativeScale`
+`Domainer`s have been removed. `Domainer`s were previously used when `autoDomain()`-ing a `QuantitativeScale`; their functionality has been moved to the `QuantitativeScale` itself:
+```Typescript
+padProportion(): number;
+padProportion(padProportion: number): QuantitativeScale<D>;
+addPaddingException(key: any, exception: D): QuantitativeScale<D>;
+removePaddingException(key: any): QuantitativeScale<D>;
+addIncludedValue(key: any, value: D): QuantitativeScale<D>;
+removeIncludedValue(key: any): QuantitativeScale<D>;
+```
+
+## `domainMin()` and `domainMax()`
+Two methods have been added for setting only one end of the domain on `QuantitativeScale`:
+
+* `domainMin()` sets the lower end of the domain.
+* `domainMax()` sets the upper end of the domain.
+
+If only one is set, the other end of the scale will behave as though it was `autoDomain()`-ed.
+
+Calling both `domainMin(min)` and `domainMax(max) is equivalent to calling `domain([min, max])`. Setting both can reverse the domain on `QuantitativeScale`s that support reversal.
+
+Calling `autoDomain()` will clear both set values, the same way calling `autoDomain()` overrides `domain()`.
+
+Example fiddle: http://jsfiddle.net/temt44gx/7/
 
 # Deletions
-
 * `Plottable.Core.Colors` has been deleted.
