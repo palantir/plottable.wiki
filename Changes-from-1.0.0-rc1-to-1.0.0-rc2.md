@@ -21,7 +21,12 @@ xyPlot.autorange("none"); // to disable this functionality completely.
 * `.sortFunction()` -> `.comparator()`
 
 ## `Accessor`
-* The signature for an `Accessor` has been changed to not include the `PlotMetadata` as an argument.
+* The signature for an `Accessor` has been changed to not include the `PlotMetadata` as an argument:
+```Typescript
+export interface Accessor<T> {
+  (datum: any, index: number, dataset: Dataset): T;
+}
+```
 
 ## `Label`
 * `orientation(orientation: string)` is now `angle(angle: number)`
