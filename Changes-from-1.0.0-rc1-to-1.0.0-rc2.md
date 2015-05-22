@@ -56,3 +56,4 @@ Example fiddle: http://jsfiddle.net/temt44gx/7/
 
 # Deletions
 * `Plottable.Core.Colors` has been deleted.
+* `StackedPlot` was transformed into a set of static utilities called `StackedPlotUtils`. 
