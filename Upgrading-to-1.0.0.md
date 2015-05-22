@@ -162,6 +162,17 @@ var interpolatedColorScale = new Plottable.Scales.InterpolatedColor();
 gridPlot.attr("fill", function(d) { return d.value; }, interpolatedColorScale);
 ```
 
+### `Domainer` functionality moved to `QuantitativeScale`
+`Domainer`s have been removed. `Domainer`s were previously used when `autoDomain()`-ing a `QuantitativeScale`; their functionality has been moved to the `QuantitativeScale` itself:
+```Typescript
+padProportion(): number;
+padProportion(padProportion: number): QuantitativeScale<D>;
+addPaddingException(key: any, exception: D): QuantitativeScale<D>;
+removePaddingException(key: any): QuantitativeScale<D>;
+addIncludedValue(key: any, value: D): QuantitativeScale<D>;
+removeIncludedValue(key: any): QuantitativeScale<D>;
+```
+
 ### `Scale`s
 `Scale`s now work with `ExtentsProviders`. An `ExtentsProvider` is a function that returns an array of desired domains, or "extent"s:
 ```Typescript
