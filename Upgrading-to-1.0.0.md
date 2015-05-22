@@ -174,16 +174,6 @@ If any of the above methods are important to your use-case, please contact us or
 * `padding()` has been split into `rowPadding()` and `columnPadding()`
 
 ### `Labels`
-* `Plottable.Components.TitleLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.TITLE_LABEL_CLASS`. To recreate its functionality:
-```Typescript
-var titleLabel = new Plottable.Components.Label("My Title");
-titleLabel.classed(Plottable.Components.Label.TITLE_LABEL_CLASS, true);
-```
-* `Plottable.Components.AxisLabel` has been deleted but the css class is maintained in `Plottable.Components.Label.AXIS_LABEL_CLASS`. To recreate its functionality:
-```Typescript
-var axisLabel = new Plottable.Components.Label("My Axis");
-axisLabel.classed(Plottable.Components.Label.AXIS_LABEL_CLASS, true);
-```
 * `orient()` -> `orientation()`
 
 ### `Axis`
