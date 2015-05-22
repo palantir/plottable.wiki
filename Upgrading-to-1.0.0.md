@@ -117,6 +117,9 @@ See ["`Interaction` changes"](#interaction-changes) for details.
 * `onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#registering-for-events) for details.
 
+### `Legend`
+* `.sortFunction()` -> `.comparator()`
+
 ### `Plot`s
 `Dataset`s are now manipulated by direct references rather than `string` keys. See ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `datasetOrder()` removed. Use `datasets()` to set the order of the `Dataset`s.
