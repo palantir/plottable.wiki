@@ -1,6 +1,17 @@
 # API Changes
+
+## `Core.Colors` 
+
+`Core.Colors` has been deleted.  You can retrieve colors by using 
+```javascript
+new ColorScale().range()
+```
+This will be correct even if you make CSS changes, which the old `Color` class would not be.
+
 ## `Plots`
 * `generateProjectors()` has been removed.
+
+
 
 ## `Plots.Bar`
 The orientation of `Plots.Bar` is now set as follows:
@@ -8,6 +19,9 @@ The orientation of `Plots.Bar` is now set as follows:
 new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_VERTICAL);
 new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
 ```
+
+## `Plots.StackedPlot`
+`StackedPlot` was transformed into a set of static utilities called `Plottable.StackedPlotUtils`. *this will move to `Plots.StackedPlotUtils` in rc3*.
 
 ## `Plots.XYPlot`
 The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The qutorange functionality is now set as follows:
@@ -58,7 +72,3 @@ Calling both `domainMin(min)` and `domainMax(max) is equivalent to calling `doma
 Calling `autoDomain()` will clear both set values, the same way calling `autoDomain()` overrides `domain()`.
 
 Example fiddle: http://jsfiddle.net/temt44gx/7/
-
-# Deletions
-* `Plottable.Core.Colors` has been deleted.
-* `StackedPlot` was transformed into a set of static utilities called `Plottable.StackedPlotUtils`. 
