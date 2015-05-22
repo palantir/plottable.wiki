@@ -370,6 +370,32 @@ interaction.attachTo(component);
 interaction.detachFrom(component);
 ```
 
+## Replacing `Domainer`s
+`Domainer`s were previously used when `autoDomain()`-ing a `QuantitativeScale`. However, this functionality more properly belongs on the `QuantitativeScale` itself, so it has been moved there:
+```Typescript
+padProportion(): number;
+padProportion(padProportion: number): QuantitativeScale<D>;
+addPaddingException(key: any, exception: D): QuantitativeScale<D>;
+removePaddingException(key: any): QuantitativeScale<D>;
+addIncludedValue(key: any, value: D): QuantitativeScale<D>;
+removeIncludedValue(key: any): QuantitativeScale<D>;
+```
+
+### `domainMin()` and `domainMax()`
+If you were previously extending `Domainer` to control the min and max values on the `QuantitativeScale`'s domain, we have added two methods for setting only one end of the domain on `QuantitativeScale`:
+
+* `domainMin()` sets the lower end of the domain.
+* `domainMax()` sets the upper end of the domain.
+
+If only one is set, the other end of the scale will behave as though it was `autoDomain()`-ed.
+
+Calling both `domainMin(min)` and `domainMax(max) is equivalent to calling `domain([min, max])`. Setting both can reverse the domain on `QuantitativeScale`s that support reversal.
+
+Calling `autoDomain()` will clear both set values, the same way calling `autoDomain()` overrides `domain()`.
+
+Example fiddle: http://jsfiddle.net/fv2a2jej/
+
+
 # Bugfixes
 If you were previously using a `Scales.Color` inside an `Accessor`:
 ```Typescript
