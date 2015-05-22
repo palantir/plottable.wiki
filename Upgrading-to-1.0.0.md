@@ -126,6 +126,7 @@ public addDataset(dataset: Dataset);
 public removeDataset(dataset: Dataset);
 ```
 * `getAllSelections` and `getAllPlotData` now take in `Dataset[]`.
+* `generateProjectors()` has been removed -- see ["Working with `Dataset`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for how to use `attr()` and property setters instead.
 * `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
 * `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
 * Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
