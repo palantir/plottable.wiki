@@ -132,6 +132,11 @@ public removeDataset(dataset: Dataset);
 * Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
 
 ### `Plots.Bar`
+* The orientation is now set in the constructor as follows:
+```Typescript
+new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_VERTICAL);
+new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
+```
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
 
