@@ -1,4 +1,4 @@
-# Api Changes
+# API Changes
 
 ## `public _methodNameHere` methods
 The following public underscored methods (a.k.a. package protected) have been changed:
