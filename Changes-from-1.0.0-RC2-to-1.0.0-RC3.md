@@ -12,3 +12,7 @@ The `Label` angle can now be set in the constructor:
 var label = new Plottable.Components.Label("My Label", 0);
 ```
 Valid angles are -90, 0 (horizontal), and 90.
+
+## `Plots.Rectangle`
+* `Plots.Grid` has been removed. Its functionality has been folded into `Plots.Rectangle`
+* `Plots.Rectangle` takes in four main data endpoints: `.x()`, `.x2()`, `.y()`, `.y2()`
