@@ -191,6 +191,8 @@ When `autoDomain()` is called, the `Scale` queries all its `ExtentProvider`s, th
 
 If any of the above methods are important to your use-case, please contact us or file an issue and we'll help you out.
 
+* `padProportion(number)` has been added. This method can be used to set the how much padding occurs on a `QuantitativeScale` when `autoDomain()`-ing. The method is passed an argument signifying how much larger the padded domain should be, relative to the size of the original domain. For example, `padProportion(0.5)` will cause the padded domain to be about 50% larger than the unpadded domain. `padProportion(0)` disables padding.
+
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
 * `_removeComponent(component)` -> `remove(component)`
