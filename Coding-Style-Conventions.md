@@ -1,16 +1,25 @@
 Placing a wiki here to document the code style conventions that we have agreed upon moving forward.
 
-Interface placement
+## Interface placement
 * Interfaces should be placed at the top of a module, preferably in alpha order in case of collisions.
 
-Returning Arrays
+## Returning Arrays
 * Getters that return arrays currently just return the array directly, rather than a shallow copy (from `slice()`). We think this way of doing things is easier to reason about, but it might be worth changing later on.
 
-Exposed vs Not-exposed Member Naming
+## Exposed vs Not-exposed Member Naming
 * Members / Functions that are publicly exposed to the user (essentially anything with a public modifier) should not start with an underscore "\_", whereas members/functions that are not publicly exposed should start with an underscore "\_".  This is to make more clear to a Javascript consumer that underscored members should not be touched and if they are, it's an error on their or our end.
 
-Anycasting
+## Anycasting
 * Refers to casting an object to be of type `any` so that we can have access to private members/functions.
 * In general, if something can be casted into some concrete type, please do so.
 * In tests, it is mainly ok to use this method to test/replace underlying functionality.  Tend to not avoid this.
 * In source code, use this method extremely sparingly.  By investing in anycasting, we are disabling our usage of Typescript's core strengths.
+
+## Enums
+* Stringy enums should be declared as exported vars in an exported module. For example,
+```typescript
+export module Country {
+  export var USA = "United States of America";
+  export var CA = "Canada";
+}
+```
