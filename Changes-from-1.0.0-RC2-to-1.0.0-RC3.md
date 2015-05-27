@@ -25,7 +25,4 @@ Class has been simplified as much as possible and is now more intuitive to use
 * `valueAccessor()` method removed as it was implementing plot logic
 * `checkSameDomainForStacks()` moved to the `Plots.StackedArea` as it was only used there
 * `domainKeys` now `public`
-* The three methods remaining, with their signatures are
-+ `computeStackOffsets(datasets: Dataset[], keyAccessor: Accessor<any>, valueAccessor: Accessor<number>)`
-+ `computeStackExtent(datasets: Dataset[], keyAccessor: Accessor<any>, valueAccessor: Accessor<number>, stackOffsets: Utils.Map<Dataset, D3.Map<number>>, filter: Accessor<boolean>)`
-+ `domainKeys(datasets: Dataset[], keyAccessor: Accessor<any>)`
+* The three methods remaining: `, `computeStackExtent()`, `domainKeys()`
