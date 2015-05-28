@@ -26,3 +26,10 @@ Class has been simplified as much as possible and is now more intuitive to use
 * `checkSameDomainForStacks()` moved to the `Plots.StackedArea` as it was only used there
 * `domainKeys()` now `public`
 * The three methods remaining: `computeStackOffsets()`, `computeStackExtent()`, `domainKeys()`
+
+## Retrieve internal `Drag` `Interaction` from `DragBoxLayer`
+* `dragInteraction()` can be used to retrieve the internal `Drag` `Interaction` from `DragBoxLayer`. One possible use of this feature is to disable drag functionality temporarily:
+```Typescript
+dragBoxLayer.dragInteraction().detachFrom(dragBoxLayer); // disable
+dragBoxLayer.dragInteraction().attachTo(dragBoxLayer); // enable
+```
