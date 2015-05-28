@@ -27,6 +27,9 @@ Class has been simplified as much as possible and is now more intuitive to use
 * `domainKeys()` now `public`
 * The three methods remaining: `computeStackOffsets()`, `computeStackExtent()`, `domainKeys()`
 
+## Cleaning up CSS files
+Some unused CSS classes have been removed from **plottable.css**. Changes can be seen [here](https://github.com/palantir/plottable/pull/2160/files).
+
 ## Retrieve internal `Drag` `Interaction` from `DragBoxLayer`
 * `dragInteraction()` can be used to retrieve the internal `Drag` `Interaction` from `DragBoxLayer`. One possible use of this feature is to disable drag functionality temporarily:
 ```Typescript
