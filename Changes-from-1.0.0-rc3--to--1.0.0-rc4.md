@@ -1,4 +1,4 @@
 # API Changes
 
-## `Axis.Category` defaults
+## `Axis.Category`
 * Constructor no longer defaults to "bottom" for the orientation
