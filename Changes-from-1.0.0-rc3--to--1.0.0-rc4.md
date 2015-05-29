@@ -5,6 +5,7 @@
 
 ## `Drawer`
 * `Plottable.Drawers.AbstractDrawer` has been moved/renamed to `Plottable.Drawer`
+* The `setClass()` endpoint has been removed.
 
 ## `Drawers.Element`
 * The `svgElement()` endpoint has been removed.
