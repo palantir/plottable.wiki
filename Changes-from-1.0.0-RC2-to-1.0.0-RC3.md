@@ -85,6 +85,7 @@ The X and Y `Scale`s were already being passed in through `.x()`, `.y()`, so the
 
 Upgrade Regex
 **FIND:** `(\.Plots\.[^\(]*\()[^,\)]*(, )?[^\),]*(, )*`
+
 **REPLACE:** `$1`
 
 In addition to this, the following method signatures have been changed to not require a `Scale` anymore. The `Scale` was redundant because it was already specified on the respective `.x()`, `.y()`
@@ -95,7 +96,6 @@ In addition to this, the following method signatures have been changed to not re
 
 ## `PlotData` --> `Entity`
 The `PlotData` type has been removed. Methods that previously returned `PlotData` now use the `Entity` type:
-
 ```Typescript
 export type Entity = {
   datum: any;
@@ -105,6 +105,26 @@ export type Entity = {
   selection: D3.Selection;
   plot: Plot;
 }
+```
+
+The names of corresponding methods have been changed:
+* `getAllPlotData()` --> `entities()`:
+```Typescript
+public entities(datasets = this.datasets()): Plots.Entity[];
+```
+* `getClosestPlotData()` --> `entityNearest()`:
+```Typescript
+public entityNearest(queryPoint: Point): Plots.Entity;
+```
+
+On `Plots.Bar`, `getBars()` has been split into:
+```Typescript
+public entitiesAt(p: Point): Entity[];
+```
+and
+```Typescript
+public entitiesIn(bounds: Bounds): Entity[];
+public entitiesIn(xRange: Range, yRange: Range): Entity[];
 ```
 
 Key differences:
@@ -124,23 +144,3 @@ export module Policy {
 
 ## `Animator`
 * All plot `Animator`s now have keys of "main" and "reset" for the `Animator.Baseline()` and `Animator.Null()` states, respectively. 
-
-## Method Renames
-* `getAllPlotData()` --> `entities()`:
-```Typescript
-public entities(datasets = this.datasets()): Plots.Entity[];
-```
-* `getClosestPlotData()` --> `entityNearest()`:
-```Typescript
-public entityNearest(queryPoint: Point): Plots.Entity;
-```
-
-On `Plots.Bar`, `getBars()` has been split into:
-```Typescript
-public entitiesAt(p: Point): Entity[];
-```
-and
-```Typescript
-public entitiesIn(bounds: Bounds): Entity[];
-public entitiesIn(xRange: Range, yRange: Range): Entity[];
-```
