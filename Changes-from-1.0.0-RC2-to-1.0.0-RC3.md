@@ -29,7 +29,7 @@ The class has been simplified:
 ## `Axes.Numeric`
 * `showEndTickLabel()` has been removed.  The function in its current state did not do anything and it did not seem to be tested at all, meaning that it looks like dead functionality.
 
-## `Drawers.AbstractDrawer`
+## `Drawer`
 * Constructor takes in a `Dataset` instead of a `string` key
 * `_getPixelPoint()` has been removed.
 
