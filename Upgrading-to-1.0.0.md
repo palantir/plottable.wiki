@@ -155,9 +155,6 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 ### `Legend`
 * `.sortFunction()` -> `.comparator()`
 
-### `Axes.Numeric`
-* `showEndTickLabel()` removed; The method didn't actually do anything.
-
 ### `Plot`s
 `Dataset`s are now manipulated by direct references rather than `string` keys. See ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
 * `datasetOrder()` removed. Use `datasets()` to set the order of the `Dataset`s.
@@ -166,7 +163,14 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 public addDataset(dataset: Dataset);
 public removeDataset(dataset: Dataset);
 ```
-* `getAllSelections` and `getAllPlotData` now take in `Dataset[]`.
+* `getAllSelections()` and `getAllPlotData()` now take in `Dataset[]`.
+* `getAllSelections()` no longer takes a `boolean` "exclude" parameter. To get `Selection`s for a certain subset of `Dataset`s:
+```typescript
+var datasetsToExclude = [...];
+var datasetExclusionFilter = function(dataset) { return datasetsToExclude.indexOf(dataset) === -1; }
+var unexcludedDatasets = plot.datasets().filter(datasetExclusionFilter);
+plot.getAllSelections(unexcludedDatasets);
+```
 * `generateProjectors()` has been removed -- see ["Working with `Dataset`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for how to use `attr()` and property setters instead.
 * `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
 * `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
@@ -179,7 +183,6 @@ public entities(datasets = this.datasets()): Plots.Entity[];
 ```Typescript
 public entityNearest(queryPoint: Point): Plots.Entity;
 ```
-
 
 ### `XYPlot`
 The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The autorange functionality is now set as follows:
@@ -264,6 +267,19 @@ Plottable.Label(displayText = "", angle = 0);
 
 ### `Axis`
 * `orient()` -> `orientation()`
+
+### `Axes.Numeric`
+* `showEndTickLabel()` removed; The method didn't actually do anything.
+
+### `RenderController`
+* `.setRenderPolicy()` no longer takes a `RenderPolicy`. The following `string`y enums are available:
+```Typescript
+export module Policy {
+    export var IMMEDIATE = "immediate";
+    export var ANIMATION_FRAME = "animationframe";
+    export var TIMEOUT = "timeout";
+}
+```
 
 ## 10. Rename `Component`-adding methods on `Group` and `Table`
 The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component` to a `Group`:
