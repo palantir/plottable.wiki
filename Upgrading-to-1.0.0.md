@@ -136,6 +136,7 @@ public removeDataset(dataset: Dataset);
 * `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
 * `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
 * Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
+* `Plot`s no longer take `Scale`s in their constructors. As the `Scale`s are supplied 
 
 ### `XYPlot`
 The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The autorange functionality is now set as follows:
@@ -151,8 +152,8 @@ xyPlot.autorange("none"); // to disable autorange functionality.
 ### `Plots.Bar`
 * The orientation is now set in the constructor as follows:
 ```Typescript
-new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_VERTICAL);
-new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
+new Plots.Bar(Plots.Bar.ORIENTATION_VERTICAL);
+new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
 ```
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
