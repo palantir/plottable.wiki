@@ -112,7 +112,17 @@ Key differences:
 * The `Dataset` containing `datum`, as well as `datum`'s index in that `Dataset`, have been included.
 * The originating `Plot` for the `Entity` is also included, which may be helpful if the `Entity` is saved off somewhere after it has been created.
 
-### Method Renames
+## `RenderPolicy`
+* `.setRenderPolicy()` no longer takes a `RenderPolicy`. The following stringy enums are available.
+```Typescript
+export module Policy {
+    export var IMMEDIATE = "immediate";
+    export var ANIMATION_FRAME = "animationframe";
+    export var TIMEOUT = "timeout";
+}
+```
+
+## Method Renames
 * `getAllPlotData()` --> `entities()`:
 ```Typescript
 public entities(datasets = this.datasets()): Plots.Entity[];
