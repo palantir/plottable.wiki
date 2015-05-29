@@ -84,6 +84,25 @@ export interface Accessor<T> {
   (datum: any, index: number, dataset: Dataset): T;
 }
 ```
+* The `Extent` type has been renamed to `Range`:
+```
+export type Range = {
+  min: number;
+  max: number;
+}
+```
+* The `PlotData` type has been removed. Methods that previously returned `PlotData` now use the `Entity` type:
+```Typescript
+export type Entity = {
+  datum: any;
+  index: number;
+  dataset: Dataset;
+  position: Point;
+  selection: D3.Selection;
+  plot: Plot;
+}
+```
+Unlike `PlotData`, an `Entity` corresponds to exactly one datum and its visual representation on the screen.
 
 ## 8. Remove `Scale`s from `Plot` constructors.
 Since the `Scale`s are supplied through the property setters for a `Plot`, specifying them in the `constructor` is redundant.
@@ -142,7 +161,15 @@ public removeDataset(dataset: Dataset);
 * `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
 * `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
 * Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
-* `Plot`s no longer take `Scale`s in their constructors. As the `Scale`s are supplied 
+* `getAllPlotData()` --> `entities()`:
+```Typescript
+public entities(datasets = this.datasets()): Plots.Entity[];
+```
+* `getClosestPlotData()` --> `entityNearest()`:
+```Typescript
+public entityNearest(queryPoint: Point): Plots.Entity;
+```
+
 
 ### `XYPlot`
 The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The autorange functionality is now set as follows:
@@ -163,6 +190,15 @@ new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
 ```
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
+* `getBars` has been split into
+```Typescript
+public entitiesAt(p: Point): Entity[];
+```
+and
+```Typescript
+public entitiesIn(bounds: Bounds): Entity[];
+public entitiesIn(xRange: Range, yRange: Range): Entity[];
+```
 
 ### `Plots.Grid` --> `Plots.Rectangle`
 * `Plots.Grid`'s functionality has been rolled into `Plots.Rectangle`.
@@ -311,7 +347,7 @@ Invoking a property setter with no arguments will return an `AccessorScaleBindin
 
 Here is the list of property setters:
 * All `XYPlot`s: `x()` and `y()`
-* `Plots.Area`: `y0`
+* `Plots.Area`: `y0()`
 * `Plots.Grid`: `x2()` and `y2()`
 * `Plots.Pie`: `innerRadius()`, `outerRadius()`, and `sectorValue()`
 * `Plots.Scatter`: `size()` and `symbol()`
