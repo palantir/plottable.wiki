@@ -48,3 +48,6 @@ Some unused CSS classes have been removed from **plottable.css**. Changes can be
 dragBoxLayer.dragInteraction().detachFrom(dragBoxLayer); // disable
 dragBoxLayer.dragInteraction().attachTo(dragBoxLayer); // enable
 ```
+
+## `Plot`s
+* `getAllSelections()` no longer takes in a boolean `exclude` parameter as an the second parameter
