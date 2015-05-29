@@ -122,6 +122,9 @@ export module Policy {
 }
 ```
 
+## `Animator`
+* All plot `Animator`s now have keys of "main" and "reset" for the `Animator.Baseline()` and `Animator.Null()` states, respectively. 
+
 ## Method Renames
 * `getAllPlotData()` --> `entities()`:
 ```Typescript
