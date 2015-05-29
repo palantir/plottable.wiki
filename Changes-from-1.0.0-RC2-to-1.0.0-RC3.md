@@ -57,3 +57,35 @@ var datasetExclusionFilter = function(dataset) { return datasetsToExclude.indexO
 var unexcludedDatasets = plot.datasets().filter(datasetExclusionFilter);
 plot.getAllSelections(unexcludedDatasets);
 ```
+
+## Plots now no longer require Scales to be passed in the constructor
+Old
+```typescript
+var plot = new Plottable.Plots.Bar(xScale, yScale);
+``` 
+New
+```typescript
+var plot = new Plottable.Plots.Bar();
+```
+
+The new signatures should now be 
+* `new Plottable.Plot()`
+* `new Plottable.XYPlot<type, type>()`
+* `new Plottable.Plots.Pie()` <- unchanged
+* `new Plottable.Plots.Bar<type, type>(orientation?)`
+* `new Plottable.Plots.StackedBar<type, type>(orientation?)`
+* `new Plottable.Plots.ClusteredBar<type, type>(orientation?)`
+* `new Plottable.Plots.Line<type>()`
+* `new Plottable.Plots.Area<type>()`
+* `new Plottable.Plots.StackedArea<type>()`
+* `new Plottable.Plots.Rectangle<type, type>()`
+* `new Plottable.Plots.Scatter<type, type>()`
+
+The scales are now deduced from the `.x()`, `.y()`, etc calls. Major implication is that plots can no longer be rendered on the svg unless the projector methods (`.x()`, `.y()`) have been called beforehand (which makes sense)
+
+Upgrade Regex
+```regex
+(\.Plots\.[^\(]*\()[^,\)]*(, )?[^\),]*(, )*
+Replace with
+$1
+```
