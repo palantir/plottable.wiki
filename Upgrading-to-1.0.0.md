@@ -154,12 +154,14 @@ new Plots.Bar(xScale, yScale, Plots.Bar.ORIENTATION_HORIZONTAL);
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
 
-### `Plots.Grid`
-* Constructor no longer takes in a `Scales.InterpolatedColor`. Instead, the `Scales.InterpolatedColor` to be used should be set using `attr()`:
+### `Plots.Grid` --> `Plots.Rectangle`
+* `Plots.Grid`'s functionality has been rolled into `Plots.Rectangle`.
+* The constructor no longer takes in a `Scales.InterpolatedColor`. Instead, the `Scales.InterpolatedColor` to be used should be set using `attr()`:
 ```Typescript
 var interpolatedColorScale = new Plottable.Scales.InterpolatedColor();
 gridPlot.attr("fill", function(d) { return d.value; }, interpolatedColorScale);
 ```
+*  The `x()`/`x2()` properties use the same `Scale`, as do the `y()`/`y2()` properties. As a result, the `x2()` and `y2()` property setters do not take in a `Scale`.
 
 ### `Domainer`s
 `Domainer`s have been removed, and their functionality moved to `QuantitativeScale`. See ["Replacing `Domainer`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#replacing-domainers) for details.
