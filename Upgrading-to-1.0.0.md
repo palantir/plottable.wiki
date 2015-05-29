@@ -143,8 +143,7 @@ xyPlot.autorange("none"); // to disable autorange functionality.
 ```
 
 ### `StackedPlot`
-`StackedPlot` was transformed into a set of `static` utilities called `Plottable.StackedPlotUtils`. **This will move to `Plots.StackedPlotUtils` in rc3.**
-
+`StackedPlot` was transformed into a set of `static` utilities called `Plottable.Utils.Stacked`.
 
 ### `Plots.Bar`
 * The orientation is now set in the constructor as follows:
