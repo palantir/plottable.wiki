@@ -50,4 +50,10 @@ dragBoxLayer.dragInteraction().attachTo(dragBoxLayer); // enable
 ```
 
 ## `Plot`s
-* `getAllSelections()` no longer takes in a boolean `exclude` parameter as an the second parameter
+* `getAllSelections()` no longer takes in a boolean `exclude` parameter as an the second parameter.  If users want to use the previous functionality, they will need to filter the datasets out prior to the call as below
+```typescript
+var datasetsToExclude = ...
+var datasetExclusionFilter = function(dataset) { return datasetsToExclude.indexOf(dataset) === -1; }
+var unexcludedDatasets = plot.datasets().filter(datasetExclusionFilter);
+plot.getAllSelections(unexcludedDatasets);
+```
