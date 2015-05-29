@@ -1,7 +1,7 @@
 # API Changes
 
 ## `public _methodNameHere` methods
-The following public underscored methods (a.k.a. package protected) have been changed:
+The following methods are no longer `public`:
 - `getAnimator()` on `StackedAreaPlot` is now `protected` (inline with all the classes in the inheritance tree)
 - `_timeoutMsec` on `RendererPolicies.Timeout` is now `private`
 - `_autoDomainIfAutomaticMode()` on the `QuantitativeScale` is now `protected`
@@ -15,24 +15,23 @@ Valid angles are -90, 0 (horizontal), and 90.
 
 ## `Plots.Rectangle`
 * `Plots.Grid` has been removed. Its functionality has been folded into `Plots.Rectangle`
-* `Plots.Rectangle` takes in four main data endpoints: `.x()`, `.x2()`, `.y()`, `.y2()`
+* `Plots.Rectangle` has four property setters: `.x()`, `.x2()`, `.y()`, `.y2()`. The `x()`/`x2()` properties use the same `Scale`, as do the `y()`/`y2()` properties: See 
 
 ## `Utils.Stacked` 
-Class has been simplified as much as possible and is now more intuitive to use
+The class has been simplified:
 * Renamed `Plottable.StackedPlotUtils` -> `Plottable.Utils.Stacked`
 * Documentation added
-* `keyAccessor()` method removed as it was implementing plot logic
-* `valueAccessor()` method removed as it was implementing plot logic
-* `checkSameDomainForStacks()` moved to the `Plots.StackedArea` as it was only used there
+* `keyAccessor()` method removed as it was implementing `Plot` logic
+* `valueAccessor()` method removed as it was implementing `Plot` logic
+* `checkSameDomainForStacks()` moved to `Plots.StackedArea` as it was only used there
 * `domainKeys()` now `public`
-* The three methods remaining: `computeStackOffsets()`, `computeStackExtent()`, `domainKeys()`
 
 ## `Axes.Numeric`
 * `showEndTickLabel()` has been removed.  The function in its current state did not do anything and it did not seem to be tested at all, meaning that it looks like dead functionality.
 
 ## `Drawers.AbstractDrawer`
 * Constructor takes in a `Dataset` instead of a `string` key
-* `_getPixelPoint()` has been removed
+* `_getPixelPoint()` has been removed.
 
 ## `Drawers.Rect`
 * `drawText()` has been removed
@@ -50,15 +49,16 @@ dragBoxLayer.dragInteraction().attachTo(dragBoxLayer); // enable
 ```
 
 ## `Plot`s
-* `getAllSelections()` no longer takes in a boolean `exclude` parameter as an the second parameter.  If users want to use the previous functionality, they will need to filter the datasets out prior to the call as below
+* `getAllSelections()` no longer takes in a boolean `exclude` parameter as an the second parameter.
+To get `Selection`s for a certain subset of `Dataset`s:
 ```typescript
-var datasetsToExclude = ...
+var datasetsToExclude = [...];
 var datasetExclusionFilter = function(dataset) { return datasetsToExclude.indexOf(dataset) === -1; }
 var unexcludedDatasets = plot.datasets().filter(datasetExclusionFilter);
 plot.getAllSelections(unexcludedDatasets);
 ```
 
-## Plots now no longer require Scales to be passed in the constructor
+## `Plot`s no longer take `Scale`s in the `constructor`
 Previously:
 ```typescript
 var plot = new Plottable.Plots.Bar(xScale, yScale);
@@ -68,7 +68,7 @@ Now:
 var plot = new Plottable.Plots.Bar();
 ```
 
-The new signatures should now be 
+The new `constructor` signatures are:
 * `new Plottable.Plot()`
 * `new Plottable.XYPlot<type, type>()`
 * `new Plottable.Plots.Pie()` <- unchanged
