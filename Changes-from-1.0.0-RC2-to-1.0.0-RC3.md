@@ -15,7 +15,7 @@ Valid angles are -90, 0 (horizontal), and 90.
 
 ## `Plots.Rectangle`
 * `Plots.Grid` has been removed. Its functionality has been folded into `Plots.Rectangle`
-* `Plots.Rectangle` has four property setters: `.x()`, `.x2()`, `.y()`, `.y2()`. The `x()`/`x2()` properties use the same `Scale`, as do the `y()`/`y2()` properties: See 
+* `Plots.Rectangle` has four property setters: `.x()`, `.x2()`, `.y()`, `.y2()`. The `x()`/`x2()` properties use the same `Scale`, as do the `y()`/`y2()` properties. 
 
 ## `Utils.Stacked` 
 The class has been simplified:
