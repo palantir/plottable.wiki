@@ -59,11 +59,11 @@ plot.getAllSelections(unexcludedDatasets);
 ```
 
 ## Plots now no longer require Scales to be passed in the constructor
-Old
+Previously:
 ```typescript
 var plot = new Plottable.Plots.Bar(xScale, yScale);
 ``` 
-New
+Now:
 ```typescript
 var plot = new Plottable.Plots.Bar();
 ```
@@ -81,7 +81,7 @@ The new signatures should now be
 * `new Plottable.Plots.Rectangle<type, type>()`
 * `new Plottable.Plots.Scatter<type, type>()`
 
-The `Scale`s are now deduced from the `.x()`, `.y()`, etc calls. Major implication is that plots can no longer be rendered on the `<svg>` unless the property setters (`.x()`, `.y()`, etc) have been called beforehand.
+The X and Y `Scale`s were already being passed in through `.x()`, `.y()`, so their inclusion in the constructor was redundant. Consequently, `Plot`s can no longer be rendered unless the property setters (`.x()`, `.y()`, etc) have been called beforehand.
 
 Upgrade Regex
 **FIND:** `(\.Plots\.[^\(]*\()[^,\)]*(, )?[^\),]*(, )*`
