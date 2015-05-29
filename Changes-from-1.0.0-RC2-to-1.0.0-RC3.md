@@ -89,3 +89,8 @@ Upgrade Regex
 Replace with
 $1
 ```
+
+In addition to this, the following method signatures have been changed to not require a scale anymore. The scale was redundant because it was already specified on the respective `.x()`, `.y()`
+* `Plots.Area.y0(y0?: number | Accessor<number>): any`
+* `Plots.Rectangle.x2(x2?: number | Accessor<number> | X | Accessor<X>): any`
+* `Plots.Rectangle.y2(y2?: number | Accessor<number> | Y | Accessor<Y>): any` 
