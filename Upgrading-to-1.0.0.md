@@ -87,6 +87,7 @@ export interface Accessor<T> {
 
 ## 8. Remove `Scale`s from `Plot` constructors.
 Since the `Scale`s are supplied through the property setters for a `Plot`, specifying them in the `constructor` is redundant.
+With global find-replace (with regular expressions):
 - **FIND:** `(\.Plots\.[^\(]*\()[^,\)]*(, )?[^\),]*(, )*`
 + **REPLACE:** `$1`
 
