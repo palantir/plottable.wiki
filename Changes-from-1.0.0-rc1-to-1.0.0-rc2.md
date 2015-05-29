@@ -69,3 +69,6 @@ Calling both `domainMin(min)` and `domainMax(max) is equivalent to calling `doma
 Calling `autoDomain()` will clear both set values, the same way calling `autoDomain()` overrides `domain()`.
 
 Example fiddle: http://jsfiddle.net/fv2a2jej/
+
+## `Scale`s
+* The constructors to Plottable's `Scale`s no longer can take in an appropriate D3 Scale as a constructor argument.  Similarly, the `_d3Scale` instance variable has been removed from the parent `Scale` class, removing the need to have a D3 Scale for users extending the `Scale` portion of the library.
