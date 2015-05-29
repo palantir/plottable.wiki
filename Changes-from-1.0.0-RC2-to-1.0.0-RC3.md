@@ -81,16 +81,13 @@ The new signatures should now be
 * `new Plottable.Plots.Rectangle<type, type>()`
 * `new Plottable.Plots.Scatter<type, type>()`
 
-The scales are now deduced from the `.x()`, `.y()`, etc calls. Major implication is that plots can no longer be rendered on the svg unless the projector methods (`.x()`, `.y()`) have been called beforehand (which makes sense)
+The `Scale`s are now deduced from the `.x()`, `.y()`, etc calls. Major implication is that plots can no longer be rendered on the `<svg>` unless the property setters (`.x()`, `.y()`, etc) have been called beforehand.
 
 Upgrade Regex
-```regex
-(\.Plots\.[^\(]*\()[^,\)]*(, )?[^\),]*(, )*
-Replace with
-$1
-```
+**FIND:** `(\.Plots\.[^\(]*\()[^,\)]*(, )?[^\),]*(, )*`
+**REPLACE:** `$1`
 
-In addition to this, the following method signatures have been changed to not require a scale anymore. The scale was redundant because it was already specified on the respective `.x()`, `.y()`
+In addition to this, the following method signatures have been changed to not require a `Scale` anymore. The `Scale` was redundant because it was already specified on the respective `.x()`, `.y()`
 * `Plots.Area.y0(y0?: number | Accessor<number>): any`
 * `Plots.Rectangle.x2(x2?: number | Accessor<number> | X | Accessor<X>): any`
 * `Plots.Rectangle.y2(y2?: number | Accessor<number> | Y | Accessor<Y>): any` 
