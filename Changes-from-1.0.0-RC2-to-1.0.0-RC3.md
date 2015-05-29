@@ -94,3 +94,43 @@ In addition to this, the following method signatures have been changed to not re
 * `Plots.Area.y0(y0?: number | Accessor<number>): any`
 * `Plots.Rectangle.x2(x2?: number | Accessor<number> | X | Accessor<X>): any`
 * `Plots.Rectangle.y2(y2?: number | Accessor<number> | Y | Accessor<Y>): any` 
+
+
+## `PlotData` --> `Entity`
+The `PlotData` type has been removed. Methods that previously returned `PlotData` now use the `Entity` type:
+
+```Typescript
+export type Entity = {
+  datum: any;
+  index: number;
+  dataset: Dataset;
+  position: Point;
+  selection: D3.Selection;
+  plot: Plot;
+}
+```
+
+Key differences:
+* `Entity` corresponds to exactly one datum and its visual representation on the screen.
+* The `Dataset` containing `datum`, as well as `datum`'s index in that `Dataset`, have been included.
+* The originating `Plot` for the `Entity` is also included, which may be helpful if the `Entity` is saved off somewhere after it has been created.
+
+### Method Renames
+* `getAllPlotData()` --> `entities()`:
+```Typescript
+public entities(datasets = this.datasets()): Plots.Entity[];
+```
+* `getClosestPlotData()` --> `entityNearest()`:
+```Typescript
+public entityNearest(queryPoint: Point): Plots.Entity;
+```
+
+On `Plots.Bar`, `getBars()` has been split into:
+```Typescript
+public entitiesAt(p: Point): Entity[];
+```
+and
+```Typescript
+public entitiesIn(bounds: Bounds): Entity[];
+public entitiesIn(xRange: Range, yRange: Range): Entity[];
+```
