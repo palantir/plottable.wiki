@@ -18,16 +18,34 @@
 * `orientation()` can be used to get the current orientation of the `Plots.Bar` (`"vertical"` or `"horizontal"`).
 * `baseline()` has been renamed to `baselineValue()`, which more accurately reflects what the method does.
 
-## `QuantitativeScale` padding exceptions and included values
-* First, these no longer take keys as parameters.
-- refactored `addPaddingException(key: any, exception: D)` -> `addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>)`
-- refactored `removePaddingException(key: any)` -> `removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>)`
-- removed `addIncludedValue(key: any, value: D) `
-- removed `removeIncludedValue(key: any, value: D) `
-- renamed `addExtentsProvider(provider: Scales.ExtentsProvider<D>)` -> `addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>)`
-- renamed `removeExtentsProvider(provider: Scales.ExtentsProvider<D>)` -> `removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>)`
-- Documentation for methods and interfaces
-- Unit tests for `addPaddingExceptionsProvider`
+## `Scale`
+`addExtentsProvider()` and `removeExtentsProvider()` have been removed, along with the `ExtentsProvider` type. Instead, the following methods have been added:
+```Typescript
+addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+```
+These methods take an `IncludedValuesProvider`:
+```Typescript
+interface IncludedValuesProvider<D> {
+    (scale: Scale<D, any>): D[];
+}
+```
+An `IncludedValuesProvider` is a function that returns an array of domain values. Those values will be included in the domain of the `Scale` when it `autoDomain()`s.
+
+## `QuantitativeScale`
+* `addIncludedValue()` and `removeIncludedValue()` have been removed in favor of `addIncludedValuesProvider()` and `removeIncludedValuesProvider()`, listed above.
+* A similar structure has been adopted for padding exceptions:
+```Typescript
+addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+```
+These methods take a `PaddingExceptionsProvider`:
+```Typescript
+interface PaddingExceptionsProvider<D> {
+  (scale: Scale<D, any>): D[];
+}
+```
+A `PaddingExceptionsProvider` is a function that returns an array of domain values. If any of those values are either end of the domain computed when `autoDomain()`-ing, that end of the domain will not be padded.
 
 ## `XYPlot`
 * `autorange()` now functions as a getter, returning the current autorange mode (`"x"`/`"y"`/`"none"`).
