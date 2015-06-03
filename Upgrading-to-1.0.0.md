@@ -91,6 +91,7 @@ export type Range = {
   max: number;
 }
 ```
+* `_Projector` has been renamed to `Projector`.
 * The `PlotData` type has been removed. Methods that previously returned `PlotData` now use the `Entity` type:
 ```Typescript
 export type Entity = {
