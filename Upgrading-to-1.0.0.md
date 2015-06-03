@@ -146,8 +146,13 @@ See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrad
 ### `Drawer`
 * Constructor takes in a `Dataset` instead of a `string` key
 * `_getPixelPoint()` has been moved to `Plot`.
+* `setClass()` endpoint has been removed.
+
+### `Drawers.Element`
+* `svgElement()` endpoint has been removed.
 
 ### `Drawers.Rect`
+Has been renamed to `Drawers.Rectangle`.
 The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 * `drawText()` has been removed
 * `removeLabels()` has been removed
