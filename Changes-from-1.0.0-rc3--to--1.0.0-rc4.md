@@ -12,3 +12,14 @@
 
 ## `Plots.Bar`
 * There exists a new API endpoint `orientation()` which returns `"vertical"` or `"horizontal"` as expected
+
+## `QuantitativeScale` padding exceptions and included values
+* First, these no longer take keys as parameters.
+- refactored `addPaddingException(key: any, exception: D)` -> `addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>)`
+- refactored `removePaddingException(key: any)` -> `removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>)`
+- removed `addIncludedValue(key: any, value: D) `
+- removed `removeIncludedValue(key: any, value: D) `
+- renamed `addExtentsProvider(provider: Scales.ExtentsProvider<D>)` -> `addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>)`
+- renamed `removeExtentsProvider(provider: Scales.ExtentsProvider<D>)` -> `removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>)`
+- Documentation for methods and interfaces
+- Unit tests for `addPaddingExceptionsProvider`
