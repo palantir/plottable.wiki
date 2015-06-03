@@ -207,8 +207,11 @@ xyPlot.autorange("none"); // to disable autorange functionality.
 new Plots.Bar(Plots.Bar.ORIENTATION_VERTICAL);
 new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
 ```
+* The orientation can now be retrieved with `orientation()`.
+* The `barAlignment()` endpoint has been removed. The original goal for that API point was to allow for histogram-like visualizations, but having a proper `Histogram` class would be a better way of supporting that goal.
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
+* `baseline()` -> `baselineValue()`
 * `getBars` has been split into
 ```Typescript
 public entitiesAt(p: Point): Entity[];
@@ -232,18 +235,18 @@ gridPlot.attr("fill", function(d) { return d.value; }, interpolatedColorScale);
 `Domainer`s have been removed, and their functionality moved to `QuantitativeScale`. See ["Replacing `Domainer`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#replacing-domainers) for details.
 
 ### `Scale`s
-`Scale`s now work with `ExtentsProviders`. An `ExtentsProvider` is a function that returns an array of desired domains, or "extent"s:
+`Scale`s now work with `IncludedValuesProvider`s. An `IncludedValuesProvider` is a function that returns an array of domain values:
 ```Typescript
-export interface ExtentsProvider<D> {
-  (scale: Scale<D, any>): D[][];
+interface IncludedValuesProvider<D> {
+    (scale: Scale<D, any>): D[];
 }
 ```
-`ExtentsProvider`s are added and removed from a `Scale` with the following methods on `Scale`:
-* `public addExtentsProvider(provider: Scales.ExtentsProvider<D>)`
-* `public removeExtentsProvider(provider: Scales.ExtentsProvider<D>)`
-
-When `autoDomain()` is called, the `Scale` queries all its `ExtentProvider`s, then combines the desired domains into the actual domain.
-
+The returned values will be included in the domain of the `Scale` when it `autoDomain()`s.
+`IncludedValuesProvider`s are added and removed from a `Scale` with the following methods on `Scale`:
+```Typescript
+addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+```
 * `copy()` removed. If this method is important to your use-case, please contact us or file an issue and we'll help you out.
 
 #### `Scales.Log`
@@ -258,6 +261,19 @@ When `autoDomain()` is called, the `Scale` queries all its `ExtentProvider`s, th
 If any of the above methods are important to your use-case, please contact us or file an issue and we'll help you out.
 
 * `padProportion(number)` has been added. This method can be used to set the how much padding occurs on a `QuantitativeScale` when `autoDomain()`-ing. The method is passed an argument signifying how much larger the padded domain should be, relative to the size of the original domain. For example, `padProportion(0.5)` will cause the padded domain to be about 50% larger than the unpadded domain. `padProportion(0)` disables padding. `QuantitativeScale`s have a `padProportion()` of **0.05** by default.
+
+* `QuantitativeScale`s now work with `PaddingExceptionsProvider`s:
+```Typescript
+interface PaddingExceptionsProvider<D> {
+  (scale: Scale<D, any>): D[];
+}
+```
+A `PaddingExceptionsProvider` is a function that returns an array of domain values. If any of those values are either end of the domain computed when `autoDomain()`-ing, that end of the domain will not be padded.
+`PaddingExceptionsProvider` can be added and removed from the `QuantitativeScale` with the following methods:
+```Typescript
+addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+```
 
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
