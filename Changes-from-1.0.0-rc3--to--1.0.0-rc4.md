@@ -23,3 +23,6 @@
 - renamed `removeExtentsProvider(provider: Scales.ExtentsProvider<D>)` -> `removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>)`
 - Documentation for methods and interfaces
 - Unit tests for `addPaddingExceptionsProvider`
+
+## Simple renames
+* `Plots.Bar.baseline()` -> `Plots.Bar.baselineValue()`
