@@ -463,11 +463,12 @@ interaction.detachFrom(component);
 ```Typescript
 padProportion(): number;
 padProportion(padProportion: number): QuantitativeScale<D>;
-addPaddingException(key: any, exception: D): QuantitativeScale<D>;
-removePaddingException(key: any): QuantitativeScale<D>;
-addIncludedValue(key: any, value: D): QuantitativeScale<D>;
-removeIncludedValue(key: any): QuantitativeScale<D>;
+addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
 ```
+See [here](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#scales) and [here](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#quantitativescale) for details on how to use those methods.
 
 ### `domainMin()` and `domainMax()`
 If you were previously extending `Domainer` to control the min and max values on the `QuantitativeScale`'s domain, we have added two methods for setting only one end of the domain on `QuantitativeScale`:
