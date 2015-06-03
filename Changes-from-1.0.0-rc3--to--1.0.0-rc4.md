@@ -1,3 +1,6 @@
+# D3 definitions file update
+This release candidate uses a new version of **d3.d.ts**. When upgrading, is important to use the version in the Plottable repository, because it contains fixes for the latest version of the D3 definitions file that are [in the process of making it to DefinitelyTyped](https://github.com/borisyankov/DefinitelyTyped/pull/4531).
+
 # API Changes
 
 ## `Axes.Category`
