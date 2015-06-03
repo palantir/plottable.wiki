@@ -10,8 +10,13 @@
 ## `Drawers.Element`
 * The `svgElement()` endpoint has been removed.
 
+## `Drawers.Rectangle`
+* `Drawers.Rect` has been renamed to `Drawers.Rectangle`.
+
 ## `Plots.Bar`
+* The `barAlignment()` endpoint has been removed. The original goal for that API point was to allow for histogram-like visualizations, but having a proper `Histogram` class would be a better way of supporting that goal.
 * `orientation()` can be used to get the current orientation of the `Plots.Bar` (`"vertical"` or `"horizontal"`).
+* `baseline()` has been renamed to `baselineValue()`, which more accurately reflects what the method does.
 
 ## `QuantitativeScale` padding exceptions and included values
 * First, these no longer take keys as parameters.
@@ -24,7 +29,6 @@
 - Documentation for methods and interfaces
 - Unit tests for `addPaddingExceptionsProvider`
 
-## Simple renames
-* `Plots.Bar.baseline()` -> `Plots.Bar.baselineValue()`
-* Type `_Projector` -> type `Projector`
-* Type `_Projection` -> type `Plots.AccessorScaleBinding<any, any>`
+## Type renames
+* `_Projector` -> `Projector`
+* `_Projection` removed, since is has been superseded by `Plots.AccessorScaleBinding<any, any>`
