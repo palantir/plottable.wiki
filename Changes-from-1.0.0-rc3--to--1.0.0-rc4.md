@@ -9,3 +9,6 @@
 
 ## `Drawers.Element`
 * The `svgElement()` endpoint has been removed.
+
+## `Plots.Bar`
+* There exists a new API endpoint `orientation()` which returns `"vertical"` or `"horizontal"` as expected
