@@ -29,6 +29,9 @@
 - Documentation for methods and interfaces
 - Unit tests for `addPaddingExceptionsProvider`
 
+## `XYPlot`
+* `autorange()` now functions as a getter, returning the current autorange mode (`"x"`/`"y"`/`"none"`).
+
 ## Type renames
 * `_Projector` -> `Projector`
 * `_Projection` removed, since is has been superseded by `Plots.AccessorScaleBinding<any, any>`
