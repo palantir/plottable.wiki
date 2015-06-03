@@ -26,3 +26,5 @@
 
 ## Simple renames
 * `Plots.Bar.baseline()` -> `Plots.Bar.baselineValue()`
+* Type `_Projector` -> type `Projector`
+* Type `_Projection` -> type `Plots.AccessorScaleBinding<any, any>`
