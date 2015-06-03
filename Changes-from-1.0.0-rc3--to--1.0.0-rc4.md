@@ -1,5 +1,5 @@
 # D3 definitions file update
-This release candidate uses a new version of **d3.d.ts**. When upgrading, is important to use the version in the Plottable repository, because it contains fixes for the latest version of the D3 definitions file that are [in the process of making it to DefinitelyTyped](https://github.com/borisyankov/DefinitelyTyped/pull/4531).
+This release candidate uses a new version of **d3.d.ts**. When upgrading, is important to use [the version in the Plottable repository](https://github.com/palantir/plottable/blob/ed7cb85a44418f6dda55d254542da3b4c05c7425/typings/d3/d3.d.ts), because it contains fixes for the latest version of the D3 definitions file that are [in the process of making it to DefinitelyTyped](https://github.com/borisyankov/DefinitelyTyped/pull/4531).
 
 # API Changes
 
