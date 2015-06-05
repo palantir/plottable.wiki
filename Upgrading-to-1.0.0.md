@@ -147,6 +147,9 @@ See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrad
 * Constructor takes in a `Dataset` instead of a `string` key
 * `_getPixelPoint()` has been moved to `Plot`.
 * `setClass()` endpoint has been removed.
+* `_getRenderArea()` and `setup(Selection)` have been combined into `renderArea()`, which functions as a getter-setter.
+* `_getSelector()` --> `selector()`
+* `_getSelection()` --> `selectionForIndex()`
 
 ### `Drawers.Element`
 * `svgElement()` endpoint has been removed.
