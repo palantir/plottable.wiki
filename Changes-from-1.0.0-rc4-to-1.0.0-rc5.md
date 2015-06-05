@@ -8,6 +8,10 @@ export interface PaddingExceptionsProvider<D> {
 ```
 
 ## Method renames
+### `Plot`
+`animate()` --> `animated()`
+`animated()` now also functions as a getter when invoked with no arguments.
+
 ### `QuantitativeScale`
 `getDefaultTicks()` --> `defaultTicks()`
 
@@ -22,7 +26,6 @@ export interface PaddingExceptionsProvider<D> {
 `setup(Selection)` -> `renderArea(Selection)`
 `_getSelector()` --> `selector()`
 `_getSelection()` --> `selectionForIndex()`
-
 
 ## `Plottable.Utils` refactor
 Split `utils.ts` (`Plottable.Utils.Methods`) into multiple modules (and adequate files). As a result, the module hierarchy (and sometimes the name of the method itself) has changed. Bellow the full change:
