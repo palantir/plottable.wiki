@@ -275,8 +275,8 @@ If any of the above methods are important to your use-case, please contact us or
 
 * `QuantitativeScale`s now work with `PaddingExceptionsProvider`s:
 ```Typescript
-interface PaddingExceptionsProvider<D> {
-  (scale: Scale<D, any>): D[];
+export interface PaddingExceptionsProvider<D> {
+  (scale: QuantitativeScale<D>): D[];
 }
 ```
 A `PaddingExceptionsProvider` is a function that returns an array of domain values. If any of those values are either end of the domain computed when `autoDomain()`-ing, that end of the domain will not be padded.
