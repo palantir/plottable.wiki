@@ -195,6 +195,7 @@ public entities(datasets = this.datasets()): Plots.Entity[];
 ```Typescript
 public entityNearest(queryPoint: Point): Plots.Entity;
 ```
+* `animate()` --> `animated()`, and now also functions as a getter.
 
 ### `XYPlot`
 The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The autorange functionality is now set as follows:
