@@ -218,6 +218,11 @@ new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
 * `baseline()` -> `baselineValue()`
+*`baselineValue()` now operates on `X|Y`, instead of `number`:
+```Typescript
+baselineValue(): X | Y;
+baselineValue(value: X | Y): Bar<X, Y>;
+```
 * `getBars` has been split into
 ```Typescript
 public entitiesAt(p: Point): Entity[];
