@@ -143,6 +143,9 @@ See ["`Interaction` changes"](#interaction-changes) for details.
 * `onEvent(key, null)` -> `offEvent(callback)` to remove `callback`
 See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#registering-for-events) for details.
 
+#### `Dispatchers.Mouse`
+* `getLastMousePosition()` --> `lastMousePosition()`
+
 ### `Drawer`
 * Constructor takes in a `Dataset` instead of a `string` key
 * `_getPixelPoint()` has been moved to `Plot`.
