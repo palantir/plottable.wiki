@@ -1,4 +1,11 @@
 # API Changes
+### PaddingExceptionsProvider
+Now takes a `QuantitativeScale`, instead of an ordinary `Scale`:
+```Typescript
+export interface PaddingExceptionsProvider<D> {
+  (scale: QuantitativeScale<D>): D[];
+}
+```
 
 ## Method renames
 ### `QuantitativeScale`
