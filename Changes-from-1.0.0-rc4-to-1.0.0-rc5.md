@@ -1,6 +1,5 @@
 # API Changes
 ## `baselineValue()` on `Plots.Bar()`
-`baseline()` has been renamed to `baselineValue()`, which more accurately reflects what the method does.
 `baselineValue()` now operates on `X|Y`, instead of `number`:
 ```Typescript
 /**
