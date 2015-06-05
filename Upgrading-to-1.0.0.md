@@ -271,6 +271,7 @@ removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<
 * `numTicks()` has been removed because it didn't actually deliver on its intended functionality: `numTicks(count)` did not guarantee exactly *count* ticks would be drawn. In many cases, setting an exact number of ticks would also lead to non-round numbers. We're working on building out a better API point that better conveys the intended functionality.
 
 If any of the above methods are important to your use-case, please contact us or file an issue and we'll help you out.
+*`getDefaultTicks()` --> `defaultTicks()`
 
 * `padProportion(number)` has been added. This method can be used to set the how much padding occurs on a `QuantitativeScale` when `autoDomain()`-ing. The method is passed an argument signifying how much larger the padded domain should be, relative to the size of the original domain. For example, `padProportion(0.5)` will cause the padded domain to be about 50% larger than the unpadded domain. `padProportion(0)` disables padding. `QuantitativeScale`s have a `padProportion()` of **0.05** by default.
 
