@@ -1,5 +1,27 @@
 # API Changes
-### PaddingExceptionsProvider
+## `baselineValue()` on `Plots.Bar()`
+`baseline()` has been renamed to `baselineValue()`, which more accurately reflects what the method does.
+`baselineValue()` now operates on `X|Y`, instead of `number`:
+```Typescript
+/**
+ * Gets the baseline value.
+ * The baseline is the line that the bars are drawn from.
+ *
+ * @returns {X|Y}
+ */
+baselineValue(): X | Y;
+/**
+ * Sets the baseline value.
+ * The baseline is the line that the bars are drawn from.
+ *
+ * @param {X|Y} value
+ * @returns {Bar} The calling Bar Plot.
+ */
+baselineValue(value: X | Y): Bar<X, Y>;
+```
+Whether `X` or `Y` is appropriate depends on the orientation of the `Plots.Bar`.
+
+## `PaddingExceptionsProvider`
 Now takes a `QuantitativeScale`, instead of an ordinary `Scale`:
 ```Typescript
 export interface PaddingExceptionsProvider<D> {
