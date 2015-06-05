@@ -49,7 +49,7 @@ export interface PaddingExceptionsProvider<D> {
 `_getSelection()` --> `selectionForIndex()`
 
 ## `Plottable.Utils` refactor
-Split `utils.ts` (`Plottable.Utils.Methods`) into multiple modules (and adequate files). As a result, the module hierarchy (and sometimes the name of the method itself) has changed. Bellow the full change:
+Split `utils.ts` (`Plottable.Utils.Methods`) into multiple modules (and adequate files). As a result, the module hierarchy (and sometimes the name of the method itself) has changed:
 
 ```
 Utils.Methods.inRange()           -> Utils.Math.inRange();
@@ -81,3 +81,7 @@ Utils.Methods.lightenColor()      -> Utils.Color.lightenColor();
 
 Utils.Methods.intersectsBBox()    -> Utils.DOM.intersectsBBox();
 ```
+
+# Bugfixes
+* `Plot.Area` now cleans up correctly when `Dataset`s are removed.
+* `QuantitativeScale` now ignores `string`s and other invalid values when computing the extents, rather than choking on them.
