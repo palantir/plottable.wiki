@@ -1,5 +1,22 @@
 # API Changes
 
+## Method renames
+### `QuantitativeScale`
+`getDefaultTicks()` --> `defaultTicks()`
+
+### `Animator`
+`getTiming()` --> `totalTime()`
+
+### `Dispatchers.Mouse`
+`getLastMousePosition()` --> `lastMousePosition()`
+
+### `Drawer`
+`_getRenderArea()` --> `renderArea()`
+`setup(Selection)` -> `renderArea(Selection)`
+`_getSelector()` --> `selector()`
+`_getSelection()` --> `selectionForIndex()`
+
+
 ## `Plottable.Utils` refactor
 Split `utils.ts` (`Plottable.Utils.Methods`) into multiple modules (and adequate files). As a result, the module hierarchy (and sometimes the name of the method itself) has changed. Bellow the full change:
 
