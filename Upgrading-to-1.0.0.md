@@ -309,6 +309,9 @@ export module Policy {
 }
 ```
 
+### `Animator`
+* `getTiming()` --> `totalTime()`
+
 ### `Utils`
 `Plottable.Utils.Methods` has been split into multiple modules. As a result, the module hierarchy (and sometimes the name of the method itself) have been changed changed:
 ```
