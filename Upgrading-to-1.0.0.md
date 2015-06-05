@@ -303,6 +303,39 @@ export module Policy {
 }
 ```
 
+### `Utils`
+`Plottable.Utils.Methods` has been split into multiple modules. As a result, the module hierarchy (and sometimes the name of the method itself) have been changed changed:
+```
+Utils.Methods.inRange()           -> Utils.Math.inRange();
+Utils.Methods.clamp()             -> Utils.Math.clamp();
+Utils.Methods.max()               -> Utils.Math.max();
+Utils.Methods.min()               -> Utils.Math.min();
+Utils.Methods.isNaN()             -> Utils.Math.isNaN();
+Utils.Methods.isValidNumber()     -> Utils.Math.isValidNumber();
+Utils.Methods.range()             -> Utils.Math.range();
+Utils.Methods.distanceSquared()   -> Utils.Math.distanceSquared();
+
+Utils.Methods.addArrays()         -> Utils.Array.add();
+Utils.Methods.uniq()              -> Utils.Array.uniq();
+Utils.Methods.createFilledArray() -> Utils.Array.createFilledArray();
+Utils.Methods.flatten()           -> Utils.Array.flatten();
+Utils.Methods.arrayEq()           -> DELETED
+
+Utils.Methods.copyMap()           -> Utils.Window.copyObject();
+Utils.Methods.populateMap()       -> DELETED
+
+Utils.Methods.warn()              -> Utils.Window.warn();
+Utils.Methods.setTimeout()        -> Utils.Window.setTimeout();
+Utils.Methods.objEq()             -> DELETED
+Utils.Methods.isIE()              -> DELETED
+Utils.Methods.parseRange()        -> DELETED
+
+Utils.Methods.colorTest()         -> Utils.Color.colorTest();
+Utils.Methods.lightenColor()      -> Utils.Color.lightenColor();
+
+Utils.Methods.intersectsBBox()    -> Utils.DOM.intersectsBBox();
+```
+
 ## 10. Rename `Component`-adding methods on `Group` and `Table`
 The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component` to a `Group`:
 ```Typescript
