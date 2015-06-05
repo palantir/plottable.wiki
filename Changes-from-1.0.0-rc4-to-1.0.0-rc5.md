@@ -1,7 +1,7 @@
 # API Changes
 
 ## `Plottable.Utils` refactor
-Splitting `utils.ts` (`Plottable.Utils.Methods`) into:
+Split `utils.ts` (`Plottable.Utils.Methods`) into multiple modules (and adequate files). As a result, the module hierarchy (and sometimes the name of the method itself) has changed. Bellow the full change:
 
 ```
 Utils.Methods.inRange()           -> Utils.Math.inRange();
