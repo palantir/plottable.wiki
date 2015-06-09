@@ -1,3 +1,6 @@
+# d3.d.ts update
+DefinitelyTyped has [accepted](https://github.com/borisyankov/DefinitelyTyped/pull/4531) our corrections to the d3.d.ts file, so `tsd` can again be used to update definitions.
+
 # API Changes
 ## Generalized `Entity`
 `Entity` is now generic on the `Component` type:
