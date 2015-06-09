@@ -43,6 +43,7 @@ interface PlotEntity extends Entity<Plot> {
 
 ## `Plots.Bar`
 * The `_DEFAULT_WIDTH` static variable has been removed.
+* The `labelFormatter()` endpoint has been renamed to `labelsFormatter()`
 
 ## `Plots.StackedArea`
 * The `_wholeDatumAttributes` protected function has been removed.
