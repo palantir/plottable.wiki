@@ -19,8 +19,9 @@ interface PlotEntity extends Entity<Plot> {
 ```
 `Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
 
-## `Legend.entitiesAt()`
-`entitiesAt()` replaces `getEntry()` and returns `Entity<Legend>[]`.
+## `Legend`
+* `scale()` has been renamed to `colorScale()`
+* `entitiesAt()` replaces `getEntry()` and returns `Entity<Legend>[]`.
 
 ## `Scales.ModifiedLog`
 * The `showIntermediateTicks()` endpoint has been removed. To exercise more control over which ticks are displayed, assign a custom `TickGenerator` to the `Scale`.
