@@ -4,7 +4,6 @@
 ```Typescript
 export interface Entity<C extends Component> {
   datum: any;
-  index: number;
   position: Point;
   selection: d3.Selection<any>;
   component: C;
@@ -14,10 +13,11 @@ And `Plots.PlotEntity` extends `Entity`:
 ```Typescript
 interface PlotEntity extends Entity<Plot> {
   dataset: Dataset;
+  index: number;
   component: Plot;
 }
 ```
-`Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
+Since `dataset` and `index` didn't make much sense for a general `Component`, they've been moved into the `PlotEntity` subtype. `Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
 
 ## `Legend`
 * `scale()` has been renamed to `colorScale()`
