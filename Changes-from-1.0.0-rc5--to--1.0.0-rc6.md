@@ -1,17 +1,39 @@
 # API Changes
+## Generalized `Entity`
+`Entity` is now generic on the `Component` type:
+```Typescript
+export interface Entity<C extends Component> {
+  datum: any;
+  index: number;
+  position: Point;
+  selection: d3.Selection<any>;
+  component: C;
+}
+```
+And `Plots.PlotEntity` extends `Entity`:
+```Typescript
+interface PlotEntity extends Entity<Plot> {
+  dataset: Dataset;
+  component: Plot;
+}
+```
+`Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
+
+## `Legend.entitiesAt()`
+`entitiesAt()` replaces `getEntry()` and returns `Entity<Legend>[]`.
 
 ## `Scales.ModifiedLog`
 * The `showIntermediateTicks()` endpoint has been removed. To exercise more control over which ticks are displayed, assign a custom `TickGenerator` to the `Scale`.
 
 ## `Animators.Rect` / `Animators.MovingRect`
-* `Animators.Rect` and `Animators.MovingRect` has been removed
+* `Animators.Rect` and `Animators.MovingRect` have been removed, since they weren't being used.
 
 ## `SymbolFactories`
-* The type `StringAccessor` has been removed
+* The type `StringAccessor` has been removed, since it wasn't being used.
 
 ## `Component`
-* The `_element` instance variable has been made private.
-* The `_content` instance variable has been made private.
+* The `_element` instance variable has been made `private` (previously `protected`).
+* The `_content` instance variable has been made `private` (previously `protected`). The content-`Selection` can still be accessed with `content()`.
 
 ## `Plot`
 * The `_datasetToDrawer` instance variable has been made private.
