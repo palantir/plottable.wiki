@@ -58,5 +58,9 @@ A number of renames for clarity:
 - `DEFAULT_DURATION_MILLISECONDS` -> `DEFAULT_STEP_DURATION_MILLISECONDS`
 - `DEFAULT_MAX_ITERATIVE_DELAY_MILLISECONDS` -> `DEFAULT_ITERATIVE_DELAY_MILLISECONDS`
 
+## `Drawer`s
+* added `totalTime()`, which returns the total time that would be spent drawing (in milliseconds).
+* `draw()` now returns the calling `Drawer`, instead of the total time that would be spent drawing.
+
 # UMD
 Plottable now uses the [Universal Module Definition](https://github.com/umdjs/umd/) API, so it should work with AMD and CommonJS.
