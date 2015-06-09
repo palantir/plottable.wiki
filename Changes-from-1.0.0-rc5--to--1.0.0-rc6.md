@@ -48,5 +48,15 @@ Since `dataset` and `index` didn't make much sense for a general `Component`, th
 ## `Plots.StackedArea`
 * The `_wholeDatumAttributes` protected function has been removed.
 
+## `Animators.Base`
+A number of renames for clarity:
+- `delay()` -> `startDelay()`
+- `duration()` -> `stepDuration()`
+- `maxIterativeDelay` -> `iterativeDelay()`
+- `maxTotalDuration()` now defaults to `Infinity`. The maximum total duration of animations on `Plot`s remains at the old default of 600ms.
+- `DEFAULT_DELAY_MILLISECONDS` -> `DEFAULT_START_DELAY_MILLISECONDS`
+- `DEFAULT_DURATION_MILLISECONDS` -> `DEFAULT_STEP_DURATION_MILLISECONDS`
+- `DEFAULT_MAX_ITERATIVE_DELAY_MILLISECONDS` -> `DEFAULT_ITERATIVE_DELAY_MILLISECONDS`
+
 # UMD
 Plottable now uses the [Universal Module Definition](https://github.com/umdjs/umd/) API, so it should work with AMD and CommonJS.
