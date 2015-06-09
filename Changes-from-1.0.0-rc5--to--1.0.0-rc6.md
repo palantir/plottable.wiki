@@ -20,7 +20,7 @@ interface PlotEntity extends Entity<Plot> {
 Since `dataset` and `index` didn't make much sense for a general `Component`, they've been moved into the `PlotEntity` subtype. `Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
 
 ## `Legend`
-* `scale()` has been renamed to `colorScale()`
+* `scale()` --> `colorScale()`
 * `entitiesAt()` replaces `getEntry()` and returns `Entity<Legend>[]`.
 
 ## `Scales.ModifiedLog`
@@ -37,16 +37,16 @@ Since `dataset` and `index` didn't make much sense for a general `Component`, th
 * The `_content` instance variable has been made `private` (previously `protected`). The content-`Selection` can still be accessed with `content()`.
 
 ## `Plot`
-* The `_datasetToDrawer` instance variable has been made private.
-* The `_attrBindings` instance variable has been made private.
-* The `_attrExtents` instance variable has been made private.
+* The `_datasetToDrawer` instance variable has been made `private` (previously `protected`).
+* The `_attrBindings` instance variable has been made `private` (previously `protected`).
+* The `_attrExtents` instance variable has been made `private` (previously `protected`).
 
 ## `Plots.Bar`
 * The `_DEFAULT_WIDTH` static variable has been removed.
-* The `labelFormatter()` endpoint has been renamed to `labelsFormatter()`
+* `labelFormatter()` --> `labelsFormatter()`
 
 ## `Plots.StackedArea`
-* The `_wholeDatumAttributes` protected function has been removed.
+* The `_wholeDatumAttributes` `protected` function has been removed, as it was not being used.
 
 ## `Animators.Base`
 A number of renames for clarity:
