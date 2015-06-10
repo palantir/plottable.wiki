@@ -25,3 +25,7 @@
 - `Animators.Base.DEFAULT_EASING` -> DELETED 
 - `Animators.Plot` (interface) -> `Animator` (interface)
 - `Animators.Base` -> `Animators.Easing`
+
+## `Scales.InterpolatedColor`
+- `Scales.InterpolatedColor.colorRange()` -> `Scales.InterpolatedColor.range()`
+- `new Scales.InterpolatedColor(colorRange, scaleType)` -> `new Scales.InterpolatedColor(scaleType)` Use `.range()` after construction to achieve the same behavior
