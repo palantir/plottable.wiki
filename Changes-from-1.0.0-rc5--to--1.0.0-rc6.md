@@ -1,5 +1,5 @@
 # d3.d.ts update
-DefinitelyTyped has [accepted](https://github.com/borisyankov/DefinitelyTyped/pull/4531) our corrections to the d3.d.ts file, so `tsd` can again be used to update definitions.
+DefinitelyTyped has [accepted](https://github.com/borisyankov/DefinitelyTyped/pull/4531) our corrections to the d3.d.ts file, so `tsd` can again be used to update definitions. It is no longer necessary to use the copy of d3.d.ts from the Plottable repository.
 
 # API Changes
 ## Generalized `Entity`
