@@ -30,10 +30,10 @@ Since `dataset` and `index` didn't make much sense for a general `Component`, th
 * The `showIntermediateTicks()` endpoint has been removed. To exercise more control over which ticks are displayed, assign a custom `TickGenerator` to the `Scale`.
 
 ## `Animators.Rect` / `Animators.MovingRect`
-* `Animators.Rect` and `Animators.MovingRect` have been removed, since they weren't being used.
+* `Animators.Rect` and `Animators.MovingRect` have been removed, since they weren't being used.  At the time they were written, there was some thought into having each `Plot` have its own Animator, but that idea has not progressed.  There was also some thought that `Animator`s should not be heading in the specific direction having `RectAnimator` but in some direction like `GrowingAnimator`.  In any case, these two `Animator`s have been removed so that we can be less opinionated for what an `Animator` should do moving forward and if users are interested in the animation logic used in those animators, please contact us.
 
 ## `SymbolFactories`
-* The type `StringAccessor` has been removed, since it wasn't being used.
+* The type `StringAccessor` has been removed, since it wasn't being used.  It was intentioned to hopefully work in similar fashion to the `SymbolFactories` type, but since that type exists, this type is redundant and not well named.
 
 ## `Component`
 * The `_element` instance variable has been made `private` (previously `protected`).
@@ -45,11 +45,11 @@ Since `dataset` and `index` didn't make much sense for a general `Component`, th
 * The `_attrExtents` instance variable has been made `private` (previously `protected`).
 
 ## `Plots.Bar`
-* The `_DEFAULT_WIDTH` static variable has been removed.
+* The `_DEFAULT_WIDTH` static variable has been removed.  It was originally meant to set a default bar width on bar plots, but as we put a heavier usage on our own automatic width calculation, this is essentially a dead variable.
 * `labelFormatter()` --> `labelsFormatter()`
 
 ## `Plots.StackedArea`
-* The `_wholeDatumAttributes` `protected` function has been removed, as it was not being used.
+* The `_wholeDatumAttributes` `protected` function has been removed, as it was not being used.  It was intentioned to be used to determine which attributes should not be targeted to the first datum for `Plots.Line`
 
 ## `Animators.Base`
 A number of renames for clarity:
