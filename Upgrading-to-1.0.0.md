@@ -333,6 +333,16 @@ export module Policy {
 ### `Animator`
 * `getTiming()` --> `totalTime()`
 
+#### `Animators.Base`
+A number of renames for clarity:
+- `delay()` -> `startDelay()`
+- `duration()` -> `stepDuration()`
+- `maxIterativeDelay` -> `iterativeDelay()`
+- `maxTotalDuration()` now defaults to `Infinity`. The maximum total duration of animations on `Plot`s remains at the old default of 600ms.
+- `DEFAULT_DELAY_MILLISECONDS` -> `DEFAULT_START_DELAY_MILLISECONDS`
+- `DEFAULT_DURATION_MILLISECONDS` -> `DEFAULT_STEP_DURATION_MILLISECONDS`
+- `DEFAULT_MAX_ITERATIVE_DELAY_MILLISECONDS` -> `DEFAULT_ITERATIVE_DELAY_MILLISECONDS`
+
 #### `Animators.Rect` / `Animators.MovingRect`
 * `Animators.Rect` and `Animators.MovingRect` have been removed. Their logic was very specific towards the use case in `Plots.Bar`, which now uses a properly configured `Animators.Base` instead.  If you are interested in the animation logic used in those animators, please contact us.
 
