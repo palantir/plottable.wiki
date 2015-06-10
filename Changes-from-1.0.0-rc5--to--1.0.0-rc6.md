@@ -20,7 +20,11 @@ interface PlotEntity extends Entity<Plot> {
   component: Plot;
 }
 ```
-Since `dataset` and `index` didn't make much sense for a general `Component`, they've been moved into the `PlotEntity` subtype. `Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
+Changes:
+* `dataset` moved to `PlotEntity`, since currently only `Plot`s have `Dataset`s.
+* `index` was intended to work with `dataset`, and so has also been moved to `PlotEntity`.
+
+`Plot` calls that previously returned `Entity` or `Entity[]` now return `PlotEntity` and `PlotEntity[]`.
 
 ## `Legend`
 * `scale()` --> `colorScale()`
