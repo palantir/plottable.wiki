@@ -22,6 +22,6 @@
 - `Animators.Base.DEFAULT_STEP_DURATION_MILLISECONDS` -> DELETED 
 - `Animators.Base.DEFAULT_ITERATIVE_DELAY_MILLISECONDS` -> DELETED 
 - `Animators.Base.DEFAULT_MAX_TOTAL_DURATION_MILLISECONDS` -> DELETED 
-- `Animators.Base.DEFAULT_EASING_MODE` -> DELETED 
+- `Animators.Base.DEFAULT_EASING` -> DELETED 
 - `Animators.Plot` (interface) -> `Animator` (interface)
 - `Animators.Base` -> `Animators.Easing`
