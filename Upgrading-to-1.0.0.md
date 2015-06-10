@@ -92,18 +92,24 @@ export type Range = {
 }
 ```
 * `_Projector` has been renamed to `Projector`.
-* The `PlotData` type has been removed. Methods that previously returned `PlotData` now use the `Entity` type:
+* The `PlotData` type has been removed. The `Entity` type has been created to represent a visual entity inside a `Component`:
 ```Typescript
-export type Entity = {
+export interface Entity<C extends Component> {
   datum: any;
-  index: number;
-  dataset: Dataset;
   position: Point;
-  selection: D3.Selection;
-  plot: Plot;
+  selection: d3.Selection<any>;
+  component: C;
 }
 ```
-Unlike `PlotData`, an `Entity` corresponds to exactly one datum and its visual representation on the screen.
+Methods that previously returned `PlotData` now use the `PlotEntity` type:
+```Typescript
+interface PlotEntity extends Entity<Plot> {
+  dataset: Dataset;
+  index: number;
+  component: Plot;
+}
+```
+Unlike `PlotData`, an `PlotEntity` corresponds to exactly one datum and its visual representation on the screen.
 
 ## 8. Remove `Scale`s from `Plot` constructors.
 Since the `Scale`s are supplied through the property setters for a `Plot`, specifying them in the `constructor` is redundant.
