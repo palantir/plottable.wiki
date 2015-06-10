@@ -330,6 +330,9 @@ export module Policy {
 ### `Animator`
 * `getTiming()` --> `totalTime()`
 
+#### `Animators.Rect` / `Animators.MovingRect`
+* `Animators.Rect` and `Animators.MovingRect` have been removed. Their logic was very specific towards the use case in `Plots.Bar`, which now uses a properly configured `Animators.Base` instead.  If you are interested in the animation logic used in those animators, please contact us.
+
 ### `Utils`
 `Plottable.Utils.Methods` has been split into multiple modules. As a result, the module hierarchy (and sometimes the name of the method itself) have been changed changed:
 ```
