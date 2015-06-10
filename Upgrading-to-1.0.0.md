@@ -269,9 +269,6 @@ removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<
 ```
 * `copy()` removed. If this method is important to your use-case, please contact us or file an issue and we'll help you out.
 
-#### `Scales.Log`
-`Scales.Log` has been deprecated for a while, and has now been removed. `ModifiedLog` is recommended as a replacement due to its better behavior when `autoDomain()`ing, as well as its better support for negative numbers.
-
 #### QuantitativeScale
 * `clamp()` removed.
 * `interpolate()` removed.
@@ -295,6 +292,12 @@ A `PaddingExceptionsProvider` is a function that returns an array of domain valu
 addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
 removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
 ```
+
+#### `Scales.Log`
+`Scales.Log` has been deprecated for a while, and has now been removed. `ModifiedLog` is recommended as a replacement due to its better behavior when `autoDomain()`ing, as well as its better support for negative numbers.
+
+#### `Scales.ModifiedLog`
+* The `showIntermediateTicks()` endpoint has been removed. To exercise more control over which ticks are displayed, assign a custom `TickGenerator` to the `Scale`.
 
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
