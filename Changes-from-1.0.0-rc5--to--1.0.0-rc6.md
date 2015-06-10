@@ -34,13 +34,13 @@ Changes:
 * The `showIntermediateTicks()` endpoint has been removed. To exercise more control over which ticks are displayed, assign a custom `TickGenerator` to the `Scale`.
 
 ## `Animators.Rect` / `Animators.MovingRect`
-* `Animators.Rect` and `Animators.MovingRect` have been removed, since they weren't being used.  At the time they were written, there was some thought into having each `Plot` have its own Animator, but that idea has not progressed.  There was also some thought that `Animator`s should not be heading in the specific direction having `RectAnimator` but in some direction like `GrowingAnimator`.  In any case, these two `Animator`s have been removed so that we can be less opinionated for what an `Animator` should do moving forward and if users are interested in the animation logic used in those animators, please contact us.
+* `Animators.Rect` and `Animators.MovingRect` have been removed. Their logic was very specific towards the use case in `Plots.Bar`, which now uses a properly configured `Animators.Base` instead.  If you are interested in the animation logic used in those animators, please contact us.
 
 ## `SymbolFactories`
 * The type `StringAccessor` has been removed, as there are no Plottable API points that use it.
 
 ## `Component`
-* The `_element` instance variable has been made `private` (previously `protected`).
+* The `_element` instance variable has been made `private` (previously `protected`). Operating directly on this `Selection` is an error -- use `foreground()`, `content()`, or `background()` instead, as appropriate.
 * The `_content` instance variable has been made `private` (previously `protected`). The content-`Selection` can still be accessed with `content()`.
 
 ## `Plot`
@@ -49,11 +49,14 @@ Changes:
 * The `_attrExtents` instance variable has been made `private` (previously `protected`).
 
 ## `Plots.Bar`
-* The `_DEFAULT_WIDTH` static variable has been removed.  It was originally meant to set a default bar width on bar plots, but as we put a heavier usage on our own automatic width calculation, this is essentially a dead variable.
+* The `protected static` `_DEFAULT_WIDTH` variable has been removed, since it no longer served a purpose inside `Plots.Bar` or its subclasses.
 * `labelFormatter()` --> `labelsFormatter()`
 
 ## `Plots.StackedArea`
-* The `_wholeDatumAttributes` `protected` function has been removed, as it was not being used.  It was intentioned to be used to determine which attributes should not be targeted to the first datum for `Plots.Line`
+* The `protected` method `_wholeDatumAttributes()` has been removed. Previously this was the list of attributes:
+```Typescript
+["x", "y", "defined", "d"]
+```
 
 ## `Animators.Base`
 A number of renames for clarity:
