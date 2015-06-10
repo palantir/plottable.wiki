@@ -45,7 +45,7 @@ Changes:
 
 ## `Plot`
 * The `_datasetToDrawer` instance variable has been made `private` (previously `protected`).
-* The `_attrBindings` instance variable has been made `private` (previously `protected`).
+* The `_attrBindings` instance variable has been made `private` (previously `protected`). Use `attr()` to retrive the `AccessorScaleBinding` instead.
 * The `_attrExtents` instance variable has been made `private` (previously `protected`).
 
 ## `Plots.Bar`
