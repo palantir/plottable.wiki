@@ -111,6 +111,8 @@ interface PlotEntity extends Entity<Plot> {
 ```
 Unlike `PlotData`, an `PlotEntity` corresponds to exactly one datum and its visual representation on the screen.
 
+* The type `StringAccessor` has been removed, as there are no Plottable API points that use it.
+
 ## 8. Remove `Scale`s from `Plot` constructors.
 Since the `Scale`s are supplied through the property setters for a `Plot`, specifying them in the `constructor` is redundant.
 With global find-replace (with regular expressions):
