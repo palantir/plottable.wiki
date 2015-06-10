@@ -172,6 +172,8 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 
 ### `Legend`
 * `.sortFunction()` -> `.comparator()`
+* `scale()` --> `colorScale()`
+* `entitiesAt()` replaces `getEntry()` and returns `Entity<Legend>[]` (see the section on [type changes](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#7-fix-changes-to-types) for details on `Entity`).
 
 ### `Plot`s
 `Dataset`s are now manipulated by direct references rather than `string` keys. See ["Working With Datasets"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for details.
