@@ -37,7 +37,7 @@ Changes:
 * `Animators.Rect` and `Animators.MovingRect` have been removed, since they weren't being used.  At the time they were written, there was some thought into having each `Plot` have its own Animator, but that idea has not progressed.  There was also some thought that `Animator`s should not be heading in the specific direction having `RectAnimator` but in some direction like `GrowingAnimator`.  In any case, these two `Animator`s have been removed so that we can be less opinionated for what an `Animator` should do moving forward and if users are interested in the animation logic used in those animators, please contact us.
 
 ## `SymbolFactories`
-* The type `StringAccessor` has been removed, since it wasn't being used.  It was intentioned to hopefully work in similar fashion to the `SymbolFactories` type, but since that type exists, this type is redundant and not well named.
+* The type `StringAccessor` has been removed, as there are no Plottable API points that use it.
 
 ## `Component`
 * The `_element` instance variable has been made `private` (previously `protected`).
