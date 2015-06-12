@@ -141,6 +141,12 @@ See ["`Interaction` changes"](#interaction-changes) for details.
 * `_render()` -> `render()`
 * `_requestedSpace()` -> `requestedSpace()`
 * `xAlign() / yAlign()` -> `xAlignment() / yAlignment()`
+* `classed()` has been split into three methods:
+```Typescript
+hasClass(cssClass: string): boolean;
+addClass(cssClass: string): Component;
+removeClass(cssClass: string): Component;
+```
 
 ### `Group`
 * `.addComponent(Component, boolean)` -> `append(Component)`
