@@ -14,13 +14,14 @@ To specify the `Formatter`, use the `formatter()` method after construction.
 
 ## `Utils.DOM`
 - `getBBox()` -> `elementBBox()`
-- `getParsedStyleValue()` -> REMOVED 
-- `isSelectionRemovedFromSVG()` -> REMOVED
 - `getElementWidth()` -> `elementWidth()`
 - `getElementHeight()` -> `elementHeight()`
-- `getSVGPixelWidth()` -> REMOVED
 - `getBoundingSVG()` -> `boundingSVG()`
 - `getUniqueClipPathId()` -> `generateUniqueClipPathId()`
+- `getSVGPixelWidth()` -> REMOVED
+- `getParsedStyleValue()` -> REMOVED 
+- `isSelectionRemovedFromSVG()` -> REMOVED
+If you were using the removed methods, please contact us.
 
 ## `Utils.Stacked`
 - `computeStackOffsets()` -> `stack()`
