@@ -40,6 +40,9 @@ If you were using the removed methods, please contact us.
 ## `Interactions.Drag`
 * `constrainToComponent()` --> `constrainedToComponent()`
 
+## `Plots.Bar`
+* `labelsFormatter()` --> `labelFormatter()` (revert to previous name)
+
 ## `Scales.InterpolatedColor`
 - `colorRange()` -> `range()`
 * The `constructor` signature has been changed to:
