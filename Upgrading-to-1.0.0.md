@@ -323,6 +323,7 @@ Plottable.Label(displayText = "", angle = 0);
 ```
 
 ### `Axis`
+* `gutter()` -> `margin()`
 * `orient()` -> `orientation()`
 * No longer accepts a `Formatter` in the constructor. Use `formatter()` to set the `Formatter` after construction.
 
