@@ -198,18 +198,7 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 public addDataset(dataset: Dataset);
 public removeDataset(dataset: Dataset);
 ```
-* `getAllSelections()` and `getAllPlotData()` now take in `Dataset[]`.
-* `getAllSelections()` no longer takes a `boolean` "exclude" parameter. To get `Selection`s for a certain subset of `Dataset`s:
-```typescript
-var datasetsToExclude = [...];
-var datasetExclusionFilter = function(dataset) { return datasetsToExclude.indexOf(dataset) === -1; }
-var unexcludedDatasets = plot.datasets().filter(datasetExclusionFilter);
-plot.getAllSelections(unexcludedDatasets);
-```
-* `generateProjectors()` has been removed -- see ["Working with `Dataset`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for how to use `attr()` and property setters instead.
-* `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
-* `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
-* Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
+* `getAllSelections()` --> `selections()`.
 * `getAllPlotData()` --> `entities()`:
 ```Typescript
 public entities(datasets = this.datasets()): Plots.Entity[];
@@ -218,6 +207,18 @@ public entities(datasets = this.datasets()): Plots.Entity[];
 ```Typescript
 public entityNearest(queryPoint: Point): Plots.Entity;
 ```
+* `selections()` and `entities()` now take in `Dataset[]`.
+* `selections()` no longer takes a `boolean` "exclude" parameter. To get `Selection`s for a certain subset of `Dataset`s:
+```typescript
+var datasetsToExclude = [...];
+var datasetExclusionFilter = function(dataset) { return datasetsToExclude.indexOf(dataset) === -1; }
+var unexcludedDatasets = plot.datasets().filter(datasetExclusionFilter);
+plot.selections(unexcludedDatasets);
+```
+* `generateProjectors()` has been removed -- see ["Working with `Dataset`s"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#working-with-datasets) for how to use `attr()` and property setters instead.
+* `_Accessor`s now take in the `Dataset` instead of the metadata from that `Dataset`. See "Changes to Types"
+* `project()` has been removed in favor of property setters; see ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project).
+* Attributes set using `attr()` will now be applied directly to the DOM. See ["Removal of `project()`"](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project) for more details.
 * `animate()` --> `animated()`, and now also functions as a getter.
 
 ### `XYPlot`
