@@ -6,13 +6,16 @@ Plottable will no longer export a global variable `Plottable` when loaded using 
 ## Type renames
 - `Animators.Plot` (interface) -> `Animator` (interface)
 
-## Axes
+## `Axes`
 - `Axis.gutter()` -> `Axis.margin()`
 - The `constructor` signature has changed to:
 ```Typescript
 constructor(scale: Scale<D, number>, orientation: string);
 ```
 To specify the `Formatter`, use the `formatter()` method after construction.
+
+## `Component`
+* `protected _getSize()` --> `protected _sizeFromOffer()`
 
 ## `Utils.DOM`
 - `getBBox()` -> `elementBBox()`
