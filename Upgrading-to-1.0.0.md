@@ -375,7 +375,7 @@ Utils.Methods.createFilledArray() -> Utils.Array.createFilledArray();
 Utils.Methods.flatten()           -> Utils.Array.flatten();
 Utils.Methods.arrayEq()           -> DELETED
 
-Utils.Methods.copyMap()           -> Utils.Window.copyObject();
+Utils.Methods.copyMap()           -> DELETED
 Utils.Methods.populateMap()       -> DELETED
 
 Utils.Methods.warn()              -> Utils.Window.warn();
