@@ -50,3 +50,6 @@ If you were using the removed methods, please contact us.
 constructor(scaleType?: string);
 ```
 To bring it more in line with `Scales.Color`. To set the color range, call `range()` after construction.
+
+## `RenderController`
+* `setRenderPolicy()` --> `renderPolicy()`, and now also functions as a getter.
