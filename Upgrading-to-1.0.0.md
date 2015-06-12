@@ -184,6 +184,9 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 * `removeLabels()` has been removed
 * `_getIfLabelsTooWide()` has been removed
 
+### `Interactions.Drag`
+* `constrainToComponent()` --> `constrainedToComponent()`
+
 ### `Legend`
 * `scale()` --> `colorScale()`
 * `sortFunction()` -> `comparator()`
