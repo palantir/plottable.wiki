@@ -41,6 +41,9 @@ removeClass(cssClass: string): Component;
 While this is a departure from the D3 signature, separate methods should cut down on confusion and mistakes, particularly the case where a user attempts to set a class using `classed(classname)` without the `boolean`.
 * `protected _getSize()` --> `protected _sizeFromOffer()`
 
+## `Legend`
+* `symbolFactoryAccessor()` --> `symbol()`
+
 ## `Utils.DOM`
 - `getBBox()` -> `elementBBox()`
 - `getElementWidth()` -> `elementWidth()`
