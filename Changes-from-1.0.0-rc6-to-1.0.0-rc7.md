@@ -1,5 +1,5 @@
 # UMD
-If a module loader is used to load Plottable, it will no longer export a global variable `Plottable`. Previously `Plottable` would be attached to the `window` whether or not a module loader was used, polluting the global namespace.
+If a module loader is used to load Plottable, it will no longer export a global variable `Plottable`. Previously `Plottable` would be attached to the `window` whether or not a module loader was used, which was a bug.
 
 # API Changes
 
