@@ -346,7 +346,8 @@ Plottable.Label(displayText = "", angle = 0);
 * `showEndTickLabel()` removed; The method didn't actually do anything.
 
 ### `RenderController`
-* `.setRenderPolicy()` no longer takes a `RenderPolicy`. The following `string`y enums are available:
+* `setRenderPolicy()` --> `renderPolicy()`, and now also functions as a getter.
+* `.renderPolicy()` no longer takes a `RenderPolicy`. The following `string`y enums are available:
 ```Typescript
 export module Policy {
     export var IMMEDIATE = "immediate";
