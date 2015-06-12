@@ -18,6 +18,14 @@
 - `getBoundingSVG()` -> `boundingSVG()`
 - `getUniqueClipPathId()` -> `generateUniqueClipPathId()`
 
+## `Utils.Stacked`
+- `computeStackOffsets()` -> `stack()`
+- `computeStackExtent(datasets, keyAccessor, valueAccessor, stackOffsets, filter)` -> `computeStackExtent(stackOffsets, keyAccessor, filter)`
+- `computeStackExtent()` -> `stackedExtent()`
+- created `Utils.Stacking.StackingResult` exported type
+- created `Utils.Stacking.StackedDatum` exported type
+- `domainKeys()` -> DELETED (privatized) 
+
 ## `Animators.Easing`
 * `Animators.Base` has been renamed to `Animators.Easing`.
 * `iterativeDelay()` -> `stepDelay()`
