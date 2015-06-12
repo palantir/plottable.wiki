@@ -171,10 +171,13 @@ See ["Registering for events"](https://github.com/palantir/plottable/wiki/Upgrad
 * added `totalTime()`, which returns the total time that would be spent drawing (in milliseconds).
 * `draw()` now returns the calling `Drawer`, instead of the total time that would be spent drawing.
 
-### `Drawers.Element`
-* `svgElement()` endpoint has been removed.
+#### `Drawers.Area`
+* No longer extends `Drawer.Line`.
 
-### `Drawers.Rect`
+#### `Drawers.Element`
+* This class has been removed and its functionality folded into the parent `Drawer` class.
+
+#### `Drawers.Rect`
 Has been renamed to `Drawers.Rectangle`.
 The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 * `drawText()` has been removed
