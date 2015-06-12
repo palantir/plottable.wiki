@@ -6,7 +6,11 @@
 
 ## Axes
 - `Axis.gutter()` -> `Axis.margin()`
-- `new Plottable.Axis(scale, orientation, formatter)` -> `new Plottable.Axis(scale, orientation)`. Use `.formatter()` for old behavior
+- The `constructor` signature has changed to:
+```Typescript
+constructor(scale: Scale<D, number>, orientation: string);
+```
+To specify the `Formatter`, use the `formatter()` method after construction.
 
 ## `Utils.DOM`
 - `getBBox()` -> `elementBBox()`
