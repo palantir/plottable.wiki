@@ -23,6 +23,9 @@ To specify the `Formatter`, use the `formatter()` method after construction.
 - `isSelectionRemovedFromSVG()` -> REMOVED
 If you were using the removed methods, please contact us.
 
+## `Utils.Formatter`
+* `timeIntervalToD3Time` moved to `Scales.Time`.
+
 ## `Utils.Stacked`
 - `computeStackOffsets()` -> `stack()`
 - `computeStackExtent(datasets, keyAccessor, valueAccessor, stackOffsets, filter)` -> `computeStackExtent(stackOffsets, keyAccessor, filter)`
