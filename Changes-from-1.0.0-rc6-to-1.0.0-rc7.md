@@ -15,6 +15,30 @@ constructor(scale: Scale<D, number>, orientation: string);
 To specify the `Formatter`, use the `formatter()` method after construction.
 
 ## `Component`
+* `classed()` has been split into three methods:
+```Typescript
+/**
+ * Checks if the Component has a given CSS class.
+ *
+ * @param {string} cssClass The CSS class to check for.
+ */
+hasClass(cssClass: string): boolean;
+/**
+ * Adds a given CSS class to the Component.
+ *
+ * @param {string} cssClass The CSS class to add.
+ * @returns {Component} The calling Component.
+ */
+addClass(cssClass: string): Component;
+/**
+ * Removes a given CSS class from the Component.
+ *
+ * @param {string} cssClass The CSS class to remove.
+ * @returns {Component} The calling Component.
+ */
+removeClass(cssClass: string): Component;
+```
+While this is a departure from the D3 signature, separate methods should cut down on confusion and mistakes, particularly the case where a user attempts to set a class using `classed(classname)` without the `boolean`.
 * `protected _getSize()` --> `protected _sizeFromOffer()`
 
 ## `Utils.DOM`
