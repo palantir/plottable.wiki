@@ -318,6 +318,13 @@ removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): 
 #### `Scales.ModifiedLog`
 * The `showIntermediateTicks()` endpoint has been removed. To exercise more control over which ticks are displayed, assign a custom `TickGenerator` to the `Scale`.
 
+#### `Scales.InterpolatedColor`
+* `colorRange()` -> `range()`
+* The `constructor` no longer takes in the color range, bringing it more in line with the constructor on `Scales.Color`:
+```Typescript
+constructor(scaleType?: string);
+```
+To set the color range, call `range()` after construction.
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
 * `_removeComponent(component)` -> `remove(component)`
