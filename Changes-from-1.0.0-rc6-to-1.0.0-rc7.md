@@ -36,6 +36,9 @@ If you were using the removed methods, please contact us.
 - created `Utils.Stacking.StackedDatum` exported type
 - `domainKeys()` -> DELETED (privatized) 
 
+## `Utils.Window`
+- `copyObject()` removed.
+
 ## `Animators.Easing`
 * `Animators.Base` has been renamed to `Animators.Easing`.
 * `iterativeDelay()` -> `stepDelay()`
