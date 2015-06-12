@@ -58,12 +58,21 @@ If you were using the removed methods, please contact us.
 ## `Utils.Formatter`
 * `timeIntervalToD3Time` moved to `Scales.Time`.
 
-## `Utils.Stacked`
-- `computeStackOffsets()` -> `stack()`
-- `computeStackExtent(datasets, keyAccessor, valueAccessor, stackOffsets, filter)` -> `computeStackExtent(stackOffsets, keyAccessor, filter)`
-- `computeStackExtent()` -> `stackedExtent()`
-- created `Utils.Stacking.StackingResult` exported type
-- created `Utils.Stacking.StackedDatum` exported type
+## `Utils.Stacking`
+`Utils.Stacked` has been renamed to `Utils.Stacking`.
+- `StackedDatum` type no longer includes the key.
+- The new type `StackingResult`:
+```Typescript
+export type StackingResult = Utils.Map<Dataset, Utils.Map<string, StackedDatum>>;
+```
+- `computeStackOffsets()` -> `stack()` The signature has also changed to:
+```Typescript
+stack(datasets: Dataset[], keyAccessor: Accessor<any>, valueAccessor: Accessor<number>): StackingResult
+```
+- `computeStackExtent()` -> `stackedExtent()`. The signature has also changed to:
+```Typescript
+stackedExtent(stackingResult: StackingResult, keyAccessor: Accessor<any>, filter: Accessor<boolean>)
+```
 - `domainKeys()` -> DELETED (privatized) 
 
 ## `Utils.Window`
