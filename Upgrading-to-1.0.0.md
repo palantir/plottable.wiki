@@ -182,8 +182,9 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 * `_getIfLabelsTooWide()` has been removed
 
 ### `Legend`
-* `.sortFunction()` -> `.comparator()`
 * `scale()` --> `colorScale()`
+* `sortFunction()` -> `comparator()`
+* `symbolFactoryAccessor()` -> `symbol()`
 * `entitiesAt()` replaces `getEntry()` and returns `Entity<Legend>[]` (see the section on [type changes](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#7-fix-changes-to-types) for details on `Entity`).
 
 ### `Plot`s
