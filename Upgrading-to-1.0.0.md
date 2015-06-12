@@ -389,6 +389,16 @@ Utils.Methods.lightenColor()      -> Utils.Color.lightenColor();
 
 Utils.Methods.intersectsBBox()    -> Utils.DOM.intersectsBBox();
 ```
+#### `Utils.DOM`
+* `getBBox()` -> `elementBBox()`
+* `getElementWidth()` -> `elementWidth()`
+* `getElementHeight()` -> `elementHeight()`
+* `getBoundingSVG()` -> `boundingSVG()`
+* `getUniqueClipPathId()` -> `generateUniqueClipPathId()`
+* `getSVGPixelWidth()` -> REMOVED
+* `getParsedStyleValue()` -> REMOVED 
+* `isSelectionRemovedFromSVG()` -> REMOVED
+If you were using the removed methods, please contact us.
 
 ## 10. Rename `Component`-adding methods on `Group` and `Table`
 The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component` to a `Group`:
