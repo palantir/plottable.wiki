@@ -230,7 +230,6 @@ new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
 * The `barAlignment()` endpoint has been removed. The original goal for that API point was to allow for histogram-like visualizations, but having a proper `Histogram` class would be a better way of supporting that goal.
 * `barLabelFormatter()` -> `labelFormatter()`
 * `barLabelsEnabled()` -> `labelsEnabled()`
-* `labelFormatter()` --> `labelsFormatter()`
 * `baseline()` -> `baselineValue()`
 *`baselineValue()` now operates on `X|Y`, instead of `number`:
 ```Typescript
