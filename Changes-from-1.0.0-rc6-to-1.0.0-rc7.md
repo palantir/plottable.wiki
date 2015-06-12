@@ -1,6 +1,9 @@
 
 # API Changes
 
+## Type renames
+- `Animators.Plot` (interface) -> `Animator` (interface)
+
 ## Axes
 - `Axis.gutter()` -> `Axis.margin()`
 - `new Plottable.Axis(scale, orientation, formatter)` -> `new Plottable.Axis(scale, orientation)`. Use `.formatter()` for old behavior
@@ -15,16 +18,11 @@
 - `getBoundingSVG()` -> `boundingSVG()`
 - `getUniqueClipPathId()` -> `generateUniqueClipPathId()`
 
-## Animator
-- `Animators.Base.iterativeDelay()` -> `Animators.Base.stepDelay()`
-- `Animators.Base.easing()` -> `Animators.Base.easingMode()`
-- `Animators.Base.DEFAULT_START_DELAY_MILLISECONDS` -> DELETED 
-- `Animators.Base.DEFAULT_STEP_DURATION_MILLISECONDS` -> DELETED 
-- `Animators.Base.DEFAULT_ITERATIVE_DELAY_MILLISECONDS` -> DELETED 
-- `Animators.Base.DEFAULT_MAX_TOTAL_DURATION_MILLISECONDS` -> DELETED 
-- `Animators.Base.DEFAULT_EASING` -> DELETED 
-- `Animators.Plot` (interface) -> `Animator` (interface)
-- `Animators.Base` -> `Animators.Easing`
+## `Animators.Easing`
+* `Animators.Base` has been renamed to `Animators.Easing`.
+* `iterativeDelay()` -> `stepDelay()`
+* `easing()` -> `easingMode()`
+* `DEFAULT_START_DELAY_MILLISECONDS`, `DEFAULT_STEP_DURATION_MILLISECONDS`, `DEFAULT_ITERATIVE_DELAY_MILLISECONDS`, `DEFAULT_MAX_TOTAL_DURATION_MILLISECONDS`, and `DEFAULT_EASING` deleted. The default values can be queried by creating a new `Animators.Easing` and calling the appropriate getters.
 
 ## `Scales.InterpolatedColor`
 - `Scales.InterpolatedColor.colorRange()` -> `Scales.InterpolatedColor.range()`
