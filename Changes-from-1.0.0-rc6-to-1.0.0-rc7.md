@@ -33,5 +33,9 @@
 * `static` fields `DEFAULT_START_DELAY_MILLISECONDS`, `DEFAULT_STEP_DURATION_MILLISECONDS`, `DEFAULT_ITERATIVE_DELAY_MILLISECONDS`, `DEFAULT_MAX_TOTAL_DURATION_MILLISECONDS`, and `DEFAULT_EASING` have been removed. The default values can be queried by creating a new `Animators.Easing` and calling the appropriate getters.
 
 ## `Scales.InterpolatedColor`
-- `Scales.InterpolatedColor.colorRange()` -> `Scales.InterpolatedColor.range()`
-- `new Scales.InterpolatedColor(colorRange, scaleType)` -> `new Scales.InterpolatedColor(scaleType)` Use `.range()` after construction to achieve the same behavior
+- `colorRange()` -> `range()`
+* The `constructor` signature has been changed to:
+```Typescript
+constructor(scaleType?: string);
+```
+To bring it more in line with `Scales.Color`. To set the color range, call `range()` after construction.
