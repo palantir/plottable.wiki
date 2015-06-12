@@ -1,3 +1,5 @@
+# UMD
+Plottable will no longer export a global variable `Plottable` when loaded using a module loader.
 
 # API Changes
 
