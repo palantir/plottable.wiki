@@ -324,6 +324,7 @@ Plottable.Label(displayText = "", angle = 0);
 
 ### `Axis`
 * `orient()` -> `orientation()`
+* No longer accepts a `Formatter` in the constructor. Use `formatter()` to set the `Formatter` after construction.
 
 ### `Axes.Numeric`
 * `showEndTickLabel()` removed; The method didn't actually do anything.
