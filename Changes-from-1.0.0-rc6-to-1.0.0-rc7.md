@@ -75,6 +75,10 @@ If you were using the removed methods, please contact us.
 * `easing()` -> `easingMode()`
 * `static` fields `DEFAULT_START_DELAY_MILLISECONDS`, `DEFAULT_STEP_DURATION_MILLISECONDS`, `DEFAULT_ITERATIVE_DELAY_MILLISECONDS`, `DEFAULT_MAX_TOTAL_DURATION_MILLISECONDS`, and `DEFAULT_EASING` have been removed. The default values can be queried by creating a new `Animators.Easing` and calling the appropriate getters.
 
+## `Drawer`s
+* `Drawers.Element`'s logic has been moved up to the base `Drawer` class.
+* `Drawers.Area` no longer extends `Drawers.Line`.
+
 ## `Interactions.Drag`
 * `constrainToComponent()` --> `constrainedToComponent()`
 
