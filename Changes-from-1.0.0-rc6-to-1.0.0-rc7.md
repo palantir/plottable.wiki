@@ -48,6 +48,9 @@ If you were using the removed methods, please contact us.
 ## `Interactions.Drag`
 * `constrainToComponent()` --> `constrainedToComponent()`
 
+## `XYPlot`
+* `autorange()` --> `autorangeMode()` to more accurately reflect the functionality of this API point.
+
 ## `Plots.Bar`
 * `labelsFormatter()` --> `labelFormatter()` (revert to previous name)
 
