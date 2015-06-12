@@ -222,11 +222,11 @@ plot.selections(unexcludedDatasets);
 * `animate()` --> `animated()`, and now also functions as a getter.
 
 ### `XYPlot`
-The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorange()`.  The autorange functionality is now set as follows:
+The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorangeMode()`.  The autorange functionality is now set as follows:
 ```Typescript
-xyPlot.autorange("x"); // to adjust the x scale based on the y domain
-xyPlot.autorange("y"); // to adjust the y scale based on the x domain
-xyPlot.autorange("none"); // to disable autorange functionality.
+xyPlot.autorangeMode("x"); // to adjust the x scale based on the y domain
+xyPlot.autorangeMode("y"); // to adjust the y scale based on the x domain
+xyPlot.autorangeMode("none"); // to disable autorange functionality.
 ```
 
 ### `StackedPlot`
