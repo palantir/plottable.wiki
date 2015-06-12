@@ -1,5 +1,5 @@
 # UMD
-Plottable will no longer export a global variable `Plottable` when loaded using a module loader.
+If a module loader is used to load Plottable, it will no longer export a global variable `Plottable`. Previously `Plottable` would be attached to the `window` whether or not a module loader was used, polluting the global namespace.
 
 # API Changes
 
@@ -8,13 +8,14 @@ Plottable will no longer export a global variable `Plottable` when loaded using 
 
 ## `Axes`
 - `Axis.gutter()` -> `Axis.margin()`
-- The `constructor` signature has changed to:
+- The `constructor` no longer takes in a `Formatter`:
 ```Typescript
 constructor(scale: Scale<D, number>, orientation: string);
 ```
 To specify the `Formatter`, use the `formatter()` method after construction.
 
 ## `Component`
+* `protected _getSize()` --> `protected _sizeFromOffer()`
 * `classed()` has been split into three methods:
 ```Typescript
 /**
@@ -39,7 +40,6 @@ addClass(cssClass: string): Component;
 removeClass(cssClass: string): Component;
 ```
 While this is a departure from the D3 signature, separate methods should cut down on confusion and mistakes, particularly the case where a user attempts to set a class using `classed(classname)` without the `boolean`.
-* `protected _getSize()` --> `protected _sizeFromOffer()`
 
 ## `Legend`
 * `symbolFactoryAccessor()` --> `symbol()`
@@ -102,11 +102,11 @@ stackedExtent(stackingResult: StackingResult, keyAccessor: Accessor<any>, filter
 
 ## `Scales.InterpolatedColor`
 - `colorRange()` -> `range()`
-* The `constructor` signature has been changed to:
+* The `constructor` no longer takes in the color range, bringing it more in line with the constructor on `Scales.Color`:
 ```Typescript
 constructor(scaleType?: string);
 ```
-To bring it more in line with `Scales.Color`. To set the color range, call `range()` after construction.
+To set the color range, call `range()` after construction.
 
 ## `RenderController`
 * `setRenderPolicy()` --> `renderPolicy()`, and now also functions as a getter.
