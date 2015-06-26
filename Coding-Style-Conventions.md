@@ -29,6 +29,7 @@ export module Country {
 ```typescript
 Object.enabled(true)
 ``` is fine.
+
 ```typescript
 new XYPlot(xscale, yscale, false)
 ```
