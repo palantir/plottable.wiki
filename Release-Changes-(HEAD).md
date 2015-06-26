@@ -25,6 +25,9 @@ Example: http://jsfiddle.net/0dvhgsw6/
 ## Performance 
 
 ### Stacked Bar and Stacked Area
+Testing on 5000 points on bar plot
+- Before: http://jsfiddle.net/r44qLe06/3/ `11793.249ms`
+- After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
 
 ### Bar Plot pan Zoom
 Testing for Stacked Bar with 50 bars and 10 stacked segments
