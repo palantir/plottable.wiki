@@ -1,8 +1,8 @@
 # v1.1.0
 ## Features
 
-### `Plots.Pie`
-* `.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie.
+### `entitiesAt()` on  `Plots.Pie`
+`.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie.
 
 Example usage:
 ```Typescript
@@ -17,13 +17,41 @@ clickInteraction.onClick((p: Point) {
 ````
 Try it out: [Fiddle](http://jsfiddle.net/9jj512p3/)
 
-* `.labelsEnabled()` is now supported on `Plots.Pie`. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
+### `.labelsEnabled()` on `Plots.Pie`.
+`Plots.Pie` can now display labels on each slice. If the label does not fit within its associated slice it will not be shown.
 
 ![image](https://cloud.githubusercontent.com/assets/1175041/8221851/7a504a5e-1518-11e5-93ad-77e1708f4c87.png)
 
+Signature:
+```Typescript
+/**
+ * Get whether slice labels are enabled.
+ *
+ * @returns {boolean} Whether slices should display labels or not.
+ */
+public labelsEnabled(): boolean;
+/**
+ * Sets whether labels are enabled.
+ *
+ * @param {boolean} labelsEnabled
+ * @returns {Pie} The calling Pie Plot.
+ */
+public labelsEnabled(enabled: boolean): Plots.Pie;
+```
+
+Try it out: [Fiddle](http://jsfiddle.net/jmagzh8n/)
+
 ### `Plots.Segment`
-This plot type allows for the arbitrary creation of line segments. ([Fiddle](http://jsfiddle.net/7agnnvzw/))
 ![screen shot 2015-06-26 at 1 53 03 pm](https://cloud.githubusercontent.com/assets/1440449/8387085/cec504e6-1c0a-11e5-8efe-a744be1adc67.png)
+`Plots.Segment` draws line segments based on data. It has four property setters:
+* `.x()`
+* `.x2()`
+* `.y()`
+* `.y2()`
+
+The `x()`/`x2()` properties use the same `Scale`, as do the `y()`/`y2()` properties. If `x2()` is not provided, it is assumed to be the same as `x()`; Similarly, if `y2()` is not provided it is assumed to be the same as `y()`.
+
+Try it out: [Fiddle](http://jsfiddle.net/7agnnvzw/)
 
 ### Disabling and Re-enabling `Interaction`s
 The `enabled()` API point has been added to `Interaction`s:
