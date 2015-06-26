@@ -71,8 +71,13 @@ public enabled(enabled: boolean): Interaction;
 
 Example: http://jsfiddle.net/0dvhgsw6/
 
-## Performance Improvements
+### `Interactions.PanZoom` with multiple `Scale`s:
+`Interactions.PanZoom` now supports multiple x-`Scale`s and y-`Scale`s. `Scale`s can be added/removed with the following methods:
+```Typescript
+```
 
+
+## Performance Improvements
 ### `Plots.StackedBar` and `Plots.StackedArea`
 The performance of Plottable's stacking algorithm has been improved.
 10 `Dataset`s x 5000 points on `Plots.StackedBar`:
