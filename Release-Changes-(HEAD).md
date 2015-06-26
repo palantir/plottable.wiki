@@ -22,9 +22,17 @@ public enabled(enabled: boolean): Interaction;
 
 Example: http://jsfiddle.net/0dvhgsw6/
 
-## Performance improvements
-- Stacked 
+## Performance 
 
+### Stacked Bar and Stacked Area
+
+### Bar Plot pan Zoom
+Before: http://jsfiddle.net/aycxz2ap/5/
+After: http://jsfiddle.net/aycxz2ap/6/
+
+### Scatter Plot Pan Zoom  
+
+### Closest Point
 ## Bugfixes
 
 ## Other notes
