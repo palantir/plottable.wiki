@@ -34,7 +34,7 @@ Testing for Stacked Bar with 50 bars and 10 stacked segments
 - Before: http://jsfiddle.net/aycxz2ap/5/ `660 ms`
 - After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
 
-### Scatter Plot Pan Zoom  
+### Plot Pan Zoom (on top of the bar plot pan zoom above) 
 Testing for 8000 points on a scatter plot
 - Before: http://jsfiddle.net/rk0sx69o/8/ `175 ms`
 - After: http://jsfiddle.net/rk0sx69o/7/ `3 ms`
