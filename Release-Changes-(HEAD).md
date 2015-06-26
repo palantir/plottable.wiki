@@ -74,6 +74,35 @@ Example: http://jsfiddle.net/0dvhgsw6/
 ### `Interactions.PanZoom` with multiple `Scale`s:
 `Interactions.PanZoom` now supports multiple x-`Scale`s and y-`Scale`s. `Scale`s can be added/removed with the following methods:
 ```Typescript
+public addXScale(xScale: QuantitativeScale<any>);
+public removeXScale(xScale: QuantitativeScale<any>);
+public addYScale(yScale: QuantitativeScale<any>);
+public removeYScale(yScale: QuantitativeScale<any>);
+```
+
+In addition, the x-`Scale`s and y-`Scale`s can be set or retrieved en masse with the following methods:
+```Typescript
+/**
+ * Gets the x scales for this PanZoom Interaction.
+ */
+public xScales(): QuantitativeScale<any>[];
+/**
+ * Sets the x scales for this PanZoom Interaction.
+ * 
+ * @returns {Interactions.PanZoom} The calling PanZoom Interaction.
+ */
+public xScales(xScales: QuantitativeScale<any>[]): Interactions.PanZoom;
+
+/**
+ * Gets the y scales for this PanZoom Interaction.
+ */
+public yScales(): QuantitativeScale<any>[];
+/**
+ * Sets the y scales for this PanZoom Interaction.
+ * 
+ * @returns {Interactions.PanZoom} The calling PanZoom Interaction.
+ */
+public yScales(yScales: QuantitativeScale<any>[]): Interactions.PanZoom;
 ```
 
 
