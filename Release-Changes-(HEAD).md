@@ -1,20 +1,23 @@
 # v1.1.0
-Now that we've released 1.0, the plottable team is focusing on making significant performance improvements, as well as developing new features. This release features new methods for `Plots.Pie`, the ability to disable `Interaction`s, and multiple `Scale`s on `Interactions.PanZoom`. Performance updates include... TODO
+Now that we've released 1.0.0, the Plottable team is focusing on making significant performance improvements, as well as developing new features. This release features new methods for `Plots.Pie`, the ability to disable `Interaction`s, and multiple `Scale`s on `Interactions.PanZoom`. Performance improvements include:
+* **8x** speedup on `Plots.StackedBar` and `Plots.StackedArea`
+* **33x** speedup on `Interactions.PanZoom` with `Plots.Bar`
+* **440x** speedup on `entityNearest()`
 
 ## Performance Improvements
-### `Plots.StackedBar` and `Plots.StackedArea`
+### 8x speedup: `Plots.StackedBar` and `Plots.StackedArea`
 The performance of Plottable's stacking algorithm has been improved.
 10 `Dataset`s x 5000 points on `Plots.StackedBar`:
-- Before: http://jsfiddle.net/u0s7k6sw/ `11793.249ms` (**WARNING**: may lag severely!)
-- After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
+- Before: http://jsfiddle.net/u0s7k6sw/ `11793 ms` (**WARNING**: may lag severely!)
+- After: http://jsfiddle.net/r44qLe06/2/ `1378 ms`
 
-### `PanZoom` on `Plots.Bar`
+### 33x speedup: `PanZoom` on `Plots.Bar`
 The auto-width calculation logic on `Plots.Bar` has been improved, resulting in improved performance when using `Plots.Bar` with `Interactions.PanZoom`.
 10 `Dataset`s with 50 bars per `Dataset`:
 - Before: http://jsfiddle.net/82anwejh/ `660 ms`
 - After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
 
-### `entityNearest()`
+### 440x speedup: `entityNearest()`
 The performance of `entityNearest()` has been improved.
 1471 points on `Plots.Scatter`:
 - Before: http://jsfiddle.net/hga6nsn6/ `660ms`
@@ -92,7 +95,11 @@ public enabled(enabled: boolean): Interaction;
 Try it out: http://jsfiddle.net/0dvhgsw6/
 
 ### `Interactions.PanZoom` with multiple `Scale`s:
-`Interactions.PanZoom` now supports multiple x-`Scale`s and y-`Scale`s. `Scale`s can be added/removed with the following methods:
+`Interactions.PanZoom` now supports multiple x-`Scale`s and y-`Scale`s.
+
+Try it out: http://jsfiddle.net/bluong63/2nqk1smq/
+
+`Scale`s can be added/removed with the following methods:
 ```Typescript
 public addXScale(xScale: QuantitativeScale<any>);
 public removeXScale(xScale: QuantitativeScale<any>);
@@ -128,8 +135,7 @@ public yScales(): QuantitativeScale<any>[];
 public yScales(yScales: QuantitativeScale<any>[]): Interactions.PanZoom;
 ```
 
-Try it out: http://jsfiddle.net/bluong63/2nqk1smq/
-
+---
 # Not yet merged
 ### Plot Pan Zoom (on top of the bar plot pan zoom above) 
 Testing for 8000 points on a scatter plot
