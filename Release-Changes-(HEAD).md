@@ -70,20 +70,23 @@ public enabled(enabled: boolean): Interaction;
 
 Example: http://jsfiddle.net/0dvhgsw6/
 
-## Performance 
+## Performance Improvements
 
-### Stacked Bar and Stacked Area
-Testing on 5000 points on bar plot
+### `Plots.StackedBar` and `Plots.StackedArea`
+The performance of Plottable's stacking algorithm has been improved.
+10 `Dataset`s x 5000 points on `Plots.StackedBar`:
 - Before: http://jsfiddle.net/r44qLe06/3/ `11793.249ms`
 - After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
 
-### Bar Plot pan Zoom
-Testing for Stacked Bar with 50 bars and 10 stacked segments
-- Before: http://jsfiddle.net/aycxz2ap/5/ `660 ms`
+### `PanZoom` on `Plots.Bar`
+The auto-width calculation logic on `Plots.Bar` has been improved, resulting in improved performance when using `Plots.Bar` with `Interactions.PanZoom`.
+10 `Dataset`s with 50 bars per `Dataset`:
+- Before: http://jsfiddle.net/82anwejh/ `660 ms`
 - After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
 
-### Closest Point
-Testing for 1471 points on a scatter plot
+### `entityNearest()`
+The performance of `entityNearest()` has been improved.
+1471 points on `Plots.Scatter`:
 - Before: http://jsfiddle.net/9emes3ud/11/ `660ms`
 - After: http://jsfiddle.net/4yhqauh2/ `1.5ms`
 
