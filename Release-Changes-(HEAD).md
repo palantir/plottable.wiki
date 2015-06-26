@@ -8,23 +8,23 @@ Now that we've released 1.0.0, the Plottable team is focusing on making signific
 ### 8x speedup: `Plots.StackedBar` and `Plots.StackedArea`
 The performance of Plottable's stacking algorithm has been improved.
 
-10 `Dataset`s x 5000 points on `Plots.StackedBar`:
-- Before: http://jsfiddle.net/u0s7k6sw/ `11793 ms` (**WARNING**: may lag severely!)
-- After: http://jsfiddle.net/r44qLe06/2/ `1378 ms`
+10 `Dataset`s x 5000 points on `Plots.StackedBar` (50000 bars total):
+- Before: `11793 ms` http://jsfiddle.net/u0s7k6sw/  (**WARNING**: may lag severely!)
+- After: `1378 ms` http://jsfiddle.net/g01ypa83/
 
 ### 33x speedup: `PanZoom` on `Plots.Bar`
 The auto-width calculation logic on `Plots.Bar` has been improved, resulting in improved performance when using `Plots.Bar` with `Interactions.PanZoom`.
 
-10 `Dataset`s with 50 bars per `Dataset`:
-- Before: http://jsfiddle.net/82anwejh/ `660 ms`
-- After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
+10 `Dataset`s with 50 bars per `Dataset` (500 bars total):
+- Before: `660 ms` http://jsfiddle.net/82anwejh/
+- After: `20 ms` http://jsfiddle.net/L6rv0cxs/
 
 ### 440x speedup: `entityNearest()`
 The performance of `entityNearest()` has been improved.
 
 1471 points on `Plots.Scatter`:
-- Before: http://jsfiddle.net/hga6nsn6/ `660ms`
-- After: http://jsfiddle.net/8324o3os/ `1.5ms`
+- Before: `660ms` http://jsfiddle.net/hga6nsn6/
+- After: `1.5ms` http://jsfiddle.net/8324o3os/
 
 ## Features
 ### `entitiesAt()` on  `Plots.Pie` e.g. Pie Chart Selection
