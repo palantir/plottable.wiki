@@ -108,7 +108,7 @@ public yScales(): QuantitativeScale<any>[];
 public yScales(yScales: QuantitativeScale<any>[]): Interactions.PanZoom;
 ```
 
-Try it out: 
+Try it out: http://jsfiddle.net/bluong63/2nqk1smq/
 
 ## Performance Improvements
 ### `Plots.StackedBar` and `Plots.StackedArea`
