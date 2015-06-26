@@ -1,10 +1,19 @@
 # v1.1.0
 ## Features
 
-* `.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`.
-* `.labelsEnabled()` is now supported on `Plots.Pie`.
-  ![image](https://cloud.githubusercontent.com/assets/1175041/8221851/7a504a5e-1518-11e5-93ad-77e1708f4c87.png)
+### `Plots.Pie`
+* `.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
+  
+![image](https://cloud.githubusercontent.com/assets/1175041/8382767/f0a9cc70-1be9-11e5-91ec-c26500143645.png)
 
+* `.labelsEnabled()` is now supported on `Plots.Pie`. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
+
+![image](https://cloud.githubusercontent.com/assets/1175041/8221851/7a504a5e-1518-11e5-93ad-77e1708f4c87.png)
+
+### `Plots.Segment`
+This plot type allows for the arbitrary creation of line segments. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
+
+![image](https://cloud.githubusercontent.com/assets/1175041/8382759/e479fec0-1be9-11e5-9bbb-5f01ffa36268.png)
 ### Disabling and Re-enabling `Interaction`s
 The `enabled()` API point has been added to `Interaction`s:
 ```Typescript
