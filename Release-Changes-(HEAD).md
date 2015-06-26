@@ -11,9 +11,9 @@
 ![image](https://cloud.githubusercontent.com/assets/1175041/8221851/7a504a5e-1518-11e5-93ad-77e1708f4c87.png)
 
 ### `Plots.Segment`
-This plot type allows for the arbitrary creation of line segments. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
+This plot type allows for the arbitrary creation of line segments. ([Fiddle](http://jsfiddle.net/7agnnvzw/))
+![screen shot 2015-06-26 at 1 53 03 pm](https://cloud.githubusercontent.com/assets/1440449/8387085/cec504e6-1c0a-11e5-8efe-a744be1adc67.png)
 
-![image](https://cloud.githubusercontent.com/assets/1175041/8382759/e479fec0-1be9-11e5-9bbb-5f01ffa36268.png)
 ### Disabling and Re-enabling `Interaction`s
 The `enabled()` API point has been added to `Interaction`s:
 ```Typescript
