@@ -1,9 +1,30 @@
 # v1.1.0
-This release features new methods for `Plots.Pie`, the ability to disable `Interaction`s, multiple `Scale`s on `Interactions.PanZoom`, and many performance improvements.
+Now that we've released 1.0, the plottable team is focusing on making significant performance improvements, as well as developing new features. This release features new methods for `Plots.Pie`, the ability to disable `Interaction`s, and multiple `Scale`s on `Interactions.PanZoom`. Performance updates include... TODO
+
+## Performance Improvements
+### `Plots.StackedBar` and `Plots.StackedArea`
+The performance of Plottable's stacking algorithm has been improved.
+10 `Dataset`s x 5000 points on `Plots.StackedBar`:
+- Before: http://jsfiddle.net/u0s7k6sw/ `11793.249ms` (**WARNING**: may lag severely!)
+- After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
+
+### `PanZoom` on `Plots.Bar`
+The auto-width calculation logic on `Plots.Bar` has been improved, resulting in improved performance when using `Plots.Bar` with `Interactions.PanZoom`.
+10 `Dataset`s with 50 bars per `Dataset`:
+- Before: http://jsfiddle.net/82anwejh/ `660 ms`
+- After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
+
+### `entityNearest()`
+The performance of `entityNearest()` has been improved.
+1471 points on `Plots.Scatter`:
+- Before: http://jsfiddle.net/hga6nsn6/ `660ms`
+- After: http://jsfiddle.net/8324o3os/ `1.5ms`
 
 ## Features
-### `entitiesAt()` on  `Plots.Pie`
-`.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie.
+### `entitiesAt()` on  `Plots.Pie` e.g. Pie Chart Selection
+`.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This gives the ability to select slices of a pie chart.
+
+Try it out: http://jsfiddle.net/9jj512p3/
 
 Example usage:
 ```Typescript
@@ -16,12 +37,13 @@ clickInteraction.onClick((p: Point) {
   }
 });
 ````
-Try it out: http://jsfiddle.net/9jj512p3/
 
 ### `.labelsEnabled()` on `Plots.Pie`.
 `Plots.Pie` can now display labels on each slice. If the label does not fit within its associated slice it will not be shown.
 
 ![image](https://cloud.githubusercontent.com/assets/1175041/8221851/7a504a5e-1518-11e5-93ad-77e1708f4c87.png)
+
+Try it out: http://jsfiddle.net/jmagzh8n/
 
 Signature:
 ```Typescript
@@ -39,8 +61,6 @@ public labelsEnabled(): boolean;
  */
 public labelsEnabled(enabled: boolean): Plots.Pie;
 ```
-
-Try it out: http://jsfiddle.net/jmagzh8n/
 
 ### `Plots.Segment`
 ![screen shot 2015-06-26 at 1 53 03 pm](https://cloud.githubusercontent.com/assets/1440449/8387085/cec504e6-1c0a-11e5-8efe-a744be1adc67.png)
@@ -109,33 +129,6 @@ public yScales(yScales: QuantitativeScale<any>[]): Interactions.PanZoom;
 ```
 
 Try it out: http://jsfiddle.net/bluong63/2nqk1smq/
-
-## Performance Improvements
-### `Plots.StackedBar` and `Plots.StackedArea`
-The performance of Plottable's stacking algorithm has been improved.
-10 `Dataset`s x 5000 points on `Plots.StackedBar`:
-- Before: http://jsfiddle.net/u0s7k6sw/ `11793.249ms` (**WARNING**: may lag severely!)
-- After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
-
-### `PanZoom` on `Plots.Bar`
-The auto-width calculation logic on `Plots.Bar` has been improved, resulting in improved performance when using `Plots.Bar` with `Interactions.PanZoom`.
-10 `Dataset`s with 50 bars per `Dataset`:
-- Before: http://jsfiddle.net/82anwejh/ `660 ms`
-- After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
-
-### `entityNearest()`
-The performance of `entityNearest()` has been improved.
-1471 points on `Plots.Scatter`:
-- Before: http://jsfiddle.net/hga6nsn6/ `660ms`
-- After: http://jsfiddle.net/8324o3os/ `1.5ms`
-
-
-## Bugfixes
-
-## Other notes
-
-### Release Song
-
 
 # Not yet merged
 ### Plot Pan Zoom (on top of the bar plot pan zoom above) 
