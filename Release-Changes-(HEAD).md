@@ -16,7 +16,7 @@ clickInteraction.onClick((p: Point) {
   }
 });
 ````
-Try it out: [Fiddle](http://jsfiddle.net/9jj512p3/)
+Try it out: http://jsfiddle.net/9jj512p3/
 
 ### `.labelsEnabled()` on `Plots.Pie`.
 `Plots.Pie` can now display labels on each slice. If the label does not fit within its associated slice it will not be shown.
@@ -40,7 +40,7 @@ public labelsEnabled(): boolean;
 public labelsEnabled(enabled: boolean): Plots.Pie;
 ```
 
-Try it out: [Fiddle](http://jsfiddle.net/jmagzh8n/)
+Try it out: http://jsfiddle.net/jmagzh8n/
 
 ### `Plots.Segment`
 ![screen shot 2015-06-26 at 1 53 03 pm](https://cloud.githubusercontent.com/assets/1440449/8387085/cec504e6-1c0a-11e5-8efe-a744be1adc67.png)
@@ -52,7 +52,7 @@ Try it out: [Fiddle](http://jsfiddle.net/jmagzh8n/)
 
 The `x()`/`x2()` properties use the same `Scale`, as do the `y()`/`y2()` properties. If `x2()` is not provided, it is assumed to be the same as `x()`; Similarly, if `y2()` is not provided it is assumed to be the same as `y()`.
 
-Try it out: [Fiddle](http://jsfiddle.net/7agnnvzw/)
+Try it out: http://jsfiddle.net/7agnnvzw/
 
 ### Disabling and Re-enabling `Interaction`s
 The `enabled()` API point has been added to `Interaction`s:
@@ -69,13 +69,15 @@ public enabled(enabled: boolean): Interaction;
 
 `enabled(false)` can be used to temporarily disable an `Interaction`, and `enabled(true)` to re-enable it. One application of this API point is to combine `Interactions` that would otherwise have conflicting inputs.
 
-Example: http://jsfiddle.net/0dvhgsw6/
+Try it out: http://jsfiddle.net/0dvhgsw6/
 
 ### `Interactions.PanZoom` with multiple `Scale`s:
 `Interactions.PanZoom` now supports multiple x-`Scale`s and y-`Scale`s. `Scale`s can be added/removed with the following methods:
 ```Typescript
 public addXScale(xScale: QuantitativeScale<any>);
 public removeXScale(xScale: QuantitativeScale<any>);
+```
+```Typescript
 public addYScale(yScale: QuantitativeScale<any>);
 public removeYScale(yScale: QuantitativeScale<any>);
 ```
@@ -92,7 +94,8 @@ public xScales(): QuantitativeScale<any>[];
  * @returns {Interactions.PanZoom} The calling PanZoom Interaction.
  */
 public xScales(xScales: QuantitativeScale<any>[]): Interactions.PanZoom;
-
+```
+```Typescript
 /**
  * Gets the y scales for this PanZoom Interaction.
  */
@@ -105,12 +108,13 @@ public yScales(): QuantitativeScale<any>[];
 public yScales(yScales: QuantitativeScale<any>[]): Interactions.PanZoom;
 ```
 
+Try it out: 
 
 ## Performance Improvements
 ### `Plots.StackedBar` and `Plots.StackedArea`
 The performance of Plottable's stacking algorithm has been improved.
 10 `Dataset`s x 5000 points on `Plots.StackedBar`:
-- Before: http://jsfiddle.net/r44qLe06/3/ `11793.249ms`
+- Before: http://jsfiddle.net/r44qLe06/3/ `11793.249ms` (**WARNING**: may lag severely!)
 - After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
 
 ### `PanZoom` on `Plots.Bar`
