@@ -32,7 +32,9 @@ Testing for Stacked Bar with 50 bars and 10 stacked segments
 - After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
 
 ### Scatter Plot Pan Zoom  
-
+Testing for 8000 points on a scatter plot
+- Before: http://jsfiddle.net/rk0sx69o/8/ `175 ms`
+- After: http://jsfiddle.net/rk0sx69o/7/ `3 ms`
 
 ### Closest Point
 Testing for 1471 points on a scatter plot
