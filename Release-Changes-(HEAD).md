@@ -2,7 +2,20 @@
 ## Features
 
 ### `Plots.Pie`
-* `.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
+* `.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie.
+
+Example usage:
+```Typescript
+clickInteraction.onClick((p: Point) {
+  var entities = piePlot.entitiesAt(p);
+  if (entities.length > 0) {
+    var slice = entities[0];
+    console.log(slice.datum);
+    // anything else based on the contents of the Entity
+  }
+});
+````
+Try it out: [Fiddle](http://jsfiddle.net/s8bp8gcm/)
   
 ![image](https://cloud.githubusercontent.com/assets/1175041/8382767/f0a9cc70-1be9-11e5-91ec-c26500143645.png)
 
