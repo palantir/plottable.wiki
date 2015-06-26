@@ -46,7 +46,7 @@ Testing for Stacked Bar with 50 bars and 10 stacked segments
 ### Closest Point
 Testing for 1471 points on a scatter plot
 - Before: http://jsfiddle.net/9emes3ud/11/ `660ms`
-- After: http://jsfiddle.net/9emes3ud/3/ `1.5ms`
+- After: http://jsfiddle.net/4yhqauh2/ `1.5ms`
 
 
 ## Bugfixes
