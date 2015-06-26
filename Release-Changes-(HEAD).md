@@ -114,7 +114,7 @@ Try it out:
 ### `Plots.StackedBar` and `Plots.StackedArea`
 The performance of Plottable's stacking algorithm has been improved.
 10 `Dataset`s x 5000 points on `Plots.StackedBar`:
-- Before: http://jsfiddle.net/r44qLe06/3/ `11793.249ms` (**WARNING**: may lag severely!)
+- Before: http://jsfiddle.net/u0s7k6sw/ `11793.249ms` (**WARNING**: may lag severely!)
 - After: http://jsfiddle.net/r44qLe06/2/ `1377.659ms`
 
 ### `PanZoom` on `Plots.Bar`
