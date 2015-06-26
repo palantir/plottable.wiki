@@ -126,8 +126,8 @@ The auto-width calculation logic on `Plots.Bar` has been improved, resulting in 
 ### `entityNearest()`
 The performance of `entityNearest()` has been improved.
 1471 points on `Plots.Scatter`:
-- Before: http://jsfiddle.net/9emes3ud/11/ `660ms`
-- After: http://jsfiddle.net/4yhqauh2/ `1.5ms`
+- Before: http://jsfiddle.net/hga6nsn6/ `660ms`
+- After: http://jsfiddle.net/8324o3os/ `1.5ms`
 
 
 ## Bugfixes
