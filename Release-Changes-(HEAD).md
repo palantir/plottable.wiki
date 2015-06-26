@@ -22,6 +22,9 @@ public enabled(enabled: boolean): Interaction;
 
 Example: http://jsfiddle.net/0dvhgsw6/
 
+## Performance improvements
+- Stacked 
+
 ## Bugfixes
 
 ## Other notes
