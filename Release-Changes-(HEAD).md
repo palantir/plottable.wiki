@@ -15,9 +15,7 @@ clickInteraction.onClick((p: Point) {
   }
 });
 ````
-Try it out: [Fiddle](http://jsfiddle.net/s8bp8gcm/)
-  
-![image](https://cloud.githubusercontent.com/assets/1175041/8382767/f0a9cc70-1be9-11e5-91ec-c26500143645.png)
+Try it out: [Fiddle](http://jsfiddle.net/9jj512p3/)
 
 * `.labelsEnabled()` is now supported on `Plots.Pie`. ([Fiddle](http://jsfiddle.net/s8bp8gcm/))
 
