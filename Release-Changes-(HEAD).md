@@ -27,8 +27,9 @@ Example: http://jsfiddle.net/0dvhgsw6/
 ### Stacked Bar and Stacked Area
 
 ### Bar Plot pan Zoom
-Before: http://jsfiddle.net/aycxz2ap/5/
-After: http://jsfiddle.net/aycxz2ap/6/
+Testing for Stacked Bar with 50 bars and 10 stacked segments
+- Before: http://jsfiddle.net/aycxz2ap/5/ `660 ms`
+- After: http://jsfiddle.net/aycxz2ap/6/ `20 ms`
 
 ### Scatter Plot Pan Zoom  
 
