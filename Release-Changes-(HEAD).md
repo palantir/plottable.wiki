@@ -1,6 +1,7 @@
 # v1.1.0
-## Features
+This release features new methods for `Plots.Pie`, the ability to disable `Interaction`s, multiple `Scale`s on `Interactions.PanZoom`, and many performance improvements.
 
+## Features
 ### `entitiesAt()` on  `Plots.Pie`
 `.entitiesAt()` is now supported on `Plots.Pie` for retrieving `Entities` under a `Point`. This allows for things like selecting slices of a pie.
 
