@@ -23,3 +23,18 @@ export module Country {
   export var CA = "Canada";
 }
 ```
+
+## Prefer Enums to boolean parameters
+* Boolean parameters should only be used in places where the method name makes it perfectly clear what the value of the boolean means:
+```typescript
+Object.enabled(true)
+``` is fine.
+```typescript
+new XYPlot(xscale, yscale, false)
+```
+is not legible.  The behavior of the code cannot be reasonably inferred from context.
+
+Instead prefer
+```typescript
+new XYPlot(xscale, yscale, "horizontal")
+```
