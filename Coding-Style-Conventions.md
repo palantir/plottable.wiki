@@ -28,7 +28,8 @@ export module Country {
 * Boolean parameters should only be used in places where the method name makes it perfectly clear what the value of the boolean means:
 ```typescript
 Object.enabled(true)
-``` is fine.
+```
+is fine.
 
 ```typescript
 new XYPlot(xscale, yscale, false)
