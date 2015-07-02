@@ -1,7 +1,9 @@
 # v1.2.0
 ## Features
 ### Performance Improvement: Deferred Rendering on `XYPlot`s
-A deferred rendering option has been added to all `Plot`s except `Plots.Pie`. When enabled with `plot.deferredRendering(true)`, the `Plot` will respond to X and Y `Scale` updates more quickly, improving the performance of `Interactions.PanZoom`, particularly at larger data scales. Because the speedup is accomplished by applying an SVG transformation rather than carrying out a full re-`render()`, parts of the `Plot` may appear distorted when zooming until the `Plot` re-renders a short time later.
+A deferred rendering option has been added to all `Plot`s except `Plots.Pie`. When enabled with `plot.deferredRendering(true)`, the `Plot` will respond to X and Y `Scale` updates more quickly, improving the performance of `Interactions.PanZoom`, particularly at larger data scales.
+
+This speedup is accomplished by applying an SVG transformation in response to X and Y `Scale` updates, then re-rendering the `Plot` when no updates have been received for 500ms. Due to the transformation, parts of the `Plot` may appear distorted when zooming until the `Plot` re-renders.
 
 `deferredRendering()` defaults to **`false`**.
 
