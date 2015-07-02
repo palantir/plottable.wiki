@@ -1,6 +1,6 @@
 # v1.2.0
 ## Features
-### Zoom Limits on `Interactions.PanZoom`.
+### Zoom Limits on `Interactions.PanZoom`
 It is now possible to set minimum and maximum limits on zooming on `Interactions.PanZoom`.
 
 **IMPORTANT: this feature only works with `Scales.Linear` and `Scales.Time`**.
