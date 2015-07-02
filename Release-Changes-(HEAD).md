@@ -33,3 +33,4 @@ Try it out: http://jsfiddle.net/yu4aw4pe/
 
 ## Bugfixes
 * `Plot.StackedBar` now displays correctly when using `Scales.ModifiedLog` in the direction of stacking ([#2304](https://github.com/palantir/plottable/issues/2304)).
+* `Click` and `Drag` `Interaction`s will no longer trigger through overlays on top of the `<svg>` containing Plottable ([#2142](https://github.com/palantir/plottable/issues/2142)).
