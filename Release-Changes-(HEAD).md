@@ -1,5 +1,13 @@
 # v1.2.0
 ## Features
+### Performance Improvement: Deferred Rendering on `XYPlot`s
+A deferred rendering option has been added to all `Plot`s except `Plots.Pie`. When enabled with `plot.deferredRendering(true)`, the `Plot` will respond to X and Y `Scale` updates more quickly, improving the performance of `Interactions.PanZoom`, particularly at larger data scales. Because the speedup is accomplished by applying an SVG transformation rather than carrying out a full re-`render()`, parts of the `Plot` may appear distorted when zooming until the `Plot` re-renders a short time later.
+
+`deferredRendering()` defaults to **`false`**.
+
+Try it out: http://jsfiddle.net/e4wg58ec/
+
+
 ### Zoom Limits on `Interactions.PanZoom`
 It is now possible to set minimum and maximum limits on zooming on `Interactions.PanZoom`.
 
@@ -18,15 +26,8 @@ To get/set a maximum extent:
 maxDomainExtent<D>(qScale: QuantitativeScale): D;
 maxDomainExtent<D>(qScale: QuantitativeScale, minDomainExtent: D): Interactions.PanZoom;
 ```
-
 Try it out: http://jsfiddle.net/yu4aw4pe/
 
-
-## Performance Improvements
-### Plot Pan Zoom
-Testing for 8000 points on a scatter plot
-- Before: http://jsfiddle.net/rk0sx69o/8/ `175 ms`
-- After: http://jsfiddle.net/rk0sx69o/7/ `3 ms`
 
 ## Bugfixes
 * `Plot.StackedBar` now displays correctly when using `Scales.ModifiedLog` in the direction of stacking ([#2304](https://github.com/palantir/plottable/issues/2304)).
