@@ -20,6 +20,6 @@ All deprecated fields and methods are eligible for deletion in 2.0.
 - `Plottable.Scales.Color.invalidateColorCache()`. Should be used if the user decides to dynamically adjust the CSS stylesheets before creating a new color scale
 - `DragBoxLayer.enabled()`. Should be used to enable / disable / freeze the dragboxlayer without removing it from the page.
 
-## Bugfixes
+## Thank yous
 
   * Thanks to **[@estas](https://github.com/estas)** for the PR!
