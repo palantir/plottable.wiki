@@ -14,7 +14,7 @@ We are now marking fields and methods as deprecated, though they will remain usa
 
 * `MILLISECONDS_IN_ONE_DAY` is now deprecated due to the complexity of timezones, and the fact that the value it is supposed to represent is not a fixed quantity.
 * `Formatters.relativeDate()` is deprecated as it is impossible to compute correctly without timezone data.
-* `Axis.tickLength()` has been **renamed** to `Axis.innerTickLength()`, and is now marked as deprecated.
+* Axis.ticklength() is deprecated, and has been **renamed** to Axis.innerTickLength().
 
 ## Performance improvements
 * We now cache CSS colors to improve rendering speed on pages with multiple Plottable plots. If you need to update `Scales.Color`, you can use the `Plottable.Scales.Color.invalidateColorCache()` method.
