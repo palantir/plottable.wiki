@@ -13,6 +13,13 @@ All deprecated fields and methods are eligible for deletion in 2.0.
 * `Formatters.relativeDate()` is deprecated as it is impossible to compute correctly without timezone data.
 * `Axis.tickLength()` is deprecated as it was replaced by `Axis.innerTickLength()`
 
+## Performance improvements
+* Many plots on the same page. Performance improved by cacheing CSS colors and cleaning up code.
+
+## New API points
+- `Plottable.Scales.Color.invalidateColorCache()`. Should be used if the user decides to dynamically adjust the CSS stylesheets before creating a new color scale
+- `DragBoxLayer.enabled()`. Should be used to enable / disable / freeze the dragboxlayer without removing it from the page.
+
 ## Bugfixes
 
   * Thanks to **[@estas](https://github.com/estas)** for the PR!
