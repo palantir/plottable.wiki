@@ -22,7 +22,7 @@ We are now marking fields and methods as deprecated, though they will remain usa
 ## New API points
 - `Plottable.Scales.Color.invalidateColorCache()` - Used for dynamic adjustment of CSS stylesheets prior to creating a new color scale.
 - `DragBoxLayer.enabled()` - Used to enable / disable / freeze the `DragBoxLayer` without removing it from the page.
-- `Axis.innerTickLength()` - Should now be used to change tick lengths on axes.
+- `Axis.innerTickLength()` - Replacement method for tickLength(), is used for changing the length of tick marks on axes.
 
 ## Thank you
 
