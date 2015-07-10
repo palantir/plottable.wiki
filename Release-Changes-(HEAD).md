@@ -9,7 +9,7 @@
 ## Deprecations
 All deprecated fields and methods are eligible for deletion in 2.0.
 
-* `MILLISECONDS_IN_ONE_DAY` is deprecated.  With time zones, that's not a fixed quantity.
+* `MILLISECONDS_IN_ONE_DAY` is deprecated.  Because of time zones, it is not a fixed quantity.
 * `Formatters.relativeDate()` is deprecated as it is impossible to compute correctly without timezone data.
 * `Axis.tickLength()` is deprecated as it was replaced by `Axis.innerTickLength()`
 
