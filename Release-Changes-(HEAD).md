@@ -1,4 +1,4 @@
-# v1.3.0: TBD
+# v1.3.0: Enabling DragBox Layers
 ## Renames
 * `tickLength()` -> `innerTickLength()`. The former method still exists, but has been marked as deprecated
 
