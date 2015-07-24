@@ -36,5 +36,5 @@ Try it out: http://jsfiddle.net/xLhh903y/
 
 ## Bugfixes
 * `autorangeMode()` now works correctly on `Plots.Line` and `Plots.Segment` ([#2472](https://github.com/palantir/plottable/pull/2472)).
-* The function passed to `Legend`'s `symbol()` method now uses the correct indices http://jsfiddle.net/fx0ub7b4/ ([#2106](https://github.com/palantir/plottable/issues/2106)).
+* The function passed to `Legend`'s `symbol()` method now uses the correct indices. ([#2106](https://github.com/palantir/plottable/issues/2106)).
 * On `Plots.Pie`, labels are correctly updated when data changes and removed when `labelsEnabled()` is set to false ([#2483]https://github.com/palantir/plottable/issues/2483)).
