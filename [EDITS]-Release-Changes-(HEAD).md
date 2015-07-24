@@ -1,6 +1,6 @@
 Plottable now uses Typescript 1.5. If you are upgrading to Plottable v1.4.0 while still using Typescript 1.4, please carefully read the upgrade instructions here **add link**.
 
-We're excited to introduce a new plot: `Plots.Waterfall`! We've also added features and pushed bug fixes to `Plots.Pie`, ensuring that labels work as intended and adding formatters.
+We're excited to introduce a new plot: `Plots.Waterfall`. We've also added features and pushed bug fixes to `Plots.Pie`, ensuring that labels work as intended and adding formatters.
 
 ## Typescript 1.5
 Plottable has been upgraded to use Typescript 1.5. The only major change is that Typescript 1.5 includes definitions for `TouchEvent`; consequently, Plottable no longer has a dependency on **touch-events.d.ts**. If you are still on Typescript 1.4, you will have to add those definitions to your project.
@@ -37,4 +37,4 @@ Try it out: http://jsfiddle.net/xLhh903y/
 ## Bugfixes
 * `autorangeMode()` now works correctly on `Plots.Line` and `Plots.Segment` ([#2472](https://github.com/palantir/plottable/pull/2472)).
 * The function passed to `Legend`'s `symbol()` method now uses the correct indices. ([#2106](https://github.com/palantir/plottable/issues/2106)).
-* On `Plots.Pie`, labels are correctly updated when data changes and removed when `labelsEnabled()` is set to false ([#2483]https://github.com/palantir/plottable/issues/2483)).
+* On `Plots.Pie`, labels are correctly updated when data changes and removed when `labelsEnabled()` is set to false ([#2483] (https://github.com/palantir/plottable/issues/2483)).
