@@ -1,5 +1,15 @@
 
 ## Features
+### `Plots.Waterfall`
+![image](https://cloud.githubusercontent.com/assets/1175041/8484060/34584806-20aa-11e5-857c-5d1512406e7b.png)
+
+`Plots.Waterfall` has been added. This plot can be used how a total value changes as a result of gains or losses, and extends `Plots.Bar`. It has the following additional API points:
+
+
+* `.connectorsEnabled()`/`.connectorsEnabled(enabled)` - gets/sets whether connector lines should be enabled or not.
+* `.total()`/`.total(total)` - gets/sets the `Accessor` for whether each bar represents a total or not. Must return a boolean.
+
+Try it out: http://jsfiddle.net/812dzznp/
 
 ## Bugfixes
 * `autorangeMode()` now works correctly on `Plots.Line` and `Plots.Segment` ([#2472](https://github.com/palantir/plottable/pull/2472)).
