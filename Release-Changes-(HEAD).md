@@ -1,4 +1,7 @@
 
+## Typescript 1.5
+Plottable has upgraded to use Typescript 1.5. The only major change is that Typescript 1.5 includes definitions for `TouchEvent`; consequently, Plottable no longer takes a dependency on **touch-events.d.ts**. If you are still on Typescript 1.4, you will have to add those definitions to your project.
+
 ## Features
 ### `Plots.Waterfall`
 ![image](https://cloud.githubusercontent.com/assets/1175041/8484060/34584806-20aa-11e5-857c-5d1512406e7b.png)
