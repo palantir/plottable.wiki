@@ -16,6 +16,7 @@ Try it out: http://jsfiddle.net/812dzznp/
 
 ## Bugfixes
 * `autorangeMode()` now works correctly on `Plots.Line` and `Plots.Segment` ([#2472](https://github.com/palantir/plottable/pull/2472)).
+* The function passed to `Legend`'s `symbol()` method is now passed the correct index for each entry ([#2106](https://github.com/palantir/plottable/issues/2106)).
 
 ## Deprecations
 
