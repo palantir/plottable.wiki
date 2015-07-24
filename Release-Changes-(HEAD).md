@@ -4,7 +4,7 @@ Plottable has upgraded to use Typescript 1.5. The only major change is that Type
 
 ## Features
 ### `Plots.Waterfall`
-![image](https://cloud.githubusercontent.com/assets/1175041/8484060/34584806-20aa-11e5-857c-5d1512406e7b.png)
+<img width="406" alt="screen shot 2015-07-24 at 12 37 58 pm" src="https://cloud.githubusercontent.com/assets/1440449/8883088/1002ab3c-3201-11e5-899a-8fb95a280201.png">
 
 `Plots.Waterfall` has been added. This plot can be used how a total value changes as a result of gains or losses, and extends `Plots.Bar`. It has the following additional API points:
 
@@ -12,7 +12,7 @@ Plottable has upgraded to use Typescript 1.5. The only major change is that Type
 * `.connectorsEnabled()`/`.connectorsEnabled(enabled)` - gets/sets whether connector lines should be enabled or not.
 * `.total()`/`.total(total)` - gets/sets the `Accessor` for whether each bar represents a total or not. Must return a boolean.
 
-Try it out: http://jsfiddle.net/812dzznp/
+Try it out: http://jsfiddle.net/h91a5pnj/
 
 
 ### `Formatter` for labels on `Plots.Pie`
