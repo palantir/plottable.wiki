@@ -10,7 +10,7 @@ Plottable has been upgraded to use Typescript 1.5. The only major change affecti
 
 ## Features
 ### `Plots.Waterfall`
-![image](https://cloud.githubusercontent.com/assets/1175041/8484060/34584806-20aa-11e5-857c-5d1512406e7b.png)
+<img width="406" alt="screen shot 2015-07-24 at 12 37 58 pm" src="https://cloud.githubusercontent.com/assets/1440449/8883088/1002ab3c-3201-11e5-899a-8fb95a280201.png">
 
 `Plots.Waterfall` has been added as an extension of `Plots.Bar`. This plot can be used to show how positive and negative deltas affect initial values. 
 
@@ -24,7 +24,7 @@ In addition to the traditional `.x()` and `.y()` accessors for plots, the follow
 <img width="306" alt="screen shot 2015-07-24 at 4 24 10 pm" src="https://cloud.githubusercontent.com/assets/7527733/8886511/72f78cac-3220-11e5-8859-5b23d1e874ee.png">
 
 
-Try it out: http://jsfiddle.net/812dzznp/
+Try it out: http://jsfiddle.net/h91a5pnj/
 
 
 ### `Formatter` for labels on `Plots.Pie`
