@@ -1,0 +1,1 @@
+using the `.symbol()` function on `Components.Legend`: http://jsfiddle.net/fx0ub7b4/
