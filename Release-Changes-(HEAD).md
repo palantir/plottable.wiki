@@ -37,9 +37,9 @@ entitiesAt(point: Point): PlotEntity[];
 Try it out: http://jsfiddle.net/bluong63/9k6cxhmy/
 
 ### Data-backed `SelectionBoxLayer`s
-The edges of the box in a `SelectionBoxLayer` can now be backed by a scale.  This means that box can react to changes on the scale, re-rendering to place the box in correct location.
+The edges of the box in a `SelectionBoxLayer` can now be backed by a scale.  This means that box can react to changes on the scale, re-rendering to place the box in correct location.  In order to achieve this, you will need to input the scales to the `SelectionBoxLayer`.
 
-In order to achieve this, you will need to input the scales using the API below:
+You can set the scales or get them using the API below:
 ```typescript
 /**
  * Gets the x scale for this SelectionBoxLayer.
@@ -61,6 +61,24 @@ yScale(): QuantitativeScale<number | { valueOf(): number; }>;
  * @returns {SelectionBoxLayer} The calling SelectionBoxLayer.
 */
 yScale(yScale: QuantitativeScale<number | { valueOf(): number; }>): SelectionBoxLayer;
+```
+
+Also, it has been brought to attention that users will want to extract the data values that are backing the edges of the box (under the assumption that those edges are backed by a scale).  Thus, we have created endpoints to derive the values of the edges in data space.
+
+The API is as below:
+```typescript
+/**
+ * Gets the data values backing the left and right edges of the box.
+ *
+ * Returns an undefined array if the edges are not backed by a scale.
+ */
+xExtent(): (number | { valueOf(): number; })[];
+/**
+ * Gets the data values backing the top and bottom edges of the box.
+ *
+ * Returns an undefined array if the edges are not backed by a scale.
+ */
+yExtent(): (number | { valueOf(): number; })[];
 ```
 
 Try it out: http://jsfiddle.net/bluong63/zajmnedm/
