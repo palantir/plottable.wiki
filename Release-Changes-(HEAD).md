@@ -63,7 +63,7 @@ yScale(): QuantitativeScale<number | { valueOf(): number; }>;
 yScale(yScale: QuantitativeScale<number | { valueOf(): number; }>): SelectionBoxLayer;
 ```
 
-Also, it has been brought to attention that users will want to extract the data values that are backing the edges of the box (under the assumption that those edges are backed by a scale).  Thus, we have created endpoints to derive the values of the edges in data space.
+Also, it has been brought to attention that users will want to extract the data values that are backing the edges of the box (under the assumption that those edges are backed by a scale).  Thus, endpoints have been created to derive the values of the edges in data space.
 
 The API is as below:
 ```typescript
