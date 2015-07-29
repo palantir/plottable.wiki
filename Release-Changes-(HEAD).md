@@ -36,6 +36,35 @@ entitiesAt(point: Point): PlotEntity[];
 
 Try it out: http://jsfiddle.net/bluong63/9k6cxhmy/
 
+### Data-backed `SelectionBoxLayer`s
+The edges of the box in a `SelectionBoxLayer` can now be backed by a scale.  This means that box can react to changes on the scale, re-rendering to place the box in correct location.
+
+In order to achieve this, you will need to input the scales using the API below:
+```typescript
+/**
+ * Gets the x scale for this SelectionBoxLayer.
+ */
+xScale(): QuantitativeScale<number | { valueOf(): number; }>;
+/**
+ * Sets the x scale for this SelectionBoxLayer.
+ *
+ * @returns {SelectionBoxLayer} The calling SelectionBoxLayer.
+ */
+xScale(xScale: QuantitativeScale<number | { valueOf(): number; }>): SelectionBoxLayer;
+/**
+ * Gets the y scale for this SelectionBoxLayer.
+ */
+yScale(): QuantitativeScale<number | { valueOf(): number; }>;
+/**
+ * Sets the y scale for this SelectionBoxLayer.
+ *
+ * @returns {SelectionBoxLayer} The calling SelectionBoxLayer.
+*/
+yScale(yScale: QuantitativeScale<number | { valueOf(): number; }>): SelectionBoxLayer;
+```
+
+Try it out: http://jsfiddle.net/bluong63/zajmnedm/
+
 ## Performance improvements
 ### 30% speedup: `Axes.Numeric` rendering with approximated text size
 An API point has been added to approximate text measurement on `Axes.Numeric`. When enabled with `usesTextWidthApproximation(true)`, this feature causes `Axes.Numeric` to render slightly faster by assuming all number characters are the same width. This feature is particularly useful in cases where you need to load many charts on one page.
