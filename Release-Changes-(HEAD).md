@@ -1,4 +1,24 @@
 ## Features
+### Movable Drag Boxes
+The box on `DragBoxLayer` can now be moved without resizing by clicking and dragging on the inside of the box. The functionality is accessed via the `movable()` API point on `DragBoxLayer`:
+
+```Typescript
+/**
+ * Gets whether or not the drag box is movable.
+ */
+movable(): boolean;
+/**
+ * Sets whether or not the drag box is movable.
+ *
+ * @param {boolean} movable
+ * @return {DragBoxLayer} The calling DragBoxLayer.
+ */
+movable(movable: boolean): DragBoxLayer;
+```
+
+A `DragBoxLayer` can be both `movable()` and `resizable()`.
+
+Try it out: http://jsfiddle.net/h82g8sub/
 
 ## Performance improvements
 ### 30% speedup: `Axes.Numeric` rendering with approximated text size
