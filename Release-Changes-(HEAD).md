@@ -48,7 +48,7 @@ Try it out: http://jsfiddle.net/330wrfx1/
 * Labels on `Plots.Bar` and `Plots.Pie` that would be cut off are instead hidden (#1728).
 * Tick generation logic has been improved on `Scales.ModifiedLog` so that the "Linear" portion of the Scale is less sparse.
 
-Try it out : http://jsfiddle.net/ztsai/1zfz0tg2/
+Try it out : http://jsfiddle.net/ztsai/1zfz0tg2/3
 
 ## Deprecations
 
