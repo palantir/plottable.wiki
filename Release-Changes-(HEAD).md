@@ -89,6 +89,8 @@ An API point has been added to approximate text measurement on `Axes.Numeric`. W
 
 `usesTextWidthApproximation()` defaults to **`false`**.
 
+Thanks to **[@PeterFaiman](https://github.com/PeterFaiman)** for this feature!
+
 Try it out: http://jsfiddle.net/330wrfx1/
 
 ## Bugfixes
