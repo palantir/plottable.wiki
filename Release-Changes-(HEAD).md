@@ -1,5 +1,5 @@
 ## Features
-#### Short Scale Formatter.
+#### Short Scale Formatter
 Creates a formatter for values that displays abbreviated values and uses standard short scale suffixes.
 
 For example `1 200 000` can be abbreviated to `1.2M`.
