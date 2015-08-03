@@ -1,8 +1,10 @@
 ## Features
 #### Short Scale Formatter.
 Creates a formatter for values that displays abbreviated values and uses standard short scale suffixes.
-For example `1 200 000` can be abbreviated to `1.2M`
-Available suffixes are
+
+For example `1 200 000` can be abbreviated to `1.2M`.
+
+The available suffixes are
 - K - thousands - 10 ^ 3
 - M - millions - 10 ^ 6
 - B - billions - 10 ^ 9
