@@ -1,0 +1,1 @@
+`SelectionBoxLayer` will no longer error if it is not fully backed by scales and a user were to call `selectionBoxLayer.destroy()`.
