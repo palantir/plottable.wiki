@@ -11,6 +11,11 @@ The available suffixes are
 - T - trillions - 10 ^ 12
 - Q - quadrillions - 10 ^ 15
 
+
+#### API for Key Release Event Handler
+```onKeyRelease(keyCode, callback)``` registers ```callback``` to be triggered when the key associate with ```keyCode``` is released
+```offKeyRelease(keyCode, callback)``` unregisters ```callback``` to be triggered when the key associate with ```keyCode``` is released
+
 ## Bugfixes
 
 ## Deprecations
