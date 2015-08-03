@@ -1,1 +1,1 @@
-`SelectionBoxLayer` will no longer error if it is not fully backed by scales and a user were to call `selectionBoxLayer.destroy()`.
+`SelectionBoxLayer` now longer throws an error if `destroy()` is called and no `Scale`s are attached to the `SelectionBoxLayer`.
