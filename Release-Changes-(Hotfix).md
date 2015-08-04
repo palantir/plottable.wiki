@@ -1,0 +1,1 @@
+`XDragBoxLayer` and `YDragBoxLayer` no longer error when `destroy()` is called.
