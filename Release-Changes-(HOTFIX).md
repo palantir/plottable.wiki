@@ -1,1 +1,0 @@
-`SelectionBoxLayer` no longer throws an error if `destroy()` is called when no `Scale`s are attached to the `SelectionBoxLayer`.
