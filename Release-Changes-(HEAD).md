@@ -44,6 +44,30 @@ Thanks to **[@yqlu](https://github.com/yqlu)** for this feature!
 
 Try it out: http://plnkr.co/edit/nyEuE8L7rekfoftjeOSt?p=preview
 
+#### `entitiesIn()` on `Plots.Scatter`
+Users can now query for entities within a certain range or bounds on `Plots.Scatter` using an API mirroring `Plots.Bar`
+
+API Additions:
+```typescript
+/**
+ * Gets the Entities that intersect the Bounds.
+ *
+ * @param {Bounds} bounds
+ * @returns {PlotEntity[]}
+ */
+entitiesIn(bounds: Bounds): PlotEntity[];
+/**
+ * Gets the Entities that intersect the area defined by the ranges.
+ *
+ * @param {Range} xRange
+ * @param {Range} yRange
+ * @returns {PlotEntity[]}
+ */
+entitiesIn(xRange: Range, yRange: Range): PlotEntity[];
+```
+
+Try it out: http://jsfiddle.net/bluong63/o3s4wst5/
+
 ## Bugfixes
 
 ## Deprecations
