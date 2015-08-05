@@ -1,4 +1,4 @@
-To run `grunt test-sauce` locally, you need to get the username and access key from our saucelabs account. Ask someone on the plottable team for this information, or email pd-plottable-dev@palantir.com. After acquiring this information, run the following commands. 
+To run `grunt test-sauce` locally, you need to get the username and access key from our saucelabs account. Ask someone on the plottable team for this information. After acquiring this information, run the following commands. 
 
 `export SAUCE_USERNAME=[username here]`
 
