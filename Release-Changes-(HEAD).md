@@ -40,7 +40,7 @@ symbolOpacity(): (datum: any, index: number) => number;
 symbolOpacity(symbolOpacity: number | ((datum: any, index: number) => number)): Legend;
 ```
 
-Thanks to @yqlu for this feature!
+Thanks to **[@yqlu](https://github.com/yqlu)** for this feature!
 
 Try it out: http://plnkr.co/edit/nyEuE8L7rekfoftjeOSt?p=preview
 
