@@ -19,6 +19,30 @@ The available suffixes are
 
 demo: http://jsfiddle.net/ztsai/5c6djgco/4/
 
+#### Setting symbol opacity on Legends
+Users can now set the opacity of the symbols on a Legend to be either a constant value or to be a function.
+
+API Additions:
+```typescript
+/**
+ * Gets the opacity of the symbols of the Legend.
+ *
+ * @returns {(datum: any, index: number) => number}
+ */
+symbolOpacity(): (datum: any, index: number) => number;
+
+/**
+ * Sets the opacity of the symbols of the Legend.
+ *
+ * @param {number | ((datum: any, index: number) => number)} symbolOpacity
+ * @returns {Legend} The calling Legend
+ */
+symbolOpacity(symbolOpacity: number | ((datum: any, index: number) => number)): Legend;
+```
+
+Thanks to @yqlu for this feature!
+
+Try it out: http://plnkr.co/edit/nyEuE8L7rekfoftjeOSt?p=preview
 
 ## Bugfixes
 
