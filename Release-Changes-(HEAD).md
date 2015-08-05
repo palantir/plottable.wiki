@@ -68,6 +68,39 @@ entitiesIn(xRange: Range, yRange: Range): PlotEntity[];
 
 Try it out: http://jsfiddle.net/bluong63/o3s4wst5/
 
+#### Line interpolation
+Smooth point interpolation can be achieved via the `interpolator()` endpoint. This is only available for `Plots.Line` and `Plots.Area`
+
+New API points
+```typescript
+/**
+ * Gets the interpolation function associated with the plot.
+ *
+ * @return {string | (points: Array<[number, number]>) => string)}
+ */
+interpolator(): string | ((points: Array<[number, number]>) => string);
+/**
+ * Sets the interpolation function associated with the plot.
+ *
+ * @param {string | points: Array<[number, number]>) => string} interpolator Interpolation function
+ * @return Plots.Line
+ */
+interpolator(interpolator: string | ((points: Array<[number, number]>) => string)): Plots.Line<X>;
+interpolator(interpolator: "linear"): Line<X>;
+interpolator(interpolator: "linear-closed"): Line<X>;
+interpolator(interpolator: "step"): Line<X>;
+interpolator(interpolator: "step-before"): Line<X>;
+interpolator(interpolator: "step-after"): Line<X>;
+interpolator(interpolator: "basis"): Line<X>;
+interpolator(interpolator: "basis-open"): Line<X>;
+interpolator(interpolator: "basis-closed"): Line<X>;
+interpolator(interpolator: "bundle"): Line<X>;
+interpolator(interpolator: "cardinal"): Line<X>;
+interpolator(interpolator: "cardinal-open"): Line<X>;
+interpolator(interpolator: "cardinal-closed"): Line<X>;
+interpolator(interpolator: "monotone"): Line<X>;
+```
+
 ## Bugfixes
 
 ## Deprecations
