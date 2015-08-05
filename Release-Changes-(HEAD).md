@@ -107,6 +107,7 @@ interpolator(interpolator: "monotone"): Line<X>;
 Fixed the deferred rendering behavior in the cases where `autorangeMode()` was set
 
 Before: http://jsfiddle.net/ys358yxy/2/
+
 After: http://jsfiddle.net/ys358yxy/1/
 ## Deprecations
 
