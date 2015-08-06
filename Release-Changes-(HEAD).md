@@ -109,6 +109,14 @@ Fixed the deferred rendering behavior in the cases where `autorangeMode()` was s
 Before: http://jsfiddle.net/ys358yxy/2/
 
 After: http://jsfiddle.net/ys358yxy/1/
+
+#### iPad: Zoom interactions within one component shouldn't affect other components
+Fixed the bug where Zoom interactions affecting all components on iPad
+
+Before: http://jsfiddle.net/ztsai/w82shn5r/6/
+
+After: http://jsfiddle.net/w82shn5r/5/
+
 ## Deprecations
 
 ## New API points
