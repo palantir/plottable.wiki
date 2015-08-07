@@ -106,6 +106,7 @@ interpolator(interpolator: "monotone"): Line<X>;
 * Labels are no longer drawn for invalid slice values on `Plots.Pie` ([#2556](https://github.com/palantir/plottable/issues/2556)).
 * Clicks/drags now register correctly on desktop Safari ([#2454](https://github.com/palantir/plottable/issues/2454)).
 * `Label` now throws an error if passed a non-`string` value for the text ([#2574](https://github.com/palantir/plottable/pull/2574)).
+* `Gridlines` now render correctly if drawn on their own ([#2532](https://github.com/palantir/plottable/issues/2532)).
 
 ## Deprecations
 
