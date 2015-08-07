@@ -104,6 +104,9 @@ interpolator(interpolator: "monotone"): Line<X>;
 ## Bugfixes
 * `deferredRendering()` now works correctly when `autorangeMode()` is set ([#2538](https://github.com/palantir/plottable/issues/2538)).
 * `Interactions.PanZoom` no longer affects multiple `Component`s on iPad ([#2510](https://github.com/palantir/plottable/issues/2510)).
+* Labels are no longer drawn for invalid slice values on `Plots.Pie` ([#2556](https://github.com/palantir/plottable/issues/2556)).
+* Clicks/drags now register correctly on desktop Safari ([#2454](https://github.com/palantir/plottable/issues/2454)).
+* `Label` now throws an error if passed a non-`string` value for the text ([#2574](https://github.com/palantir/plottable/pull/2574)).
 
 ## Deprecations
 
