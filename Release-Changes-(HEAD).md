@@ -3,13 +3,15 @@
 Added `Formatters.shortScale()`, which formats large values using [short scale](https://en.wikipedia.org/wiki/Long_and_short_scales) suffixes. For example, `1 200 000` will be shortened to `1.2M`.
 
 The available suffixes are
-- K - thousands - 10 ^ 3
-- M - millions - 10 ^ 6
-- B - billions - 10 ^ 9
-- T - trillions - 10 ^ 12
-- Q - quadrillions - 10 ^ 15
+- K - thousands - 10^3
+- M - millions - 10^6
+- B - billions - 10^9
+- T - trillions - 10^12
+- Q - quadrillions - 10^15
 
-Values larger than 10 ^ 18 will be displayed in scientific notation.
+Values larger than 10^18 will be displayed in scientific notation.
+
+Try it out: http://jsfiddle.net/dzyee6oo/
 
 ### API for Key Release Event Handler
 `Interaction.Key` can now listen for key release events:
