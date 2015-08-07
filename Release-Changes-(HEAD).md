@@ -102,20 +102,8 @@ interpolator(interpolator: "monotone"): Line<X>;
 ```
 
 ## Bugfixes
-
-#### deferredRendering with autorangeMode
-Fixed the deferred rendering behavior in the cases where `autorangeMode()` was set
-
-Before: http://jsfiddle.net/ys358yxy/2/
-
-After: http://jsfiddle.net/ys358yxy/1/
-
-#### iPad: Zoom interactions within one component shouldn't affect other components
-Fixed the bug where Zoom interactions affecting all components on iPad
-
-Before: http://jsfiddle.net/ztsai/w82shn5r/6/
-
-After: http://jsfiddle.net/w82shn5r/5/
+* `deferredRendering()` now works correctly when `autorangeMode()` is set ([#2538](https://github.com/palantir/plottable/issues/2538)).
+* `Interactions.PanZoom` no longer affects multiple `Component`s on iPad ([#2510](https://github.com/palantir/plottable/issues/2510)).
 
 ## Deprecations
 
