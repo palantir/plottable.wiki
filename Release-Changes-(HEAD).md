@@ -21,7 +21,7 @@ Values greater than or equal to 10^18 will be displayed in scientific notation.
 Try it out: http://jsfiddle.net/dzyee6oo/
 
 ### API for Key Release Event Handler
-`Interaction.Key` gained an endpoint for listening for key release events:
+`Interaction.Key` now has an endpoint for listening for key release events:
 
 * `onKeyRelease(keyCode, callback)` registers `callback` to be called when the key associated with `keyCode` is released.
 * `offKeyRelease(keyCode, callback)` removes the registered `callback`.
