@@ -21,23 +21,15 @@ The callbacks will only be called if the key was pressed with the cursor inside 
 
 Try it out: http://jsfiddle.net/ztsai/5c6djgco/4/
 
-### Setting symbol opacity on Legends
-Users can now set the opacity of the symbols on a Legend to be either a constant value or to be a function.
-
-API Additions:
-```typescript
+### Symbol Opacity on Legends
+Users can now set the opacity of the symbols on a Legend to be either a constant value or the result of a function:
+```Typescript
 /**
  * Gets the opacity of the symbols of the Legend.
- *
- * @returns {(datum: any, index: number) => number}
  */
 symbolOpacity(): (datum: any, index: number) => number;
-
 /**
  * Sets the opacity of the symbols of the Legend.
- *
- * @param {number | ((datum: any, index: number) => number)} symbolOpacity
- * @returns {Legend} The calling Legend
  */
 symbolOpacity(symbolOpacity: number | ((datum: any, index: number) => number)): Legend;
 ```
@@ -47,30 +39,22 @@ Thanks to **[@yqlu](https://github.com/yqlu)** for this feature!
 Try it out: http://plnkr.co/edit/nyEuE8L7rekfoftjeOSt?p=preview
 
 ### `entitiesIn()` on `Plots.Scatter`
-Users can now query for entities within a certain range or bounds on `Plots.Scatter` using an API mirroring `Plots.Bar`
+Users can now query for `Entities` within a certain range or bounds on `Plots.Scatter`:
 
-API Additions:
-```typescript
+```Typescript
 /**
  * Gets the Entities that intersect the Bounds.
- *
- * @param {Bounds} bounds
- * @returns {PlotEntity[]}
  */
 entitiesIn(bounds: Bounds): PlotEntity[];
 /**
  * Gets the Entities that intersect the area defined by the ranges.
- *
- * @param {Range} xRange
- * @param {Range} yRange
- * @returns {PlotEntity[]}
  */
 entitiesIn(xRange: Range, yRange: Range): PlotEntity[];
 ```
 
 Try it out: http://jsfiddle.net/bluong63/o3s4wst5/
 
-### Line interpolation
+### Line Interpolation
 Smooth point interpolation can be achieved via the `interpolator()` endpoint. This is only available for `Plots.Line` and `Plots.Area`
 
 New API points
