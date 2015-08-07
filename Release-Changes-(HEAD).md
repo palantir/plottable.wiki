@@ -55,10 +55,9 @@ entitiesIn(xRange: Range, yRange: Range): PlotEntity[];
 Try it out: http://jsfiddle.net/bluong63/o3s4wst5/
 
 ### Line Interpolation
-Smooth point interpolation can be achieved via the `interpolator()` endpoint. This is only available for `Plots.Line` and `Plots.Area`
+The interpolation mode for `Plots.Line` and `Plots.Area` can be set via the new `interpolator()` endpoint:
 
-New API points
-```typescript
+```Typescript
 /**
  * Gets the interpolation function associated with the plot.
  *
@@ -86,6 +85,8 @@ interpolator(interpolator: "cardinal-open"): Line<X>;
 interpolator(interpolator: "cardinal-closed"): Line<X>;
 interpolator(interpolator: "monotone"): Line<X>;
 ```
+
+Try it out: http://jsfiddle.net/5vyukhdw/
 
 ## Bugfixes
 * `deferredRendering()` now works correctly when `autorangeMode()` is set ([#2538](https://github.com/palantir/plottable/issues/2538)).
