@@ -1,5 +1,5 @@
 ## Features
-#### Short Scale Formatter
+### Short Scale Formatter
 Creates a formatter for values that displays abbreviated values and uses standard short scale suffixes.
 
 For example `1 200 000` can be abbreviated to `1.2M`.
@@ -19,7 +19,7 @@ The available suffixes are
 
 demo: http://jsfiddle.net/ztsai/5c6djgco/4/
 
-#### Setting symbol opacity on Legends
+### Setting symbol opacity on Legends
 Users can now set the opacity of the symbols on a Legend to be either a constant value or to be a function.
 
 API Additions:
@@ -44,7 +44,7 @@ Thanks to **[@yqlu](https://github.com/yqlu)** for this feature!
 
 Try it out: http://plnkr.co/edit/nyEuE8L7rekfoftjeOSt?p=preview
 
-#### `entitiesIn()` on `Plots.Scatter`
+### `entitiesIn()` on `Plots.Scatter`
 Users can now query for entities within a certain range or bounds on `Plots.Scatter` using an API mirroring `Plots.Bar`
 
 API Additions:
@@ -68,7 +68,7 @@ entitiesIn(xRange: Range, yRange: Range): PlotEntity[];
 
 Try it out: http://jsfiddle.net/bluong63/o3s4wst5/
 
-#### Line interpolation
+### Line interpolation
 Smooth point interpolation can be achieved via the `interpolator()` endpoint. This is only available for `Plots.Line` and `Plots.Area`
 
 New API points
