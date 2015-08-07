@@ -1,6 +1,6 @@
 This week's release includes many new features: a Short Scale Formatter for large values, the ability to set opacity on individual legend icons, an API for key release events, and several modes of interpolation for line and area plots.
 
-Multiple bugfixes were made for iPad, and clicks and drags register correctly on desktop safari. In addition, Labels will now throw errors if given non-`string` input. Gridlines can be rendered without being attached to another component. Pie Plot labels are accurate even when given bad data. `deferredRendering()` and `autorangeMode()` now work well together.
+Multiple bugfixes were made for iPad. Clicks and drags now register correctly on desktop safari. In addition, Labels will now throw errors if given non-`string` input. Gridlines can be rendered without being attached to another component. Pie Plot labels are accurate even when given bad data. `deferredRendering()` and `autorangeMode()` now work well together.
 
 ## Features
 ### Short Scale Formatter
