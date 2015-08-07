@@ -9,7 +9,7 @@ Multiple bugfixes were made for iPad. Clicks and drags now register correctly on
 
 ![screen shot 2015-08-07 at 12 27 15 pm](https://cloud.githubusercontent.com/assets/7527733/9144113/b16098fa-3cff-11e5-9d9c-1565016aa9c5.png)
 
-The available suffixes are
+The available suffixes include
 - K - thousands
 - M - millions
 - B - billions
@@ -24,7 +24,7 @@ Try it out: http://jsfiddle.net/dzyee6oo/
 `Interaction.Key` now has an endpoint for listening for key release events:
 
 * `onKeyRelease(keyCode, callback)` registers `callback` to be called when the key associated with `keyCode` is released.
-* `offKeyRelease(keyCode, callback)` removes the registered `callback`.
+* `offKeyRelease(keyCode, callback)` removes `callback` from the key associated with `keycode` when it is longer needed.
 
 The callbacks will only be called if the key was pressed with the cursor inside the `Component` that the `Interaction.Key` is attached to.
 
