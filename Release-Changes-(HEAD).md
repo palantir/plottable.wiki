@@ -9,7 +9,7 @@ The available suffixes are
 - T - trillions - 10^12
 - Q - quadrillions - 10^15
 
-Values larger than 10^18 will be displayed in scientific notation.
+Values greater than or equal to 10^18 will be displayed in scientific notation.
 
 Try it out: http://jsfiddle.net/dzyee6oo/
 
