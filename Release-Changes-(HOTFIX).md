@@ -1,0 +1,1 @@
+`Component`s will now properly `detach()` from `Group`s and `Table`s before rendering.
