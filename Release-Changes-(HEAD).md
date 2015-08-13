@@ -6,5 +6,5 @@
 * AutoDomain-ing on a bar plot with wide bars now extends the domain to account for the width of the bar, instead of shrinking the bar
 
 ## Bugfixes
-* Formatters given a non-integer precision now throw an error instead of having weird silent behavior
-* When PanZooming a bar plot, the bars no longer shrink / flicker when the first and last bar cross the edges.
+* Formatters given a non-integer precision now throw an error instead of having weird silent behavior (https://github.com/palantir/plottable/issues/2527)
+* When PanZooming a bar plot, the bars no longer shrink / flicker when the first and last bar cross the edges (https://github.com/palantir/plottable/issues/2545)
