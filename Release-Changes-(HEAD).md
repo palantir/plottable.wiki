@@ -1,6 +1,27 @@
 
 
 ## Features
+### `GuideLineLayer`
+<img width="647" alt="screen shot 2015-08-10 at 2 58 24 pm" src="https://cloud.githubusercontent.com/assets/1440449/9185387/5084b7be-3f70-11e5-94d9-0cfdddafe5bb.png">
+
+A `GuideLineLayer` draws a vertical or horizontal line at a specified value or pixel position. The `GuideLineLayer` fully occupies the `Table` cell it is placed in, much like `SelectionBoxLayer`. It has the following API points:
+```Typescript
+class GuideLineLayer<D> extends Component {
+
+  constructor(orientation: string);
+
+  scale(): QuantitativeScale<D>;
+  scale(scale: QuantitativeScale<D>): GuideLineLayer<D>;
+
+  value(): D;
+  value(value: D): GuideLineLayer<D>;
+
+  pixelPosition(): number;
+  pixelPosition(pixelPosition: number): GuideLineLayer<D>;
+}
+```
+
+Try it out: http://jsfiddle.net/y8s1yaza/
 
 ### Miscellaneous 
 * AutoDomain-ing on a bar plot with wide bars now extends the domain to account for the width of the bar, instead of shrinking the bar
