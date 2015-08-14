@@ -6,3 +6,6 @@ http://jsfiddle.net/xzp3yp4m/5/
 
 ...use `Plots.Segment` to make a reference line
 http://jsfiddle.net/28n6mo35/1/
+
+...use 'GuideLineLayer' to make crosshairs
+http://jsfiddle.net/1734wvs5/26/
