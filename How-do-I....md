@@ -9,3 +9,6 @@ http://jsfiddle.net/28n6mo35/1/
 
 ...use 'GuideLineLayer' to make crosshairs
 http://jsfiddle.net/1734wvs5/26/
+
+..change `Gridlines` density
+http://jsfiddle.net/s7epqu56/
