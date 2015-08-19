@@ -13,7 +13,7 @@ assert.strictEquals(selection.size(), expectedSize, message);
 ```
 
 #### Iterating over a d3 selection
-use 
+Use 
 ```typescript
 whateverSelection.selectAll("line").each(function() {
   let lineSelection = d3.select(this); // "this" refers to the DOM node inside the loop
