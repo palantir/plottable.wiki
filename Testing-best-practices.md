@@ -12,6 +12,23 @@ The correct way to check the size of the `Selection` is to assert that its `size
 assert.strictEquals(selection.size(), expectedSize, message);
 ```
 
+#### Iterating over a d3 selection
+use 
+```typescript
+whateverSelection.selectAll("line").each(function() {
+  let lineSelection = d3.select(this); // "this" refers to the DOM node inside the loop
+});
+```
+
+Instead of hacky stuff like
+```typescript
+whateverSelection.selectAll("line")[0].forEach((line) => {
+  let lineSelection = d3.select(line);
+});
+```
+
+#### Do not have `svg.remove()` inside an `afterEach()` block
+That is because if something goes wrong with the test, we want to have the visual.
 
 ### Suggestions:
 These are just suggestions of best practices, slowly move them upwards as people agree. In add proposer & agreers to each to have a sense of what is okay
