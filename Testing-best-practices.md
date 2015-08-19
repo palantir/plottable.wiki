@@ -30,6 +30,8 @@ whateverSelection.selectAll("line")[0].forEach((line) => {
 #### Do not have `svg.remove()` inside an `afterEach()` block
 That is because if something goes wrong with the test, we want to have the visual.
 
+#### Use `plot.content()` instead of `plot._renderArea`
+
 ### Suggestions:
 These are just suggestions of best practices, slowly move them upwards as people agree. In add proposer & agreers to each to have a sense of what is okay
 
