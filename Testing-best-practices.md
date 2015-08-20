@@ -32,6 +32,8 @@ That is because if something goes wrong with the test, we want to have the visua
 
 #### Use `plot.content()` instead of `plot._renderArea`
 
+#### Make sure we use the `it()` semantically. It should read like a sentence. For example `it("does not draw rectangles for invalid data points")` instead of `data points that are not valid, do not draw rectangles on the plot"`
+
 ### Suggestions:
 These are just suggestions of best practices, slowly move them upwards as people agree. In add proposer & agreers to each to have a sense of what is okay
 
