@@ -29,11 +29,12 @@ whateverSelection.selectAll("line")[0].forEach((line) => {
 
 ### Always check the size of a d3 selection
 
-like in 
 ```typescript
-let edges = dbl.content().selectAll("line");
+let edges = dbl.content().selectAll("line"); // this selection
 assert.strictEqual(edges.size(), 4, "the edges of a rectangle are drawn"); // check here
 edges.each(function() { // otherwise asserts here do not get called
+  ...
+}
 ```
 
 #### Do not have `svg.remove()` inside an `afterEach()` block
