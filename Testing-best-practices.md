@@ -30,7 +30,7 @@ whateverSelection.selectAll("line")[0].forEach((line) => {
 ### Always check the size of a d3 selection
 
 like in 
-```
+```typescript
 let edges = dbl.content().selectAll("line");
 assert.strictEqual(edges.size(), 4, "the edges of a rectangle are drawn"); // check here
 edges.each(function() { // otherwise asserts here do not get called
