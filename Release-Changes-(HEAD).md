@@ -2,6 +2,16 @@ Plottable users can now place labels on `Plots.Rectangle`. We've added an `autor
 
 Bug fixes include cleaner strokes on `Plots.Pie` sectors. Also, `Plots.Pie` has stopped accepting negative values, eliminating several bugs. `Axis.Time` will now use `margin()` correctly; previously the call had no effect.
 
+## Performance improvements
+
+Adding datasets in batches using `Plots.datasets()` is now faster. 
+
+150 Datasets - Speedup `90x`
+* Before: http://jsfiddle.net/6jd666s4/ - `3300 ms`
+* After: http://jsfiddle.net/6jd666s4/1/ - `36 ms`
+
+Note that this does not affect the `Plot.addDataset()` or `Plot.removeDataset` endpoints. We now recommend using `Plots.Datasets()` to add multiple datasets.
+
 ## Features
 ### `entitiesAt()` on `Plots.Scatter`
 Users can now query for `Entities` that contain a given point on `Plots.Scatter` with `.entitiesAt()`
@@ -100,17 +110,8 @@ autorangeSmooth(): boolean;
 autorangeSmooth(autorangeSmooth: boolean): Plots.Line<X>;
 ```
 
-## Performance improvements
-
-Adding datasets in batches using `Plots.datasets()` is now faster. 
-
-150 Datasets - Speedup `90x`
-* Before: http://jsfiddle.net/6jd666s4/ - `3300 ms`
-* After: http://jsfiddle.net/6jd666s4/1/ - `36 ms`
-
-Note that this does not affect the `Plot.addDataset()` or `Plot.removeDataset` endpoints. We now recommend using `Plots.Datasets()` to add multiple datasets.
 
 ## Bugfixes
 * `Axes.Time` now properly includes uses its `margin()`. Previously arguments given to `margin()` were not taken into consideration. ([#2042](https://github.com/palantir/plottable/issues/2042)).
-* `Plots.Pie` sector stroke has had visual improvements ([#2492](https://github.com/palantir/plottable/issues/2492)).
+* `Plots.Pie` sector stroke has visual improvements ([#2492](https://github.com/palantir/plottable/issues/2492)).
 * Negative values no longer render on `Plots.Pie`, eliminating bugs related to visual misrepresentation of data and the `Plots.entities()` endpoint. ([#2611](https://github.com/palantir/plottable/issues/24611)).
