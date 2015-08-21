@@ -44,6 +44,17 @@ autorangeSmooth(): boolean;
 autorangeSmooth(autorangeSmooth: boolean): Plots.Line<X>;
 ```
 
+## Performance improvements
+
+### Adding datasets in batches 90x perf improvement
+Adding datasets in batches by using `Plot.datasets()` is now faster. 
+
+150 Datasets (as requested) - Speedup `90x`
+* Before: http://jsfiddle.net/cn9x2p5j/2/ - `3300 ms`
+* After: http://jsfiddle.net/cn9x2p5j/3/ - `36 ms`
+
+Note that this does not affect the `Plot.addDataset()` or `Plot.removeDataset` on their own.
+
 ## Bugfixes
 * `Axes.Time` now properly includes uses its `margin()` ([#2042](https://github.com/palantir/plottable/issues/2042)).
 * Visual improvement to `Plots.Pie` sector stroke ([#2492](https://github.com/palantir/plottable/issues/2492)).
