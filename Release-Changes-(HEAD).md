@@ -12,12 +12,14 @@ Users can now query for `Entities` that contain a given point on `Plots.Scatter`
 entitiesAt(p: Point)
 ```
 
-jsfiddle: http://jsfiddle.net/ztsai/ufv4kea3/
+Try it out: http://jsfiddle.net/ztsai/ufv4kea3/
 
 ### Labels on `Plots.Rectangle`
+<img width="412" alt="screen shot 2015-08-21 at 12 06 10 pm" src="https://cloud.githubusercontent.com/assets/1440449/9416885/139c7f22-47fd-11e5-980a-9c96dfa23370.png">
+
 `Plots.Rectangle` now supports labels:
 
-* use `labelsEnabled` to enable/disable lables
+* Use `labelsEnabled()` to enable/disable labels:
 ```typescript
 /**
  * Gets whether labels are enabled.
@@ -35,7 +37,7 @@ labelsEnabled(): boolean;
 labelsEnabled(enabled: boolean): Plots.Rectangle<X, Y>;
 ```
 
-* use `label` to set the text of labels
+* Use `label()` to set the text of labels:
 ```typescript
 /**
  * Gets the accessor for labels.
@@ -52,7 +54,7 @@ label(): Accessor<string>;
 label(label: Accessor<string>): Plots.Rectangle<X, Y>;
 ```
 
-jsfiddle: http://jsfiddle.net/ztsai/85ndejru/
+Try it out: http://jsfiddle.net/ztsai/85ndejru/
 
 
 ### Autorange Smooth
