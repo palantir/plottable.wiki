@@ -50,8 +50,8 @@ autorangeSmooth(autorangeSmooth: boolean): Plots.Line<X>;
 Adding datasets in batches by using `Plot.datasets()` is now faster. 
 
 150 Datasets (as requested) - Speedup `90x`
-* Before: http://jsfiddle.net/cn9x2p5j/2/ - `3300 ms`
-* After: http://jsfiddle.net/cn9x2p5j/3/ - `36 ms`
+* Before: http://jsfiddle.net/6jd666s4/ - `3300 ms`
+* After: http://jsfiddle.net/6jd666s4/1/ - `36 ms`
 
 Note that this does not affect the `Plot.addDataset()` or `Plot.removeDataset` on their own.
 
