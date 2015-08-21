@@ -1,6 +1,12 @@
+Plottable users can now place labels on `Plots.Rectangle`. We've added an `autorangeSmooth()` option for `Plots.Line` and `Plots.Area`. Plots with `autorangeMode()` turned on have been very jerky during panning, but using `autorangeSmooth()` makes the movement smoother. Plottable has also built `entitiesAt()` for `Plots.Scatter`, allowing the user to identify symbols containing a given point.
+
+Bug fixes include cleaner strokes on `Plots.Pie` sectors. Also, `Plots.Pie` has stopped accepting negative values, eliminating several bugs. `Axis.Time` will now use `margin()` correctly; previously the call had no effect.
+
 ## Features
 ### `entitiesAt()` on `Plots.Scatter`
 Users can now query for `Entities` that contain a given point on `Plots.Scatter` with `.entitiesAt()`
+
+![entitiesat](https://cloud.githubusercontent.com/assets/7527733/9417383/a8827b0c-4800-11e5-9bf1-f98e5abe9db4.png)
 
 ```typescript
 /**
@@ -17,7 +23,7 @@ Try it out: http://jsfiddle.net/ztsai/ufv4kea3/
 ### Labels on `Plots.Rectangle`
 <img width="412" alt="screen shot 2015-08-21 at 12 06 10 pm" src="https://cloud.githubusercontent.com/assets/1440449/9416885/139c7f22-47fd-11e5-980a-9c96dfa23370.png">
 
-`Plots.Rectangle` now supports labels:
+`Plots.Rectangle` now supports data-backed labels. Labels [will not appear](http://jsfiddle.net/hhdqno45/11/) if they are partially covered by another rectangle.
 
 * Use `labelsEnabled()` to enable/disable labels:
 ```typescript
@@ -58,10 +64,12 @@ Try it out: http://jsfiddle.net/ztsai/85ndejru/
 
 
 ### Autorange Smooth
-When panning and zooming on a plot that is having an autorangeMode set to either "x" or "y" the entire User Experience is smoother. This affects Line Plot, Area Plot and Stacked Area Plot (and all future descendants of Line Plot)
+When panning and zooming on a plot with `autorangeMode()` set, the interaction has historically been very jerky. The movement can be made smoother by enabling `autorangeSmooth()`. This affects `Plots.Line`, `Plots.Area` and `Plots.StackedArea`.
 
-* Without feature enabled: http://jsfiddle.net/vxa04vek/
-* With feature enabled: http://jsfiddle.net/vxa04vek/1/
+Inital values chosen for domains may be messy. `SnappingDomainEnabled(true)` will choose cleaner values for `Plots.Scales` domains.
+
+* Without `autorangeSmooth()` enabled: http://jsfiddle.net/vxa04vek/
+* With `autorangeSmooth()` enabled: http://jsfiddle.net/vxa04vek/1/
 
 New API points
 
@@ -94,16 +102,15 @@ autorangeSmooth(autorangeSmooth: boolean): Plots.Line<X>;
 
 ## Performance improvements
 
-### Adding datasets in batches 90x perf improvement
-Adding datasets in batches by using `Plot.datasets()` is now faster. 
+Adding datasets in batches using `Plots.datasets()` is now faster. 
 
-150 Datasets (as requested) - Speedup `90x`
+150 Datasets - Speedup `90x`
 * Before: http://jsfiddle.net/6jd666s4/ - `3300 ms`
 * After: http://jsfiddle.net/6jd666s4/1/ - `36 ms`
 
-Note that this does not affect the `Plot.addDataset()` or `Plot.removeDataset` on their own.
+Note that this does not affect the `Plot.addDataset()` or `Plot.removeDataset` endpoints. We now recommend using `Plots.Datasets()` to add multiple datasets.
 
 ## Bugfixes
-* `Axes.Time` now properly includes uses its `margin()` ([#2042](https://github.com/palantir/plottable/issues/2042)).
-* Visual improvement to `Plots.Pie` sector stroke ([#2492](https://github.com/palantir/plottable/issues/2492)).
-* Negative values no longer rendered on `Plots.Pie` ([#2611](https://github.com/palantir/plottable/issues/24611)).
+* `Axes.Time` now properly includes uses its `margin()`. Previously arguments given to `margin()` were not taken into consideration. ([#2042](https://github.com/palantir/plottable/issues/2042)).
+* `Plots.Pie` sector stroke has had visual improvements ([#2492](https://github.com/palantir/plottable/issues/2492)).
+* Negative values no longer render on `Plots.Pie`, eliminating bugs related to visual misrepresentation of data and the `Plots.entities()` endpoint. ([#2611](https://github.com/palantir/plottable/issues/24611)).
