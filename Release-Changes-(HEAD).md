@@ -12,8 +12,8 @@
 ### Autorange Smooth
 When panning and zooming on a plot that is having an autorangeMode set to either "x" or "y" the entire User Experience is smoother. This affects Line Plot, Area Plot and Stacked Area Plot (and all future descendants of Line Plot)
 
-* Without feature enabled: http://jsfiddle.net/2cghgtfk/3/
-* With feature enabled: http://jsfiddle.net/2cghgtfk/4/
+* Without feature enabled: http://jsfiddle.net/vxa04vek/
+* With feature enabled: http://jsfiddle.net/vxa04vek/1/
 
 New API points
 
