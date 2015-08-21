@@ -1,13 +1,59 @@
 ## Features
 ### `entitiesAt()` on `Plots.Scatter`
-* Users can now query for `Entities` that contain a given point on `Plots.Scatter` with `.entitiesAt()`
+Users can now query for `Entities` that contain a given point on `Plots.Scatter` with `.entitiesAt()`
+
+```typescript
+/**
+ * Gets the Entities at a particular Point.
+ *
+ * @param {Point} p
+ * @returns {PlotEntity[]}
+ */
+entitiesAt(p: Point)
+```
+
+jsfiddle: http://jsfiddle.net/ztsai/ufv4kea3/
 
 ### Labels on `Plots.Rectangle`
-* `Plots.Rectangle` now supports labels:
+`Plots.Rectangle` now supports labels:
 
-    ```Rectangle.label(label?: Accessor<string>)```: gets/sets label accessor
+* use `labelsEnabled` to enable/disable lables
+```typescript
+/**
+ * Gets whether labels are enabled.
+ *
+ * @returns {boolean}
+ */
+labelsEnabled(): boolean;
+/**
+ * Sets whether labels are enabled.
+ * Labels too big to be contained in the rectangle, cut off by edges, or blocked by other rectangles will not be shown.
+ *
+ * @param {boolean} labelsEnabled
+ * @returns {Rectangle} The calling Rectangle Plot.
+ */
+labelsEnabled(enabled: boolean): Plots.Rectangle<X, Y>;
+```
 
-    ```Rectangle.labelsEnabled(enabled?: boolean)```: gets/sets label enabled status
+* use `label` to set the text of labels
+```typescript
+/**
+ * Gets the accessor for labels.
+ *
+ * @returns {Accessor<string>}
+ */
+label(): Accessor<string>;
+/**
+ * Sets the text of labels to the result of an Accessor.
+ *
+ * @param {Accessor<string>} label
+ * @returns {Plots.Rectangle} The calling Rectangle Plot.
+ */
+label(label: Accessor<string>): Plots.Rectangle<X, Y>;
+```
+
+jsfiddle: http://jsfiddle.net/ztsai/85ndejru/
+
 
 ### Autorange Smooth
 When panning and zooming on a plot that is having an autorangeMode set to either "x" or "y" the entire User Experience is smoother. This affects Line Plot, Area Plot and Stacked Area Plot (and all future descendants of Line Plot)
