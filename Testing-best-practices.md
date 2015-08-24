@@ -53,6 +53,9 @@ edges.each(function() { // otherwise asserts here do not get called
 }
 ```
 
+### Pixel comparison / Float calculation checks
+Use `assert.closeTo` in scenarios where we are checking pixels against data values and in float arithmetic.
+
 #### Do not have `svg.remove()` inside an `afterEach()` block
 That is because if something goes wrong with the test, we want to have the visual.
 
