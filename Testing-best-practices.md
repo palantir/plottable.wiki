@@ -4,6 +4,12 @@
 
 ### Making tests more readable
 
+### `it()` descriptions should read like a sentence
+```Typescript
+it("value()", () => { ... }); // doesn't explain what's being tested
+it("can get and set value()", () => { ... }); // good: reads like a sentence, explains what the test does
+```
+
 #### Assert error throwing should include the error message.
 ```typescript
 (<any> assert).throws(() => c.foo(), Error, "", "The reason"); // bad
