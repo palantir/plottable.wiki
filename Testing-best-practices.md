@@ -1,7 +1,17 @@
-### Testing best practices
+## Testing best practices
 
 *Add more best practices here!*
 
+### Making tests more readable
+
+#### Assert error throwing should include the error message.
+```typescript
+(<any> assert).throws(() => c.foo(), Error, "", "The reason"); // bad
+(<any> assert).throws(() => c.foo(), Error, "Error message", "The reason"); // good
+```
+The reason for that is that if we are expecting an error, but we are getting a different error, we should catch that as unexpected behavior. The reason against this change was code fragility (if we change the error message we don't want to duplicate the code, but we already do that for any of the behavior change in code that reflects into tests)
+
+---
 #### Checking the size of a D3 `Selection`
 The "length" of a D3 `Selection` is always **1**, regardless of how many elements are in it:
 ```Typescript
@@ -39,13 +49,6 @@ edges.each(function() { // otherwise asserts here do not get called
 
 #### Do not have `svg.remove()` inside an `afterEach()` block
 That is because if something goes wrong with the test, we want to have the visual.
-
-#### Assert error throwing should include the error message.
-```typescript
-(<any> assert).throws(() => c.foo(), Error, "", "The reason"); // bad
-(<any> assert).throws(() => c.foo(), Error, "Error message", "The reason"); // good
-```
-The reason for that is that if we are expecting an error, but we are getting a different error, we should catch that as unexpected behavior. The reason against this change was code fragility (if we change the error message we don't want to duplicate the code, but we already do that for any of the behavior change in code that reflects into tests)
 
 #### Minor
 * Use `plot.content()` instead of `plot._renderArea`
