@@ -17,6 +17,12 @@ it("can get and set value()", () => { ... }); // good: reads like a sentence, ex
 ```
 The reason for that is that if we are expecting an error, but we are getting a different error, we should catch that as unexpected behavior. The reason against this change was code fragility (if we change the error message we don't want to duplicate the code, but we already do that for any of the behavior change in code that reflects into tests)
 
+### Use `assert.operator` for greater-than or less-than checks
+```Typescript
+assert.isTrue(a > b); // does not produce a helpful error message
+assert.operator(a, ">", b); // better
+```
+
 ---
 #### Checking the size of a D3 `Selection`
 The "length" of a D3 `Selection` is always **1**, regardless of how many elements are in it:
