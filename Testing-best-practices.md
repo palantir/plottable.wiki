@@ -65,7 +65,7 @@ Use `assert.closeTo` in scenarios where we are checking pixels against data valu
 #### Do not have `svg.remove()` inside an `afterEach()` block
 That is because if something goes wrong with the test, we want to have the visual.
 
-### Use `date.getTime()` instead of `date.valueOf()` to compare dates
+#### Use `date.getTime()` instead of `date.valueOf()` to compare dates
 * Obviously don't use === because that is reference equality 
 * getTime has the advantage that it explodes for non-dates
 
