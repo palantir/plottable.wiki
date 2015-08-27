@@ -65,6 +65,10 @@ Use `assert.closeTo` in scenarios where we are checking pixels against data valu
 #### Do not have `svg.remove()` inside an `afterEach()` block
 That is because if something goes wrong with the test, we want to have the visual.
 
+### Use date.getTime() instead of date.valueOf() in order to compare dates
+* Obviously don't use === because that is reference equality 
+* getTime has the advantage that it explodes for non-dates
+
 #### Minor
 * Use `plot.content()` instead of `plot._renderArea`
 * Make sure we use the `it()` semantically. It should read like a sentence. For example `it("does not draw rectangles for invalid data points")` instead of `it("data points that are not valid, do not draw rectangles on the plot")`
