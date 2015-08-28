@@ -1,4 +1,4 @@
-This release includes `DragLineLayer`s, which are similar to  `GuideLineLayer`s but have the added ability to be dragged. You can now pass in DOM Elements to renderTo().  We are also releasing the first step in incremental progress on a new plot: `Plots.Wheel`.
+This release includes `DragLineLayer`s, which serve the same purpose as `GuideLineLayer`s but are also draggable. You can now pass in DOM Elements to renderTo().  We are also releasing the first step in incremental progress on a new plot: `Plots.Wheel`.
 
 ## Features
 ### `DragLineLayer`
@@ -89,9 +89,6 @@ r2(r2: number | Accessor<number> | R | Accessor<R>): Plots.Wheel<R, T>;
 ```
 `t()` and `t2()` share a `Scale`, and `r()` and `r2()` share a `Scale`. Currently, only `QuantitativeScale`s are supported for these properties.
 
-![](https://cloud.githubusercontent.com/assets/1817638/9558002/8b205314-4d95-11e5-9ba6-cd081467d960.png)
+![screen shot 2015-08-28 at 3 08 44 pm](https://cloud.githubusercontent.com/assets/7527733/9558108/b8943cc4-4d96-11e5-9dd8-dab770de8485.png)
 
 Try it here: http://jsfiddle.net/ztsai/dvaev9b0/
-
-
-## Bugfixes
