@@ -41,7 +41,7 @@ Previously, `renderTo()` only worked with strings identifying DOM Elements, or d
 
 Try it here: http://jsfiddle.net/82wugm84/
 
-### Basic support for Plots.Wheel
+### Basic support for `Plots.Wheel`
 
 **NOTE**: `Plots.Wheel` is an incremental feature, and is not complete.  We have several improvements planned, and our progress can be followed here: [#2612](https://github.com/palantir/plottable/issues/2612)
 
