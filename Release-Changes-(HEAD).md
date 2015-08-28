@@ -1,3 +1,5 @@
+This release includes `DragLineLayer`s, which are similar to  `GuideLineLayer`s but have the ability to be dragged built in.  We are also releasing the first step in incremental progress on a new plot: `Plots.Wheel`.
+
 ## Features
 ### `DragLineLayer`
 This subclass of `GuideLineLayer` has a built-in `Drag` `Interaction` that allows it to be repositioned by dragging. It has the following additional API points:
@@ -35,9 +37,17 @@ Try it out: http://jsfiddle.net/p0tovrz5/
 
 Previously, `renderTo()` only worked with strings identifying DOM Elements, or d3 selections. Now, `renderTo()` can be passed the DOM Element itself.
 
-Try it here: http://jsfiddle.net/82wugm84/ (I don't know if we need this but I'm used to making fiddles)
+Try it here: http://jsfiddle.net/82wugm84/
 
 ### Basic support for Plots.Wheel
+
+`Plots.Wheel` is an incremental feature, and is not complete.  We have several improvements planned, and our progress can be followed here: [#2612](https://github.com/palantir/plottable/issues/2612)
+
+`Plots.Wheel` will look similar to a nested `Plots.Pie`.  However, it will behave more like `Plots.Rectangle`. `Plots.Wheel` uses two scales, and areas defined by the two scales can be `fill`ed based on some attribute. 
+
+The `r` direction on a `Plots.Wheel` moves outward from the center of the wheel.
+The 't' direction wraps around the `Plots.Wheel`, starting at vertical and moving clockwise.
+
 
 A sector is defined by `t`, `t2`, `r`, and `r2`:
 ```Typescript
