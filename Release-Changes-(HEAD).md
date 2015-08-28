@@ -47,7 +47,8 @@ r<R>(r?: number | Accessor<number> | R | Accessor<R>, scale?: QuantitativeScale<
 r2<R>(r2?: number | Accessor<number> | R | Accessor<R>)
 ```
 
-Please note that currently we only support Scales.QuantitativeScale for `t` and `r`.
+Please note that currently we only support Scales.QuantitativeScale as Scale for `t` and `r`.
+
 Try it here: http://jsfiddle.net/ztsai/q791crmc/
 
 
