@@ -2,8 +2,7 @@ This release includes `DragLineLayer`s, which are similar to  `GuideLineLayer`s 
 
 ## Features
 ### `DragLineLayer`
-![screen shot 2015-08-28 at 2 35 19 pm](https://cloud.githubusercontent.com/assets/1440449/9557735/4846b666-4d93-11e5-8574-8c55b1023564.png)
-
+![draglinelayer](https://cloud.githubusercontent.com/assets/1440449/9557822/e2a0f2a8-4d93-11e5-8649-354ed31a82df.gif)
 This subclass of `GuideLineLayer` has a built-in `Drag` `Interaction` that allows it to be repositioned by dragging. It has the following additional API points:
 
 ```Typescript
