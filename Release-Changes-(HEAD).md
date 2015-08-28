@@ -46,5 +46,7 @@ A sector is defined by `t`, `t2`, `r`, and `r2`:
 ```r2<R>(outerRadius?: number | Accessor<number> | R | Accessor<R>)```
 
 Please note that currently we only support Scales.QuantitativeScale for `t` and `r`.
+Try it here: http://jsfiddle.net/ztsai/q791crmc/
+
 
 ## Bugfixes
