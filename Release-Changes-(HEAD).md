@@ -1,4 +1,4 @@
-This release includes `DragLineLayer`s, which serve the same purpose as `GuideLineLayer`s but are also draggable. You can now pass in DOM Elements to renderTo().  We're excited to announce the first stages of development on `Plots.Wheel`!
+This release includes `DragLineLayer`s, which serve the same purpose as `GuideLineLayer`s but are also draggable. You can now pass in DOM Elements to renderTo().  We're excited to announce `Plots.Wheel` as a new Plot, with additional features coming soon!
 
 ## Features
 ### `DragLineLayer`
