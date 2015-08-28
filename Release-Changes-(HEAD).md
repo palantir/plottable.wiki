@@ -48,7 +48,7 @@ Try it here: http://jsfiddle.net/82wugm84/
 
 `Plots.Wheel` is the equivalent to `Plots.Rectangle` in r-t space instead of x-y space.
 * The `r` direction on `Plots.Wheel` moves outward from the center of the wheel.
-* The `t` direction is measured in degrees and increases clockwise around `Plots.Wheel`; 0 degrees is straight up.
+* The `t` direction is measured in degrees if no scale is provided. It increases clockwise around `Plots.Wheel`, starting from vertical.
 
 `Plots.Wheel` has four property methods: `t()`, `t2()`, `r()`, and `r2()`, which are used to define the bounds of the arcs:
 
