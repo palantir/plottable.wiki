@@ -1,4 +1,4 @@
-This release includes `DragLineLayer`s, which serve the same purpose as `GuideLineLayer`s but are also draggable. You can now pass in DOM Elements to renderTo().  We are also releasing the first step in incremental progress on a new plot: `Plots.Wheel`.
+This release includes `DragLineLayer`s, which serve the same purpose as `GuideLineLayer`s but are also draggable. You can now pass in DOM Elements to renderTo().  We're excited to announce the first stages of development on `Plots.Wheel`!
 
 ## Features
 ### `DragLineLayer`
@@ -41,13 +41,13 @@ Previously, `renderTo()` only worked with strings identifying DOM Elements, or d
 
 Try it here: http://jsfiddle.net/82wugm84/
 
-### Basic support for `Plots.Wheel`
+### New Plot: `Plots.Wheel`!
 
-**NOTE**: `Plots.Wheel` is an incremental feature, and is not complete.  We have several improvements planned, and our progress can be followed here: [#2612](https://github.com/palantir/plottable/issues/2612)
+**NOTE**: `Plots.Wheel` is an in-progress feature, and is not yet complete.  We have several improvements planned, and our progress can be tracked here: [#2612](https://github.com/palantir/plottable/issues/2612)
 
 
-`Plots.Wheel` is the equivalent to `Plots.Rectangle` in r-t space instead of x-y space.
-* The `r` direction on `Plots.Wheel` moves outward from the center of the wheel.
+`Plots.Wheel` utilizes polar coordinates, and uses the accessors `.r()` and `.t()`.
+* The `r` direction on `Plots.Wheel` moves outward from the center of the wheel along the radius.
 * The `t` direction is measured in degrees if no scale is provided. It increases clockwise around `Plots.Wheel`, starting from vertical.
 
 `Plots.Wheel` has four property methods: `t()`, `t2()`, `r()`, and `r2()`, which are used to define the bounds of the arcs:
@@ -87,7 +87,7 @@ r2(): AccessorScaleBinding<R, number>;
  */
 r2(r2: number | Accessor<number> | R | Accessor<R>): Plots.Wheel<R, T>;
 ```
-`t()` and `t2()` share a `Scale`, and `r()` and `r2()` share a `Scale`. Currently, only `QuantitativeScale`s are supported for these properties.
+`t()` and `t2()` share a `Scale`, and `r()` and `r2()` share a `Scale`. Currently, only `QuantitativeScale`s are supported for these properties. We intend to add additional scales in the near future.
 
 ![screen shot 2015-08-28 at 3 08 44 pm](https://cloud.githubusercontent.com/assets/7527733/9558108/b8943cc4-4d96-11e5-9dd8-dab770de8485.png)
 
