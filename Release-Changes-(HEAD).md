@@ -3,6 +3,7 @@ This release includes `DragLineLayer`s, which are similar to  `GuideLineLayer`s 
 ## Features
 ### `DragLineLayer`
 ![draglinelayer](https://cloud.githubusercontent.com/assets/1440449/9557822/e2a0f2a8-4d93-11e5-8649-354ed31a82df.gif)
+
 This subclass of `GuideLineLayer` has a built-in `Drag` `Interaction` that allows it to be repositioned by dragging. It has the following additional API points:
 
 ```Typescript
@@ -88,7 +89,9 @@ r2(r2: number | Accessor<number> | R | Accessor<R>): Plots.Wheel<R, T>;
 ```
 `t()` and `t2()` share a `Scale`, and `r()` and `r2()` share a `Scale`. Currently, only `QuantitativeScale`s are supported for these properties.
 
-Try it out: http://jsfiddle.net/ztsai/q791crmc/
+![](https://cloud.githubusercontent.com/assets/1817638/9558002/8b205314-4d95-11e5-9ba6-cd081467d960.png)
+
+Try it here: http://jsfiddle.net/ztsai/dvaev9b0/
 
 
 ## Bugfixes
