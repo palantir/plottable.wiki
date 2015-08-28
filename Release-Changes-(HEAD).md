@@ -42,25 +42,53 @@ Try it here: http://jsfiddle.net/82wugm84/
 
 ### Basic support for Plots.Wheel
 
-`Plots.Wheel` is an incremental feature, and is not complete.  We have several improvements planned, and our progress can be followed here: [#2612](https://github.com/palantir/plottable/issues/2612)
-
-`Plots.Wheel` will look similar to a nested `Plots.Pie`.  However, it will behave more like `Plots.Rectangle`. `Plots.Wheel` uses two scales, and areas can be colored based on some attribute. 
-
-The `r` direction on a `Plots.Wheel` moves outward from the center of the wheel.
-The `t` direction wraps around the `Plots.Wheel`, starting at vertical and moving clockwise.
+**NOTE**: `Plots.Wheel` is an incremental feature, and is not complete.  We have several improvements planned, and our progress can be followed here: [#2612](https://github.com/palantir/plottable/issues/2612)
 
 
-A sector is defined by `t`, `t2`, `r`, and `r2`:
+`Plots.Wheel` is the equivalent to `Plots.Rectangle` in r-t space instead of x-y space.
+* The `r` direction on `Plots.Wheel` moves outward from the center of the wheel.
+* The `t` direction is measured in degrees and increases clockwise around `Plots.Wheel`; 0 degrees is straight up.
+
+`Plots.Wheel` has four property methods: `t()`, `t2()`, `r()`, and `r2()`, which are used to define the bounds of the arcs:
+
 ```Typescript
-t<T>(t?: number | Accessor<number> | T | Accessor<T>, scale?: QuantitativeScale<T>)
-t2<T>(t2?: number | Accessor<number> | T | Accessor<T>)
-r<R>(r?: number | Accessor<number> | R | Accessor<R>, scale?: QuantitativeScale<R>)
-r2<R>(r2?: number | Accessor<number> | R | Accessor<R>)
+/**
+ * Sets t to a constant number or the result of an Accessor<number> in degrees.
+ */
+t(t: number | Accessor<number>): Plots.Wheel<R, T>;
+/**
+ * Sets t to a scaled constant value or scaled result of an Accessor in degrees.
+ * The supplied Scale will also be used for t2().
+ */
+t(t: T | Accessor<T>, scale: QuantitativeScale<T>): Plots.Wheel<R, T>;
+/**
+ * Sets t2 to a constant number or the result of an Accessor<number> in degrees.
+ * If a Scale has been set for t, it will also be used to scale t2.
+ */
+t2(t2: number | Accessor<number> | T | Accessor<T>): Plots.Wheel<R, T>;
+
+/**
+ * Sets r to a constant number or the result of an Accessor<number>.
+ */
+r(r: number | Accessor<number>): Plots.Wheel<R, T>;
+/**
+ * Sets r to a scaled constant value or scaled result of an Accessor.
+ * The supplied Scale will also be used for r2().
+ */
+r(r: R | Accessor<R>, scale: QuantitativeScale<R>): Plots.Wheel<R, T>;
+/**
+ * Gets the AccessorScaleBinding for r2.
+ */
+r2(): AccessorScaleBinding<R, number>;
+/**
+ * Sets r2 to a constant number or the result of an Accessor<number>.
+ * If a Scale has been set for r, it will also be used to scale r2.
+ */
+r2(r2: number | Accessor<number> | R | Accessor<R>): Plots.Wheel<R, T>;
 ```
+`t()` and `t2()` share a `Scale`, and `r()` and `r2()` share a `Scale`. Currently, only `QuantitativeScale`s are supported for these properties.
 
-Please note that currently we only support Scales.QuantitativeScale as Scale for `t` and `r`.
-
-Try it here: http://jsfiddle.net/ztsai/q791crmc/
+Try it out: http://jsfiddle.net/ztsai/q791crmc/
 
 
 ## Bugfixes
