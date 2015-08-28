@@ -40,11 +40,11 @@ Try it here: http://jsfiddle.net/82wugm84/ (I don't know if we need this but I'm
 ### Basic support for Plots.Wheel
 
 A sector is defined by `t`, `t2`, `r`, and `r2`:
-Currently, we only support Scales.QuantitativeScale for `t` and `r`.
-
 ```t<T>(startAngle?: number | Accessor<number> | T | Accessor<T>, scale?: QuantitativeScale<T>)```
 ```t2<T>(endAngle?: number | Accessor<number> | T | Accessor<T>)```
 ```r<R>(innerRadius?: number | Accessor<number> | R | Accessor<R>, scale?: QuantitativeScale<R>)```
 ```r2<R>(outerRadius?: number | Accessor<number> | R | Accessor<R>)```
+
+Please note that currently we only support Scales.QuantitativeScale for `t` and `r`.
 
 ## Bugfixes
