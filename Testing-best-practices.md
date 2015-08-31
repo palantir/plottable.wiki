@@ -10,12 +10,20 @@ it("value()", () => { ... }); // doesn't explain what's being tested
 it("can get and set value()", () => { ... }); // good: reads like a sentence, explains what the test does
 ```
 
-#### Assert error throwing should include the error message.
+### Assert error throwing should include the error message.
 ```typescript
 (<any> assert).throws(() => c.foo(), Error, "", "The reason"); // bad
 (<any> assert).throws(() => c.foo(), Error, "Error message", "The reason"); // good
 ```
 The reason for that is that if we are expecting an error, but we are getting a different error, we should catch that as unexpected behavior. The reason against this change was code fragility (if we change the error message we don't want to duplicate the code, but we already do that for any of the behavior change in code that reflects into tests)
+
+### Assert messages in loops should include the index
+```Typescript
+for (let i = 0; i < n; i++) {
+  assert.strictEqual(array[i], expected, `object ${i} has expected property`); // template string
+}
+```
+Doing so makes it easier to debug where in the loop things went wrong. This should also be used in `forEach()` loops.
 
 ### Use `assert.operator` for greater-than or less-than checks
 ```Typescript
