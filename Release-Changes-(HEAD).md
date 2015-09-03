@@ -71,3 +71,6 @@ annotationTierCount(): number;
  */
 annotationTierCount(annotationTierCount: number): Axis<D>;
 ```
+
+## Bug Fixes
+* Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed.
