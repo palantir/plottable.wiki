@@ -87,7 +87,6 @@ public expands(): boolean;
 public expands(expands: boolean): InterpolatedColorLegend;
 ```
 
-![screen shot 2015-09-03 at 4 29 26 pm](https://cloud.githubusercontent.com/assets/1817638/9673425/fffbe424-5258-11e5-9f1e-6b7c5fa07c0e.png) v.s.
 ![screen shot 2015-09-03 at 4 29 17 pm](https://cloud.githubusercontent.com/assets/1817638/9673431/01b6b51e-5259-11e5-96da-c576ff7b7b6a.png)
 
 try it here: http://jsfiddle.net/ztsai/wgx8o4ua/
