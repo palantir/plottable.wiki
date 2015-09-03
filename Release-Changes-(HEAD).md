@@ -72,5 +72,22 @@ annotationTierCount(): number;
 annotationTierCount(annotationTierCount: number): Axis<D>;
 ```
 
+### Enable `InterpolatedColorLegend` to span the entire space in its long direction
+```typescript
+/**
+ * Gets whether the InterpolatedColorLegend expands to occupy all offered space in the long direction
+ */
+public expands(): boolean;
+/**
+ * Sets whether the InterpolatedColorLegend expands to occupy all offered space in the long direction
+ *
+ * @param {expands} boolean
+ * @returns {InterpolatedColorLegend} The calling InterpolatedColorLegend.
+ */
+public expands(expands: boolean): InterpolatedColorLegend;
+```
+
+try it here: http://jsfiddle.net/ztsai/wgx8o4ua/
+
 ## Bug Fixes
 * Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed. [#2670](https://github.com/palantir/plottable/issues/2670)
