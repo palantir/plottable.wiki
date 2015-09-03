@@ -21,6 +21,22 @@ Try it out: https://jsfiddle.net/86trca4u/29/
 API Additions:
 ```typescript
 /**
+ * The css class applied to each annotation line, which extends from the axis to the rect.
+ */
+static ANNOTATION_LINE_CLASS: string;
+/**
+ * The css class applied to each annotation rect, which surrounds the annotation label.
+ */
+static ANNOTATION_RECT_CLASS: string;
+/**
+ * The css class applied to each annotation circle, which denotes which tick is being annotated.
+ */
+static ANNOTATION_CIRCLE_CLASS: string;
+/**
+ * The css class applied to each annotation label, which shows the formatted annotation text.
+ */
+static ANNOTATION_LABEL_CLASS: string;
+/**
  * Gets the annotated ticks
  */
 annotatedTicks(): D[];
