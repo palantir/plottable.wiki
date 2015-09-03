@@ -18,6 +18,7 @@ The annotations can be styled through css.  To style the annotation circles, you
 
 Try it out: https://jsfiddle.net/86trca4u/29/
 
+API Additions:
 ```typescript
 /**
  * Gets the annotated ticks
