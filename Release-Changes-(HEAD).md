@@ -73,4 +73,4 @@ annotationTierCount(annotationTierCount: number): Axis<D>;
 ```
 
 ## Bug Fixes
-* Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed.
+* Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed. [#2670](https://github.com/palantir/plottable/issues/2670)
