@@ -18,6 +18,10 @@ The annotations can be styled through css.  To style the annotation circles, you
 
 Try it out: https://jsfiddle.net/86trca4u/29/
 
+Note that due to the visual nature of annotations, they can be used to back visualizations with DragBoxes.
+
+Here is an example: https://jsfiddle.net/pmzwesvc/1/
+
 API Additions:
 ```typescript
 /**
