@@ -93,6 +93,7 @@ try it here: http://jsfiddle.net/ztsai/wgx8o4ua/
 
 ### Configuration option for `<title>` elements
 Plottable `Legend`s normally show a tooltip when hovering over the text in an entry. This can be helpful if the text would be cut off:
+
 <img width="298" alt="legend tooltip truncated" src="https://cloud.githubusercontent.com/assets/1440449/9647097/749756cc-518e-11e5-8e1e-609f83b23b44.png">
 
 These titles can be disabled by setting the following configuration option to `false`:
