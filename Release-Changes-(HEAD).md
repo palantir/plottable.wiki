@@ -76,7 +76,7 @@ Try it out: http://jsfiddle.net/ztsai/wgx8o4ua/
 
 
 ### Configuration option for `<title>` elements
-Plottable `Legend`s normally display a tooltip (the `<title>` element) when the mouse is hovered over the entry text. This can be helpful if the text would otherwise be cut off:
+Plottable `Legend`s normally display a tooltip (the `<title>` element) when the mouse hovers over the entry text. This can be helpful if the text would otherwise be cut off:
 
 <img width="298" alt="legend tooltip truncated" src="https://cloud.githubusercontent.com/assets/1440449/9647097/749756cc-518e-11e5-8e1e-609f83b23b44.png">
 
