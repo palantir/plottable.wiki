@@ -1,6 +1,6 @@
-This week, Plottable is releasing Axis Annotations: special labels on `Axes` that call out interesting or important values.  `InterpolatedColorLegend`s can now expand lengthwise to occupy available space. There is also a new configuration point for removing `<title>` elements from the DOM.
+This week, Plottable is releasing Axis Annotations: special labels on `Axes` that call out interesting or important values.  Additionally, `InterpolatedColorLegend`s can now expand lengthwise to occupy available space. There is also a new configuration point for removing `<title>` elements from the DOM.
 
-A bug fix for `entityNearest()` for `Plots.Bar` now correctly identifies the nearest entity, even if it is only partially drawn on the SVG.  `Plots.Rectangle` and `Plots.Bar` now render the same color blue as all other Plottable `Plots` by default. 
+A bug fix for `entityNearest()` for `Plots.Bar` now correctly identifies the nearest entity, even for entities partially drawn on the SVG.  `Plots.Rectangle` and `Plots.Bar` now render the same color blue as all other Plottable `Plots` by default.
 
 ## Features
 ### Axis Annotations
@@ -77,7 +77,7 @@ Plottable `Legend`s normally display a tooltip (the `<title>` element) when the 
 
 <img width="298" alt="legend tooltip truncated" src="https://cloud.githubusercontent.com/assets/1440449/9647097/749756cc-518e-11e5-8e1e-609f83b23b44.png">
 
-These titles can now be disabled by setting the following configuration option to `false`:
+You can now disable these tooltips by setting the following configuration option to `false`:
 ```Typescript
 module Plottable {
   export module Configs {
@@ -88,9 +88,9 @@ module Plottable {
   }
 }
 ```
-**NOTE**: The option has to be set before the `Legend` is rendered.
+**NOTE**: The option must be set before the `Legend` is rendered.
 
 
 ## Bug Fixes
 * Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed. [#2670](https://github.com/palantir/plottable/issues/2670)
-* `Plots.Rectangle` and `Plots.Wheel` used to render black if the fill wasn't explicitly set. Now Both plots render the same default color as all other `Plots`. [#2720](https://github.com/palantir/plottable/pull/2720)
+* `Plots.Rectangle` and `Plots.Wheel` used to render black if the fill wasn't explicitly set. Now both plots render the same default color as all other `Plots`. [#2720](https://github.com/palantir/plottable/pull/2720)
