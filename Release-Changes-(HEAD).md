@@ -96,4 +96,4 @@ module Plottable {
 
 ## Bug Fixes
 * Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed. [#2670](https://github.com/palantir/plottable/issues/2670)
-* `Plots.Rectangle` and `Plots.Wheel` used to render black if the fill wasn't explicitly set. Now both plots render the same default color as all other `Plots`. [#2720](https://github.com/palantir/plottable/pull/2720)
+* `Plots.Rectangle` and `Plots.Wheel` used to render black if the fill was not explicitly set. Now, both plots render blue, the same default color as for all other `Plots`. [#2720](https://github.com/palantir/plottable/pull/2720)
