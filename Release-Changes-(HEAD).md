@@ -1,3 +1,7 @@
+This week, Plottable is releasing Axis Annotations, special labels on `Axes` that can call out interesting or important values.  `InterpolatedColorLegend`s can now expand in the 'long' direction to take up as much space as they're given.  There is also a configuration point for removing <title> elements from the DOM.
+
+A bug fix on `EntityNearest()` for `Plots.Bar` now correctly identifies the nearest entity, even if it is only partially drawn on the SVG.  `Plots.Rectangle` and `Plots.Bar` now render the same color blue as all other Plottable `Plots` by default. 
+
 ## Features
 ### Axis Annotations
 Axis annotations are a visualization on top of an axis that places certain tick values into separate containers. This allows for these ticks to present themselves as a bit more special to the user than other ticks.
@@ -112,3 +116,4 @@ module Plottable {
 
 ## Bug Fixes
 * Previously, `Plots.Bar` entities lying below the baseline and partially out of the SVG were not considered by `entityNearest()`. This has been fixed. [#2670](https://github.com/palantir/plottable/issues/2670)
+* `Plots.Rectangle` and `Plots.Wheel` used to render black if the fill wasn't explicitly set. Now Both plots render the same default color as all other `Plots`. [#2720](https://github.com/palantir/plottable/pull/2720)
