@@ -20,7 +20,7 @@ New API points:
  */
 annotatedTicks(): D[];
 /**
- * Sets the annotated ticks.
+ * Sets the annotated ticks
  */
 annotatedTicks(annotatedTicks: D[]): Axis<D>;
 /**
@@ -28,7 +28,7 @@ annotatedTicks(annotatedTicks: D[]): Axis<D>;
  */
 annotationFormatter(): Formatter;
 /**
- * Sets the formatter for the annotations.
+ * Sets the formatter for the annotations
  */
 annotationFormatter(annotationFormatter: Formatter): Axis<D>;
 /**
@@ -36,15 +36,15 @@ annotationFormatter(annotationFormatter: Formatter): Axis<D>;
  */
 annotationsEnabled(): boolean;
 /**
- * Sets if annotations are enabled.
+ * Sets if annotations are enabled
  */
 annotationsEnabled(annotationsEnabled: boolean): Axis<D>;
 /**
- * Gets the count of annotation tiers to render.
+ * Gets the count of annotation tiers to render
  */
 annotationTierCount(): number;
 /**
- * Sets the count of annotation tiers to render.
+ * Sets the count of annotation tiers to render
  */
 annotationTierCount(annotationTierCount: number): Axis<D>;
 ```
@@ -61,11 +61,13 @@ Another example, combining axis annotations with `DragBoxLayer`: https://jsfiddl
 New API points:
 ```typescript
 /**
- * Gets whether the InterpolatedColorLegend expands to occupy all offered space in the long direction
+ * Gets whether the InterpolatedColorLegend expands to occupy all offered space 
+ * in the long direction
  */
 public expands(): boolean;
 /**
- * Sets whether the InterpolatedColorLegend expands to occupy all offered space in the long direction.
+ * Sets whether the InterpolatedColorLegend expands to occupy all offered space
+ * in the long direction
  */
 public expands(expands: boolean): InterpolatedColorLegend;
 ```
@@ -83,7 +85,7 @@ You can now disable these tooltips by setting the following configuration option
 module Plottable {
   export module Configs {
     /**
-     * Specifies if Plottable should add <title> elements to text.
+     * Specifies whether Plottable should add <title> elements to text
      */
      var ADD_TITLE_ELEMENTS: boolean;
   }
