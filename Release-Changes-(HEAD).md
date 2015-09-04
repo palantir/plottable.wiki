@@ -1,6 +1,6 @@
-This week, Plottable is releasing Axis Annotations, special labels on `Axes` that can call out interesting or important values.  `InterpolatedColorLegend`s can now expand in the 'long' direction to take up as much space as they're given.  There is also a configuration point for removing `<title>` elements from the DOM.
+This week, Plottable is releasing Axis Annotations: special labels on `Axes` that call out interesting or important values.  `InterpolatedColorLegend`s can now expand lengthwise to occupy available space. There is also a new configuration point for removing `<title>` elements from the DOM.
 
-A bug fix on `entityNearest()` for `Plots.Bar` now correctly identifies the nearest entity, even if it is only partially drawn on the SVG.  `Plots.Rectangle` and `Plots.Bar` now render the same color blue as all other Plottable `Plots` by default. 
+A bug fix for `entityNearest()` for `Plots.Bar` now correctly identifies the nearest entity, even if it is only partially drawn on the SVG.  `Plots.Rectangle` and `Plots.Bar` now render the same color blue as all other Plottable `Plots` by default. 
 
 ## Features
 ### Axis Annotations
