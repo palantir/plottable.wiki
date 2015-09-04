@@ -8,7 +8,7 @@ Axis annotations are a visualization on top of an axis that places special tick 
 
 ![screen shot 2015-08-18 at 5 13 37 pm](https://cloud.githubusercontent.com/assets/1448299/9346051/8388ff32-45cc-11e5-840f-e66f1dbead53.png)
 
-The annotations can be styled using CSS using the following selectors:
+The annotations can be styled with CSS using the following selectors:
  - `.plottable .axis .annotation-circle`
  - `.plottable .axis .annotation-line`
  - `.plottable .axis .annotation-rect`
@@ -55,6 +55,7 @@ Another example, combining axis annotations with `DragBoxLayer`: https://jsfiddl
 
 ### Expanding `InterpolatedColorLegend`
 `InterpolatedColorLegend` can now expand lengthwise to occupy all available space using `expands(true)`.
+
 ![screen shot 2015-09-03 at 4 29 17 pm](https://cloud.githubusercontent.com/assets/1817638/9673431/01b6b51e-5259-11e5-96da-c576ff7b7b6a.png)
 
 New API points:
