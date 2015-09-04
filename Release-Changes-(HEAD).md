@@ -4,7 +4,7 @@ A bug fix on `entityNearest()` for `Plots.Bar` now correctly identifies the near
 
 ## Features
 ### Axis Annotations
-Axis annotations are a visualization on top of an axis that places certain tick values into separate containers. This allows for these ticks to present themselves as a bit more special to the user than other ticks.
+Axis annotations are a visualization on top of an axis that places special tick values into separate containers. This helps the user determine which values are interesting and deserve more attention.
 
 ![screen shot 2015-08-18 at 5 13 37 pm](https://cloud.githubusercontent.com/assets/1448299/9346051/8388ff32-45cc-11e5-840f-e66f1dbead53.png)
 
@@ -77,7 +77,7 @@ Plottable `Legend`s normally show a tooltip when hovering over the text in an en
 
 <img width="298" alt="legend tooltip truncated" src="https://cloud.githubusercontent.com/assets/1440449/9647097/749756cc-518e-11e5-8e1e-609f83b23b44.png">
 
-These titles can be disabled by setting the following configuration option to `false`:
+These titles can now be disabled by setting the following configuration option to `false`:
 ```Typescript
 module Plottable {
   export module Configs {
