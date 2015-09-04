@@ -54,7 +54,7 @@ Another example, combining axis annotations with `DragBoxLayer`: https://jsfiddl
 
 
 ### Expanding `InterpolatedColorLegend`
-`InterpolatedColorLegend` can now expand to occupy all space in its "long" direction, using `expands(true)`.
+`InterpolatedColorLegend` can now expand lengthwise to occupy all available space using `expands(true)`.
 ![screen shot 2015-09-03 at 4 29 17 pm](https://cloud.githubusercontent.com/assets/1817638/9673431/01b6b51e-5259-11e5-96da-c576ff7b7b6a.png)
 
 New API points:
@@ -73,7 +73,7 @@ Try it out: http://jsfiddle.net/ztsai/wgx8o4ua/
 
 
 ### Configuration option for `<title>` elements
-Plottable `Legend`s normally show a tooltip when hovering over the text in an entry. This can be helpful if the text would be cut off:
+Plottable `Legend`s normally display a tooltip (the `<title>` element) when the mouse is hovered over the entry text. This can be helpful if the text would otherwise be cut off:
 
 <img width="298" alt="legend tooltip truncated" src="https://cloud.githubusercontent.com/assets/1440449/9647097/749756cc-518e-11e5-8e1e-609f83b23b44.png">
 
