@@ -6,11 +6,11 @@ Axis annotations are a visualization on top of an axis that places certain tick 
 
 The annotations can be styled through css.  To style the annotation circles, you can use the selector `.plottable .axis .annotation-circle`.  To style the annotation lines, you can use the selector `.plottable .axis .annotation-line`.  To style the annotation rectangles, you can use the selector `.plottable .axis .annotation-rect`.
 
-Try it out: https://jsfiddle.net/86trca4u/29/
+Try it out: https://jsfiddle.net/bluong63/0y30f2q3/2/
 
 Note that due to the visual nature of annotations, they can be used to back visualizations with DragBoxes.
 
-Here is an example: https://jsfiddle.net/pmzwesvc/1/
+Here is an example: https://jsfiddle.net/bluong63/nup2ya6w/1/
 
 API Additions:
 ```typescript
