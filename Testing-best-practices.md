@@ -2,8 +2,12 @@
 
 *Add more best practices here!*
 
-### Making tests more readable
+### Always factor out constants
+Constants that are used in tests, such as element sizes or CSS class names or other `string`s or `number`s, should always be factored out into variables. This practice prevents cases where typos cause tests to pass when they shouldn't:
+![screen shot 2015-09-07 at 11 07 05 pm](https://cloud.githubusercontent.com/assets/1440449/9727597/56710c80-55b5-11e5-96c3-1dc34a34a401.png)
+In the above example, the mistyped class name causes the `select()` call to find nothing, meaning the later `assert()` will always pass.
 
+## Making tests more readable
 ### `it()` descriptions should read like a sentence
 ```Typescript
 it("value()", () => { ... }); // doesn't explain what's being tested
