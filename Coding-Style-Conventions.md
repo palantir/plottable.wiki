@@ -40,3 +40,13 @@ Instead prefer
 ```typescript
 new XYPlot(xscale, yscale, "horizontal")
 ```
+
+## HACKHACK usage
+* HACKHACKs by their nature should be used sparingly.  In cases where they are forced to be used, they should be in the style:
+```typescript
+// HACKHACK: <Issue number or URL> <Brief explanation>
+```
+  * The issue number or URL is important since it tells a future developer that a HACKHACK can be removed if the attached identifier is later marked as solved.
+    * Issue numbers can only be used for Github Plottable issues.
+    * URLs have a neat usage in Visual Studio Code since there is a feature to open links through the IDE.
+  * The brief explanation is important since it tells a future developer why the HACKHACK needs to exist.  It also may tell the developer enough information for them to remove the HACKHACK themselves if they can think up a way.
