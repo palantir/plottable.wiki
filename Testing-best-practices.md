@@ -74,6 +74,9 @@ edges.each(function() { // otherwise asserts here do not get called
 ### Pixel comparison / Float calculation checks
 Use `assert.closeTo` in scenarios where we are checking pixels against data values and in float arithmetic.
 
+### Measure the size of `background()` instead of the `<svg>`
+PhantomJS doesn't measure elements in the same way as real browsers: it considers the size of `<svg>`s based on their content rather than the `<svg>`'s actual width and height. Append a `<rect>` and measure that, or measure `component.background()` instead. 
+
 #### Do not have `svg.remove()` inside an `afterEach()` block
 That is because if something goes wrong with the test, we want to have the visual.
 
