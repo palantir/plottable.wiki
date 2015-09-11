@@ -1,4 +1,7 @@
-## Features
+This week the Plottable Team focused on testing audits, to ensure high quality releases going forward. We also released a few bug fixes.
+
+Cursors indicating possible drag and resizing actions will now show up for all layered `dragBoxLayers` and `dragLineLayers`.  The domain chosen for horizontal `Plots.Bar` by autodomain will now include all bars.  Horizontal `Plots.Bar` labels are now hidden when they would be cut off by the edge of `Plots`.
+
 
 ## Bug Fixes
 * Previously on horizontal `Plots.Bar`, the labels would sometimes be hidden when there was enough space to show them, or show when partially cut off. This has been fixed ([#2736](https://github.com/palantir/plottable/pull/2736)).
