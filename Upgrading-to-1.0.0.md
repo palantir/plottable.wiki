@@ -239,11 +239,11 @@ The label-drawing functionality has been moved to `Plots.Bar`. Consequently:
 ### `XYPlot`
 The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdjustYScaleOverVisiblePoints()` have been combined into a single method, `autorangeMode()`.  The autorange functionality is now set as follows:
 
-    ```Typescript
-    xyPlot.autorangeMode("x"); // to adjust the x scale based on the y domain
-    xyPlot.autorangeMode("y"); // to adjust the y scale based on the x domain
-    xyPlot.autorangeMode("none"); // to disable autorange functionality.
-    ```
+  ```Typescript
+  xyPlot.autorangeMode("x"); // to adjust the x scale based on the y domain
+  xyPlot.autorangeMode("y"); // to adjust the y scale based on the x domain
+  xyPlot.autorangeMode("none"); // to disable autorange functionality.
+  ```
 
 ### `StackedPlot`
 `StackedPlot` was transformed into a set of `static` utilities called `Plottable.Utils.Stacking`.
@@ -251,10 +251,10 @@ The methods `automaticallyAdjustXScaleOverVisiblePoints()` and `automaticallyAdj
 ### `Plots.Bar`
 * The orientation is now set in the constructor as follows:
 
-    ```Typescript
-    new Plots.Bar(Plots.Bar.ORIENTATION_VERTICAL);
-    new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
-    ```
+  ```Typescript
+  new Plots.Bar(Plots.Bar.ORIENTATION_VERTICAL);
+  new Plots.Bar(Plots.Bar.ORIENTATION_HORIZONTAL);
+  ```
 * The orientation can now be retrieved with `orientation()`.
 * The `barAlignment()` endpoint has been removed. The original goal for that API point was to allow for histogram-like visualizations, but having a proper `Histogram` class would be a better way of supporting that goal.
 * `barLabelFormatter()` -> `labelFormatter()`
@@ -294,18 +294,18 @@ and
 ### `Scale`s
 `Scale`s now work with `IncludedValuesProvider`s. An `IncludedValuesProvider` is a function that returns an array of domain values:
 
-    ```Typescript
-    interface IncludedValuesProvider<D> {
-      (scale: Scale<D, any>): D[];
-    }
-    ```
+  ```Typescript
+  interface IncludedValuesProvider<D> {
+    (scale: Scale<D, any>): D[];
+  }
+  ```
 The returned values will be included in the domain of the `Scale` when it `autoDomain()`s.
 `IncludedValuesProvider`s are added and removed from a `Scale` with the following methods on `Scale`:
 
-    ```Typescript
-    addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
-    removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
-    ```
+  ```Typescript
+  addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+  removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+  ```
 * `copy()` removed. If this method is important to your use-case, please contact us or file an issue and we'll help you out.
 
 #### QuantitativeScale
