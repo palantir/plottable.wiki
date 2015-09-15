@@ -348,6 +348,7 @@ A `PaddingExceptionsProvider` is a function that returns an array of domain valu
     constructor(scaleType?: string);
     ```
 To set the color range, call `range()` after construction.
+
 ### `Table`
 * `addComponent(row, col, component)` -> `add(component, row, col)`
 * `_removeComponent(component)` -> `remove(component)`
@@ -399,36 +400,37 @@ A number of renames for clarity:
 ### `Utils`
 `Plottable.Utils.Methods` has been split into multiple modules. As a result, the module hierarchy (and sometimes the name of the method itself) have been changed changed:
 
-    ```
-    Utils.Methods.inRange()           -> Utils.Math.inRange();
-    Utils.Methods.clamp()             -> Utils.Math.clamp();
-    Utils.Methods.max()               -> Utils.Math.max();
-    Utils.Methods.min()               -> Utils.Math.min();
-    Utils.Methods.isNaN()             -> Utils.Math.isNaN();
-    Utils.Methods.isValidNumber()     -> Utils.Math.isValidNumber();
-    Utils.Methods.range()             -> Utils.Math.range();
-    Utils.Methods.distanceSquared()   -> Utils.Math.distanceSquared();
+  ```
+  Utils.Methods.inRange()           -> Utils.Math.inRange();
+  Utils.Methods.clamp()             -> Utils.Math.clamp();
+  Utils.Methods.max()               -> Utils.Math.max();
+  Utils.Methods.min()               -> Utils.Math.min();
+  Utils.Methods.isNaN()             -> Utils.Math.isNaN();
+  Utils.Methods.isValidNumber()     -> Utils.Math.isValidNumber();
+  Utils.Methods.range()             -> Utils.Math.range();
+  Utils.Methods.distanceSquared()   -> Utils.Math.distanceSquared();
 
-    Utils.Methods.addArrays()         -> Utils.Array.add();
-    Utils.Methods.uniq()              -> Utils.Array.uniq();
-    Utils.Methods.createFilledArray() -> Utils.Array.createFilledArray();
-    Utils.Methods.flatten()           -> Utils.Array.flatten();
-    Utils.Methods.arrayEq()           -> DELETED
+  Utils.Methods.addArrays()         -> Utils.Array.add();
+  Utils.Methods.uniq()              -> Utils.Array.uniq();
+  Utils.Methods.createFilledArray() -> Utils.Array.createFilledArray();
+  Utils.Methods.flatten()           -> Utils.Array.flatten();
+  Utils.Methods.arrayEq()           -> DELETED
 
-    Utils.Methods.copyMap()           -> DELETED
-    Utils.Methods.populateMap()       -> DELETED
+  Utils.Methods.copyMap()           -> DELETED
+  Utils.Methods.populateMap()       -> DELETED
 
-    Utils.Methods.warn()              -> Utils.Window.warn();
-    Utils.Methods.setTimeout()        -> Utils.Window.setTimeout();
-    Utils.Methods.objEq()             -> DELETED
-    Utils.Methods.isIE()              -> DELETED
-    Utils.Methods.parseRange()        -> DELETED
+  Utils.Methods.warn()              -> Utils.Window.warn();
+  Utils.Methods.setTimeout()        -> Utils.Window.setTimeout();
+  Utils.Methods.objEq()             -> DELETED
+  Utils.Methods.isIE()              -> DELETED
+  Utils.Methods.parseRange()        -> DELETED
 
-    Utils.Methods.colorTest()         -> Utils.Color.colorTest();
-    Utils.Methods.lightenColor()      -> Utils.Color.lightenColor();
+  Utils.Methods.colorTest()         -> Utils.Color.colorTest();
+  Utils.Methods.lightenColor()      -> Utils.Color.lightenColor();
 
-    Utils.Methods.intersectsBBox()    -> Utils.DOM.intersectsBBox();
-    ```
+  Utils.Methods.intersectsBBox()    -> Utils.DOM.intersectsBBox();
+  ```
+
 #### `Utils.DOM`
 * `getBBox()` -> `elementBBox()`
 * `getElementWidth()` -> `elementWidth()`
@@ -443,17 +445,18 @@ If you were using the removed methods, please contact us.
 ## 10. Rename `Component`-adding methods on `Group` and `Table`
 The semantics of adding `Component`s to `Group`s and `Table`s has been improved. To add a `Component` to a `Group`:
 
-    ```Typescript
-    // previously: group.addComponent(component);
-    group.append(component);
-    ```
+  ```Typescript
+  // previously: group.addComponent(component);
+  group.append(component);
+  ```
 
 To add a `Component` to a `Table`:
 
-    ```Typescript
-    // previously: table.addComponent(rowIndex, columnIndex, component);
-    table.add(component, rowIndex, columnIndex);
-    ```
+  ```Typescript
+  // previously: table.addComponent(rowIndex, columnIndex, component);
+  table.add(component, rowIndex, columnIndex);
+  ```
+
 To convert to the new API:
 - **FIND**: `\.addComponent\((\d+),\s*(\d+),\s*([^)]+)\)`
 + **REPLACE**: `\.add($3, $1, $2)`
@@ -462,35 +465,34 @@ To convert to the new API:
 `above()` and `below()` had some odd behavior -- combining two non-`Group` `Component`s would create a `Group` out of nowhere, but if the caller or target was a `Group` the non-`Group` `Component` would be added to the existing `Group`. If both caller and target were `Group`s one would be appended to the other, but it wasn't clear which way that would be.
 Consequently, we have removed these API points. A `Group` must be explicitly created to group multiple `Component`s:
 
-    ```Typescript
-    // previously: component1.above(component2);
-    var group = new Plottable.Components.Group([component2, component1]); 
-    ```
+  ```Typescript
+  // previously: component1.above(component2);
+  var group = new Plottable.Components.Group([component2, component1]); 
+  ```
 
-    ```Typescript
-    // previously: component1.below(component2);
-    var group = new Plottable.Components.Group([component1, component2]); 
-    ```
+  ```Typescript
+  // previously: component1.below(component2);
+  var group = new Plottable.Components.Group([component1, component2]); 
+  ```
 
-    ```Typescript
-    // previously: group.below(component);
-    group.append(component);
-    ```
+  ```Typescript
+  // previously: group.below(component);
+  group.append(component);
+  ```
 
 ## 12. No automagic `Group`s in `Table`s.
 Continuing with the theme of not creating `Group`s automatically, adding a `Component` to an occupied cell in a `Table` will now throw an error. To put multiple `Component`s in the same cell of a `Table`, add the `Component`s to a `Group`, then place the `Group` in that cell.
 
 ## 13. Remove callbacks using direct reference
 Previously, a callback was removed like this:
-
-    ```Typescript
-    clickInteraction.onClick(null);
-    ```
+  ```Typescript
+  clickInteraction.onClick(null);
+  ```
 Now, to remove a callback:
 
-    ```Typescript
-    clickInteraction.offClick(callback); // === operator is used to decide which callback to remove
-    ```
+  ```Typescript
+  clickInteraction.offClick(callback); // === operator is used to decide which callback to remove
+  ```
 where `callback` is the callback that was originally passed in to the registration call (`onClick()` in this case).
 
 # Detailed Explanations
@@ -503,10 +505,11 @@ We have decided to remedy this by splitting the functionality of `project()` int
 ### `attr()`
 `attr()` previously existed as an alias for `project()`. Now, it directly sets DOM attributes to the results of an `Accessor` and a `Scale`:
 
-    ```Typescript
-    attr(attr: string, attrValue: number | string | Accessor<number> | Accessor<string>): Plot;
-    attr<A>(attr: string, attrValue: A | Accessor<A>, scale: Scale<A, number | string>): Plot;
-    ```
+  ```Typescript
+  attr(attr: string, attrValue: number | string | Accessor<number> | Accessor<string>): Plot;
+  attr<A>(attr: string, attrValue: A | Accessor<A>, scale: Scale<A, number | string>): Plot;
+  ```
+
 Example invocations:
 * `plot.attr("stroke-width", 2);`
 * `plot.attr("fill", "pink");`
@@ -517,25 +520,26 @@ The `Scale` *must be passed as the third argument* for it to `autoDomain()` over
 
 `attr()` can also be invoked at as a getter that returns the `AccessorScaleBinding` for a particular attribute:
 
-    ```Typescript
-    interface AccessorScaleBinding {
-      accessor: Accessor;
-      scale?: Scale;
-    }
-    ```
+  ```Typescript
+  interface AccessorScaleBinding {
+    accessor: Accessor;
+    scale?: Scale;
+  }
+  ```
 
 ### Property Setters
 Property setters are methods for setting `Plot` properties that are not actual DOM attributes. These have a similar signature to `attr()`, taking in an `Accessor` and a `Scale`. For example:
 
-    ```Typescript
-    x(x: number | Accessor<number>): XYPlot<X, Y>;
-    x(x: X | Accessor<X>, xScale: Scale<X, number>): XYPlot<X, Y>;
-    ```
+  ```Typescript
+  x(x: number | Accessor<number>): XYPlot<X, Y>;
+  x(x: X | Accessor<X>, xScale: Scale<X, number>): XYPlot<X, Y>;
+  ```
+
 `x()` is used to set the "x" property on an `XYPlot`: the previous invocation would have been something like `project("x", function(d) { return d.x; }, xScale)`. Now, instead:
 
-    ```Typescript
-    plot.x(function(d) { return d.x; }, xScale);
-    ```
+  ```Typescript
+  plot.x(function(d) { return d.x; }, xScale);
+  ```
 
 Invoking a property setter with no arguments will return an `AccessorScaleBinding` for that property.
 
@@ -549,49 +553,49 @@ Here is the list of property setters:
 ## Working with `Dataset`s
 Since keys are no longer used to register `Dataset`s, operations involving `Dataset`s are now done by using the `Dataset`s directly. For example, to loop over all `Dataset`s in a `Plot`:
 
-    ```Typescript
-    var datasets = plot.datasets(); // Dataset[]
-    datasets.forEach((dataset) => {
-      ...
-    });
-    ```
+  ```Typescript
+  var datasets = plot.datasets(); // Dataset[]
+  datasets.forEach((dataset) => {
+    ...
+  });
+  ```
 
 Reversing the order of `Dataset`s in a `Plot`:
 
-    ```Typescript
-    plot.datasets(plot.datasets().reverse());
-    ```
+  ```Typescript
+  plot.datasets(plot.datasets().reverse());
+  ```
 
 Methods that previously accepted keys associated with `Dataset`s now take an array of `Dataset`s. For example, to get the `Selection`s associated with a particular `Dataset`:
 
-    ```Typescript
-    var selectionsOfInterest = plot.getAllSelections([datasetOfInterest]);
-    ```
+  ```Typescript
+  var selectionsOfInterest = plot.getAllSelections([datasetOfInterest]);
+  ```
 
 Previously `generateProjectors()` was used to get the projectors (scaled `Accessor`s) associated with particular `Dataset` keys. Since the property-setting methods and `attr()` [now function as getters](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#removal-of-project), they can be used to retrieve the `AccessorScaleBinding` instead:
 
-    ```Typescript
-    var yBinding = plot.y();
-    var yAccessor = yBinding.accessor;
-    var yScale = yBinding.scale;
-    plot.datasets().forEach((dataset) => {
-      var yValues = dataset.data().map((datum, index) => yAccessor(datum, index, dataset));
-      var scaledYValues = yValues.map((value) => yScale.scale(value));
-      // do something with the y-values
-      ...
-    });
-    ```
+  ```Typescript
+  var yBinding = plot.y();
+  var yAccessor = yBinding.accessor;
+  var yScale = yBinding.scale;
+  plot.datasets().forEach((dataset) => {
+    var yValues = dataset.data().map((datum, index) => yAccessor(datum, index, dataset));
+    var scaledYValues = yValues.map((value) => yScale.scale(value));
+    // do something with the y-values
+    ...
+  });
+  ```
 
 If a `Scale` was not originally set with `attr()` or the property setter, no `Scale` will be present in the `AccessorScaleBinding`:
 
-    ```Typescript
-    plot.attr("fill", (datum) => datum.color);
-    ...
-    ...
-    var fillBinding = plot.attr("fill");
-    var fillAccessor = fillBinding.accessor;
-    var fillScale = fillBinding.scale; // will be undefined
-    ```
+  ```Typescript
+  plot.attr("fill", (datum) => datum.color);
+  ...
+  ...
+  var fillBinding = plot.attr("fill");
+  var fillAccessor = fillBinding.accessor;
+  var fillScale = fillBinding.scale; // will be undefined
+  ```
 
 ## `Interaction` changes
 Previously, `Component`s used a [transparent hitbox](https://github.com/palantir/plottable/blob/v0.54.0/src/components/abstractComponent.ts#L354) to detect events; `Interaction`s would attach event listeners to the hitbox. However, this mechanism created a problem because the hitboxes of `Component`s higher up in a `Group` would block the hitboxes of `Component`s below them.
@@ -600,28 +604,28 @@ All of Plottable's `Interaction`s have been changed to use a different event-det
 
 The semantics for attaching `Interaction`s has been changed to make it clearer that an `Interaction` can only be attached to one `Component` at a time:
 
-    ```Typescript
-    // previously: component.registerInteraction(interaction);
-    interaction.attachTo(component);
-    ```
+  ```Typescript
+  // previously: component.registerInteraction(interaction);
+  interaction.attachTo(component);
+  ```
 
 `Interaction`s can now also be detached from `Component`s:
 
-    ```Typescript
-    interaction.detachFrom(component);
-    ```
+  ```Typescript
+  interaction.detachFrom(component);
+  ```
 
 ## Replacing `Domainer`s
 `Domainer`s were previously used when `autoDomain()`-ing a `QuantitativeScale`. However, this functionality more properly belongs on the `QuantitativeScale` itself, so it has been moved there:
 
-    ```Typescript
-    padProportion(): number;
-    padProportion(padProportion: number): QuantitativeScale<D>;
-    addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
-    removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
-    addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
-    removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
-    ```
+  ```Typescript
+  padProportion(): number;
+  padProportion(padProportion: number): QuantitativeScale<D>;
+  addPaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+  removePaddingExceptionsProvider(provider: Scales.PaddingExceptionsProvider<D>): QuantitativeScale<D>;
+  addIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+  removeIncludedValuesProvider(provider: Scales.IncludedValuesProvider<D>): Scale<D, R>;
+  ```
 See [here](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#scales) and [here](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0#quantitativescale) for details on how to use those methods.
 
 ### `domainMin()` and `domainMax()`
@@ -642,11 +646,11 @@ Example fiddle: http://jsfiddle.net/fv2a2jej/
 # Bugfixes
 If you were previously using a `Scales.Color` inside an `Accessor`:
 
-    ```Typescript
-    plot.project("fill", function(d) { return colorScale.scale(d.type); });
-    ```
+  ```Typescript
+  plot.project("fill", function(d) { return colorScale.scale(d.type); });
+  ```
 The `Scale`'s domain would have expanded to cover all the data, which was an error. `Scale`s must be passed as the third argument to `attr()` (or the second argument to the property setters) for the `Scale` to `autoDomain()` over all the data. Instead, do this:
 
-    ```Typescript
-    plot.attr("fill", function(d) { return d.type; }, colorScale);
-    ```
+  ```Typescript
+  plot.attr("fill", function(d) { return d.type; }, colorScale);
+  ```
