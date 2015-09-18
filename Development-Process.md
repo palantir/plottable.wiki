@@ -12,3 +12,7 @@
 1. Pull latest **develop**.
 2. Create a *feature branch* off of **develop**.
 3. Follow steps **2 through 8** above, but cutting off and merging into your **feature branch** instead of **develop. Tag any pull requests with the [Side Branch] tag.
+
+# Notes on Node and NPM
+**2015-09-18**
+We're still looking into this issue, but our setup doesn't appear to work correctly with newer versions of Node. Use `v0.12.7` until we can get to the bottom of this.
