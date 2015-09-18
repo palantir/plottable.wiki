@@ -19,4 +19,5 @@ yExtent(yExtent: (number | { valueOf(): number; })[]): SelectionBoxLayer;
 Try it out: http://jsfiddle.net/bluong63/ewga1des/
 
 ## Bug Fixes
-* Detach DragInteraction from DragBoxLayer on destroy() and detach() ([#2553](https://github.com/palantir/plottable/issues/2553))
+* `DragBoxLayer` properly disconnects from its `Drag` `Interaction` when `destroy()`ed ([#2553](https://github.com/palantir/plottable/issues/2553)).
+* `Component`s with `clipPath`s update their reference when re-rendering after the URL changes ([#2733](https://github.com/palantir/plottable/issues/2733)).
