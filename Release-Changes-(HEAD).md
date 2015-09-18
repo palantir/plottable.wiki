@@ -1,5 +1,5 @@
 ## Features
-* Extent setters on `SelectionBoxLayer`
+### Extent setters on `SelectionBoxLayer`
 Before, the edges of a `SelectionBoxLayer` in data space can only be gotten through the appropriate getters.  However, it would be convenient if the edges of the `SelectionBoxLayer` can be set through the same means.  Thus, appropriate setters have been added to `SelectionBoxLayer`.
 
 Note that `SelectionBoxLayer` now has an idea of modes.  If a user were to set the scale or extent last, then the box will be assumed to work in data space, whereas if a user were to set the bounds last, then the box will be assumed to work in pixel space.  This is important if users wanted the boxes to travel in accordance with scale changes.
