@@ -1,4 +1,11 @@
 ## Features
+### Typescript 1.6
+Plottable is now being developed using Typescript 1.6 (http://blogs.msdn.com/b/typescript/archive/2015/09/16/announcing-typescript-1-6.aspx), which includes features such as
+* Class expressions
+* User defined type guards
+* Abstract classes
+* Generic type aliases
+To use the latest typescript features, please pull the latest release of Plottable and run `npm install`
 
 ## Bug Fixes
 * fix a bug where auto-domain does not work when attaching a Scale after rendering and auto-range the Scale of x and y on Plots.XYPlot ([#2396](https://github.com/palantir/plottable/issues/2396)).
