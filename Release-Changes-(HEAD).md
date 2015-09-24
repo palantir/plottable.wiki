@@ -6,7 +6,7 @@ When labels are enabled, `Plots.Bar` will now show labels off the bar if the lab
 
 This feature also works on `Plots.ClusteredBar`, but has not yet been implemented on `Plots.StackedBar` ([#2795](https://github.com/palantir/plottable/issues/2795)).
 
-Special thanks to [@okal](https://github.com/okal) for work on this feature. 
+Special thanks to **[@okal](https://github.com/okal)** for work on this feature. 
 
 Try it out: http://jsfiddle.net/9qq0zw9u/
 
