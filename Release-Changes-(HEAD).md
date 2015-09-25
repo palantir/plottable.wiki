@@ -1,4 +1,4 @@
-We're very excited to release off-bar labels this week! Previously `Plots.Bar` would only show labels which fit in the bars, which means very short bars didn't get any labels. Now, if labels do not fit inside a bar, they will be placed just outside of the bar. We're also releasing legend formatters, which gives developers the ability to alter the text of legend entries.
+We're very excited to release off-bar labels this week! Now, if labels do not fit inside a bar, they will be placed just outside of the bar. Additionally, we are releasing legend formatters, which gives developers the ability to alter the text of legend entries.
 
 In this release we've also fixed two bugs on `Scales`, and added a clipPath to `SelectionBoxLayer`s.
 
@@ -15,13 +15,9 @@ Special thanks to **[@okal](https://github.com/okal)** for work on this feature.
 Try it out: http://jsfiddle.net/9qq0zw9u/
 
 ### Typescript 1.6
-Plottable is now being developed using Typescript 1.6 (http://blogs.msdn.com/b/typescript/archive/2015/09/16/announcing-typescript-1-6.aspx), which includes features such as
-* Class expressions
-* User defined type guards
-* Abstract classes
-* Generic type aliases
+Plottable is now being developed using Typescript 1.6. Check out their [release notes](http://blogs.msdn.com/b/typescript/archive/2015/09/16/announcing-typescript-1-6.aspx) for more details on the new features. 
 
-To use the latest typescript features, please pull the latest release of Plottable and run `npm install`
+Please note that Plottable currently only takes advantages of features in releases up to Typescript 1.5. This is to maintain a smoother upgrade path for our users.  To use the latest typescript features, please pull the latest release of Plottable and run `npm install`.
 
 ### `Formatter` for Legend
 ![screen shot 2015-09-25 at 12 31 39 pm](https://cloud.githubusercontent.com/assets/7527733/10110353/88b81326-6381-11e5-9b8a-abcae143b033.png)
@@ -46,6 +42,6 @@ Try it out: http://jsfiddle.net/cmf3ut7g/13/
 
 
 ## Bug Fixes
-* Plottable had a bug where autodomain did not work when `Scales` was attached after rendering. `Scales` now autodomain correctly. ([#2396](https://github.com/palantir/plottable/issues/2396)).
-* `clipPath`s are now enabled on `SelectionBoxLayer`. Previously, `SelctionBoxLayers` could be drawn outside of their table cell or svg. ([#2769](https://github.com/palantir/plottable/issues/2769)).
+* Plottable had a bug where autodomain did not work when `Scales` were attached after rendering. `Scales` now autodomain correctly. ([#2396](https://github.com/palantir/plottable/issues/2396)).
+* `clipPath`s are now enabled on `SelectionBoxLayer`. Previously, `SelectionBoxLayers` could be drawn outside of their table cell or svg. ([#2769](https://github.com/palantir/plottable/issues/2769)).
 * `Scales.Time` now have a larger default domain, and will render with meaningful labels by default. ([#2740](https://github.com/palantir/plottable/issues/2740)).
