@@ -37,3 +37,4 @@ formatter(formatter: Formatter): Legend;
 ## Bug Fixes
 * Fix a bug where auto-domain does not work when attaching a Scale after rendering and auto-range the Scale of x and y on Plots.XYPlot ([#2396](https://github.com/palantir/plottable/issues/2396)).
 * `clipPath` is now enabled on `SelectionBoxLayer` ([#2769](https://github.com/palantir/plottable/issues/2769)).
+* `Scales.Time` now have a larger default domain ([#2740](https://github.com/palantir/plottable/issues/2740)).
