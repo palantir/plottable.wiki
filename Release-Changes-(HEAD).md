@@ -32,7 +32,6 @@ formatter(): Formatter;
 * @returns {Legend} The calling Legend.
 */
 formatter(formatter: Formatter): Legend;
-}
 ```
 
 ## Bug Fixes
