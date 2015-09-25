@@ -1,4 +1,4 @@
-We're very excited to release off-bar labels this week! Previously `Plots.Bar` would only show labels if the labels would fit in the bars, which means very short bars didn't get any labels. Now, if labels do not fit inside a bar, they will be placed just outside of the bar. We're also releasing legend formatters, which gives developers the ability to alter the text of legend entries.
+We're very excited to release off-bar labels this week! Previously `Plots.Bar` would only show labels which fit in the bars, which means very short bars didn't get any labels. Now, if labels do not fit inside a bar, they will be placed just outside of the bar. We're also releasing legend formatters, which gives developers the ability to alter the text of legend entries.
 
 In this release we've also fixed two bugs on `Scales`, and added a clipPath to `SelectionBoxLayer`s.
 
