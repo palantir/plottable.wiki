@@ -20,7 +20,7 @@ To use the latest typescript features, please pull the latest release of Plottab
 
 ### `Formatter` in Legend
 Previously, a Legend displays the domain values of its Color Scale. Now Plottable supports Legend.formatter(), which can be used to format the displayed text.  
-```typescript
+``` typescript
 /**
 * Gets the Formatter for the text. 
 */
