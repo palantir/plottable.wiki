@@ -18,6 +18,23 @@ Plottable is now being developed using Typescript 1.6 (http://blogs.msdn.com/b/t
 * Generic type aliases
 To use the latest typescript features, please pull the latest release of Plottable and run `npm install`
 
+### `Formatter` in Legend
+Previously, a Legend displays the domain values of its Color Scale. Now Plottable supports Legend.formatter(), which can be used to format the displayed text.  
+```typescript
+/*
+* Gets the Formatter for the text. 
+*/
+formatter(): Formatter;
+/**
+* Sets the Formatter for the text.
+*
+* @param {Formatter} formatter
+* @returns {Legend} The calling Legend.
+*/
+formatter(formatter: Formatter): Legend;
+}
+```
+
 ## Bug Fixes
 * Fix a bug where auto-domain does not work when attaching a Scale after rendering and auto-range the Scale of x and y on Plots.XYPlot ([#2396](https://github.com/palantir/plottable/issues/2396)).
 * `clipPath` is now enabled on `SelectionBoxLayer` ([#2769](https://github.com/palantir/plottable/issues/2769)).
