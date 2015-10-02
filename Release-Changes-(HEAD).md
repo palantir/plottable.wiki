@@ -27,3 +27,4 @@ When the library loads, it will override the default configuration list of `Axes
 Try it out: https://jsfiddle.net/zsfkg32b/19/
 
 ## Bug Fixes
+- Modified the logic in `pointerMove`, `pointerExit`, and `pointerEnter` so that a point under overlay is considered outside of the `Component` [(2416)](https://github.com/palantir/plottable/issues/2416)
