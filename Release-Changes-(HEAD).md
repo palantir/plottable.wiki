@@ -19,4 +19,11 @@ public croppedRenderingEnabled(): boolean;
 public croppedRenderingEnabled(croppedRendering: boolean): Plots.Line<X>;
 ```
 
+### Time Axis Localization
+A new library has been in order to effectively deal with localization on `Axes.Time` with the utilization of MomentJS.  Check it out at https://github.com/palantir/plottable-moment
+
+When the library loads, it will override the default configuration list of `Axes.Time` in order to account for the current locale.
+
+Try it out: https://jsfiddle.net/zsfkg32b/19/
+
 ## Bug Fixes
