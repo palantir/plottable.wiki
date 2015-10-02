@@ -6,7 +6,7 @@ The end ticks on `Axes.Time` are now matched in size on the left and right sides
 ### Cropped Rendering on `Plots.Line`
 `Plots.Line` will only render portions of a line that are contained in the viewport.  This option is enabled by default.
 
-This will result in new behavior while `deferredRendering()` is enabled, since lines will not be drawn until they are on-screen **and** `deferredRendering()` is complete
+This will result in new behavior while `deferredRendering()` is enabled, since lines will not be drawn until they are on-screen **and** `deferredRendering()` is complete.
 
 Try it out: http://jsfiddle.net/yxpq4uuv/7/
 
