@@ -1,6 +1,6 @@
 ## Features
 ### Cropped Rendering on `Plots.Line`
-There is now a performance improvement option added on `Plots.Line` to only render lines that are shown on screen.
+There is now a performance improvement option added on `Plots.Line` to only render lines that are shown on screen.  This option is enabled by default.
 
 Try it out: http://jsfiddle.net/yxpq4uuv/7/
 
