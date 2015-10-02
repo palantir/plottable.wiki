@@ -36,5 +36,5 @@ Try it out: https://jsfiddle.net/zsfkg32b/20/
 
 ## Bug Fixes
 * The logic in `pointerMove`, `pointerExit`, and `pointerEnter` has changed so that a point under an overlay is considered outside of the `Component` [(2416)](https://github.com/palantir/plottable/issues/2416)
-* Several situations used to result in incorrect 'pixelPoint()'s on 'Plots.Bar'. Now,`pixelPoint()` returns the correct data point, which is used when finding the correct nearest bar [(2793)](https://github.com/palantir/plottable/issues/2793)
+* Several situations used to result in incorrect `pixelPoint()`s on 'Plots.Bar'. Now,`pixelPoint()` returns the correct data point, which is used when finding the correct nearest bar [(2793)](https://github.com/palantir/plottable/issues/2793)
 * The end tick marks in `TimeAxis` used to be uneven, but now have the same length when `tierlabelPosition` is set to "center" [(2800)](https://github.com/palantir/plottable/issues/2800)
