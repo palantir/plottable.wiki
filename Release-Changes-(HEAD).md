@@ -1,6 +1,12 @@
+This release includes performance improvements that improve the rendering speed of `Plots.Line`and `Plots.Area`.  `Axes.Time` now has easy localization options, through the `Plottable-moment` library. 
+
+The end ticks on `Axes.Time` are now matched in size on the left and right sides.  `pixelPoint()` now returns the correct location on `Plots.Bar` and all derived classes. `Interactions.Pointer` callbacks will no longer trigger through an overlay.
+
 ## Features
 ### Cropped Rendering on `Plots.Line`
-There is now a performance improvement option added on `Plots.Line` to only render lines that are shown on screen.  This option is enabled by default.
+`Plots.Line` will only render lines that are shown on screen.  This option is enabled by default.
+
+This will result in new behavior while `deferredRendering()` is enabled, since lines will not be drawn until they are on-screen **and** `deferredRendering()` is complete
 
 Try it out: http://jsfiddle.net/yxpq4uuv/7/
 
@@ -20,13 +26,15 @@ public croppedRenderingEnabled(croppedRendering: boolean): Plots.Line<X>;
 ```
 
 ### Time Axis Localization
-A new library has been in order to effectively deal with localization on `Axes.Time` with the utilization of MomentJS.  Check it out at https://github.com/palantir/plottable-moment
+![screen shot 2015-10-02 at 2 34 00 pm](https://cloud.githubusercontent.com/assets/7527733/10258401/b3a7a146-6912-11e5-8f3a-02ce274429ac.png)
 
-When the library loads, it will override the default configuration list of `Axes.Time` in order to account for the current locale.
+A new library utilizing MomentJS has been created in order to effectively deal with localization on `Axes.Time`.  `Plottable-moment` is hosted at https://github.com/palantir/plottable-moment
 
-Try it out: https://jsfiddle.net/zsfkg32b/19/
+When the library loads, it will override the default configuration list of `Axes.Time` in order to match the locale set in `MomentJS`.
+
+Try it out: https://jsfiddle.net/zsfkg32b/20/
 
 ## Bug Fixes
-* Modified the logic in `pointerMove`, `pointerExit`, and `pointerEnter` so that a point under overlay is considered outside of the `Component` [(2416)](https://github.com/palantir/plottable/issues/2416)
-* In `Bar.Plot`,`pixelPoint()` returns the correct data point, which is used when finding the correct nearest bar [(2793)](https://github.com/palantir/plottable/issues/2793)
-* The end tick marks in `TimeAxis` have the same length when `tierlabelPoistion` is set to "center" [(2800)](https://github.com/palantir/plottable/issues/2800)
+* The logic in `pointerMove`, `pointerExit`, and `pointerEnter` has changed so that a point under an overlay is considered outside of the `Component` [(2416)](https://github.com/palantir/plottable/issues/2416)
+* Several situations used to result in incorrect 'pixelPoint()'s on 'Plots.Bar'. Now,`pixelPoint()` returns the correct data point, which is used when finding the correct nearest bar [(2793)](https://github.com/palantir/plottable/issues/2793)
+* The end tick marks in `TimeAxis` used to be uneven, but now have the same length when `tierlabelPosition` is set to "center" [(2800)](https://github.com/palantir/plottable/issues/2800)
