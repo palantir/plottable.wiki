@@ -16,3 +16,6 @@
 # Notes on Node and NPM
 **2015-09-18**
 We're still looking into this issue, but our setup doesn't appear to work correctly with newer versions of Node. Use `v0.12.7` until we can get to the bottom of this.
+
+## Commit only on valid builds
+Especially useful in going back in history, if builds are stable at every commit, we can safely go to that commit to check for functionality at that point in time.
