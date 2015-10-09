@@ -6,7 +6,7 @@ Issues with rendering a single bar on `Plots.Bar` have been fixed.  A `top` orie
 ### Downsampling on `Plots.Line`
 Downsampling decreases the number of lines rendered by `Plots`, without removing interesting data points. This feature is helpful when a large number of lines are drawn on `Plots.Line` or `Plots.Area`. `Plots.StackedArea` does not support downsampling.
 
-Try it out: http://jsfiddle.net/yxpq4uuv/42/
+Try it out: http://jsfiddle.net/yxpq4uuv/43/
 
 ```typescript
 /**
