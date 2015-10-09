@@ -25,3 +25,4 @@ public downsamplingEnabled(downsampling: boolean): Plots.Line<X>;
 * Extents are recomputed for Scales attached to `Plots.Bar` when the default bar width changes ([#2857](https://github.com/palantir/plottable/pull/2857#event-430639217)).
 * In`top` orientation TimeAxis, TickLabels are now visible when `tickLabelPosition` is set to `center` ([#2831](https://github.com/palantir/plottable/pull/2831))
 * Previously, the default `comparator` of Legend does not sort the entries correctly when customized `formatter` is used. Now by default, Legend entries are sorted according to the domain values of the Legend's Scales.Color.([#2843](https://github.com/palantir/plottable/pull/2843))
+* Deprecated `_computedWidth` and `_computedHeight` on `Axes` due to premature optimization ([#2852](https://github.com/palantir/plottable/pull/2852))
