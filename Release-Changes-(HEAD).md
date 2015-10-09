@@ -1,6 +1,6 @@
 ## Features
 ### Down Sampling on `Plots.Line`
-Downsampling will merge two consecutive lines that have the same slope. It decrease the number of lines in the plot. This feature is helpful when a large number of lines are drawn in time series Line Plot or Area Plot. Stacked Area Plot does not support down sampling.
+Downsampling will merge two consecutive lines that have the same slope. It decreases the number of lines rendered in the plot. This feature is helpful when a large number of lines are drawn in time series Line Plot or Area Plot. Stacked Area Plot does not support down sampling.
 
 Try it out: http://jsfiddle.net/yxpq4uuv/42/
 
