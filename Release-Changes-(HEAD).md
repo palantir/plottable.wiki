@@ -1,4 +1,4 @@
-Plottable has released another performance improvement for `Plots.Line` and `Plots.Area` containing large numbers of data points. Downsampling removes unnecessary data points resulting in faster rendering.
+Plottable has released another performance improvement for `Plots.Line` and `Plots.Area` which contain large numbers of data points. Downsampling removes unnecessary data points resulting in faster rendering.
 
 Issues with rendering a single bar on `Plots.Bar` have been fixed.  A `top` oriented `Axes.Time` will now show labels when `tickLabelPosition` is set to `center`. `Legend`'s default comparator sorts formatted entries correctly.
 
