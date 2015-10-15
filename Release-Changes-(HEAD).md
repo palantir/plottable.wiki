@@ -10,3 +10,4 @@ This method returns `null` if no `Component` exists at the specified position.
 Try it out: http://jsfiddle.net/o0gqk349/
 
 ## Bug Fixes
+* `Axes.Category` in the vertical orientation now renders the text from top to bottom to mirror how `XYPlot`s render ([#2863](https://github.com/palantir/plottable/pull/2863))
