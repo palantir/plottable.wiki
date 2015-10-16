@@ -17,4 +17,4 @@ Try it out: http://jsfiddle.net/o0gqk349/
 Padding on `InterpolatedColorLegend`s has been increased so that there will be more space between the `Legends` and other `Component`s in a `Table`. On vertical `InterpolatedColorLegend`s, the top and bottom padding was removed, and the legend will now take up the full height of its parent container.
 
 ## Bug Fixes
-* `Axes.Category` in the vertical orientation now render the text from top to bottom to match the rendering direction of `XYPlot`s ([#2863](https://github.com/palantir/plottable/pull/2863))
+* `Axes.Category` in the vertical orientation now render the text from top to bottom to match the rendering direction of `XYPlot`s ([#2863](https://github.com/palantir/plottable/pull/2863)).
