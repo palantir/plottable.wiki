@@ -1,3 +1,4 @@
+Plottable users can now select `Components` from a table, using the `componentAt()` endpoint.  `Axes.Category` now render top-down instead of bottom-up.
 
 ## Features
 ### `componentAt()` on `Table`
@@ -10,4 +11,4 @@ This method returns `null` if no `Component` exists at the specified position.
 Try it out: http://jsfiddle.net/o0gqk349/
 
 ## Bug Fixes
-* `Axes.Category` in the vertical orientation now renders the text from top to bottom to mirror how `XYPlot`s render ([#2863](https://github.com/palantir/plottable/pull/2863))
+* `Axes.Category` in the vertical orientation now render the text from top to bottom to match the rendering direction of `XYPlot`s ([#2863](https://github.com/palantir/plottable/pull/2863))
