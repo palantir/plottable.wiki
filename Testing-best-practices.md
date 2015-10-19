@@ -2,6 +2,9 @@
 
 *Add more best practices here!*
 
+### Retrieving a number attribute value from the DOM / D3 Selection
+When retrieving the number attribute off a DOM element, usually the preferred method is to first wrap the element into a `D3.Selection` and then use `TestMethods.numAttr(selection, attr)` to get at the number.  Due to [the many ways that we can extract number information from a string](http://stackoverflow.com/a/17106702), we should be more consistent with how we do this.
+
 ### Always factor out constants
 Constants that are used in tests, such as element sizes or CSS class names or other `string`s or `number`s, should always be factored out into variables. This practice prevents cases where typos cause tests to pass when they shouldn't:
 ![screen shot 2015-09-07 at 11 07 05 pm](https://cloud.githubusercontent.com/assets/1440449/9727597/56710c80-55b5-11e5-96c3-1dc34a34a401.png)
