@@ -17,4 +17,4 @@ Hovering over `InterpolatedColorLegend` shows the corresponding value for the ho
 Try it out: http://jsfiddle.net/j5b9f60c/57/
 ## Bug Fixes
 
-* Revert changes introduced in V.1.14.0 where points under an overlay are considered outside of the Componen in `pointerMove`, `pointerExit`, and `pointerEnter` ([#2910](https://github.com/palantir/plottable/pull/2910))
+* Revert changes introduced in V.1.14.0 where points under an overlay are considered outside of the Component in `pointerMove`, `pointerExit`, and `pointerEnter`.   ([#2910](https://github.com/palantir/plottable/pull/2910))
