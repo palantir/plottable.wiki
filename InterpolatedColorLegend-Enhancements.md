@@ -1,6 +1,7 @@
-This week, Plottable has made several functional and visual improvements to `InterpolatedColorLegend`s. We have also reverted a change to `Interactions.Pointer` in order to restore the pre-v1.14.0 behavior to tooltips.
+This week, Plottable made several functional and visual improvements to `InterpolatedColorLegend`s. We also reverted a change to `Interactions.Pointer` in order to restore the pre-v1.14.0 behavior of tooltips.
 
 ## Features
+
 ### Visual Improvements to `InterpolatedColorLegend`
 `InterpolatedColorLegend`s were previously drawn with swatches of color.  Now they instead have a gradient fill.
 
@@ -17,4 +18,4 @@ Try it out: http://jsfiddle.net/j5b9f60c/57/
 
 ## Bug Fixes
 
-* Revert of changes introduced in v1.14.0 where points under an overlay are considered outside of the Component in `pointerMove`, `pointerExit`, and `pointerEnter`. We chose to revert this change due to undesired behavior with tooltips and are going to re-implement this correctly in the near future.  ([#2910](https://github.com/palantir/plottable/pull/2910))
+* Reverted changes introduced in v1.14.0 where points under an overlay are considered outside of the Component in `pointerMove`, `pointerExit`, and `pointerEnter`. We chose to revert this change due to undesired behavior with tooltips and are going to re-implement this correctly in the near future.  ([#2910](https://github.com/palantir/plottable/pull/2910))
