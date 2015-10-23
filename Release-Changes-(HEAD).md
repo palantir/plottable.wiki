@@ -1,7 +1,7 @@
 
 ## Features
 ### Visual Improvements to `InterpolatedColorLegend`
-`InterpolatedColorLegend`s were previously drawn with swatches of color.  Now they have a gradient fill.
+`InterpolatedColorLegend`s were previously drawn with swatches of color.  Now they have a gradient fill. This replaces swatches of color in the legend, which are no longer available for `InterpolatedColorLegend`.
 
 ![screen shot 2015-10-20 at 1 48 17 pm](https://cloud.githubusercontent.com/assets/7527733/10620685/4da26ac0-7731-11e5-9472-02ae6fdbab13.png)
 
@@ -17,4 +17,4 @@ Hovering over `InterpolatedColorLegend` shows the corresponding value for the ho
 Try it out: http://jsfiddle.net/j5b9f60c/57/
 ## Bug Fixes
 
-* Revert changes introduced in V.1.14.0 where points under an overlay are considered outside of the Component in `pointerMove`, `pointerExit`, and `pointerEnter`.   ([#2910](https://github.com/palantir/plottable/pull/2910))
+* Revert of changes introduced in v1.14.0 where points under an overlay are considered outside of the Component in `pointerMove`, `pointerExit`, and `pointerEnter`. We chose to revert this change due to undesired behavior with tooltips and are going to re-implement this in a more correct fashion in the near term future.  ([#2910](https://github.com/palantir/plottable/pull/2910))
