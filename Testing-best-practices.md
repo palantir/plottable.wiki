@@ -2,6 +2,13 @@
 
 *Add more best practices here!*
 
+### Don't use parens in test names
+Parens (and possibly other characters) in the name of a test keep it from being `grep`-ed, and therefore from being run by itself.
+* Can't be `grep`-ed: `it("calls function foo()", () => { ... });`
+* Okay: `it("calls function foo", () => { ... });`
+
+Parens do not appear to cause problems when used in naming `describe()`s.
+
 ### Retrieving a number attribute value from the DOM / D3 Selection
 When retrieving the number attribute off a DOM element, usually the preferred method is to first wrap the element into a `D3.Selection` and then use `TestMethods.numAttr(selection, attr)` to get at the number.  Due to [the many ways that we can extract number information from a string](http://stackoverflow.com/a/17106702), we should be more consistent with how we do this.
 
