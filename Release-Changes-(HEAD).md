@@ -7,4 +7,14 @@
 
 Try it out: http://jsfiddle.net/j5b9f60c/57/
 
+### Show Tooltip for `InterpolatedColorLegend` on Hover
+Hovering over `InterpolatedColorLegend` shows the corresponding value for the hovered color
+
+
+![screen shot 2015-10-22 at 5 55 44 pm](https://cloud.githubusercontent.com/assets/1817638/10682135/81b020e4-78e6-11e5-802f-4c08f350f2f2.png)
+
+
+Try it out: http://jsfiddle.net/j5b9f60c/57/
 ## Bug Fixes
+
+* Revert changes introduced in V.1.14.0 where points under an overlay are considered outside of the Componen in `pointerMove`, `pointerExit`, and `pointerEnter` ([#2910](https://github.com/palantir/plottable/pull/2910))
