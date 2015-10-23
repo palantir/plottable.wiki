@@ -1,3 +1,4 @@
+This week, Plottable has made several functional and visual improvements to `InterpolatedColorLegend`s. We have also reverted a change to `Interactions.Pointer` in order to restore the pre-v1.14.0 behavior to tooltips.
 
 ## Features
 ### Visual Improvements to `InterpolatedColorLegend`
