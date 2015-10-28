@@ -87,8 +87,16 @@ Use `assert.closeTo` in scenarios where we are checking pixels against data valu
 ### Measure the size of `background()` instead of the `<svg>`
 PhantomJS doesn't measure elements in the same way as real browsers: it considers the size of `<svg>`s based on their content rather than the `<svg>`'s actual width and height. Append a `<rect>` and measure that, or measure `component.background()` instead. 
 
-#### Do not have `svg.remove()` inside an `afterEach()` block
-That is because if something goes wrong with the test, we want to have the visual.
+#### Put cleanup code inside a conditional in the `afterEach()` block
+Cleanup code should run after each test, but **ONLY** if the test has passed:
+```Typescript
+afterEach(function() {
+  if (this.currentTest.state === "passed") {
+    // cleanup code goes here
+  }
+});
+```
+Note the use of `function()` to preserve the correct `this`-context. Technique discovered [here](http://stackoverflow.com/questions/22901511/skip-the-aftereach-hook-if-my-current-test-fails-and-continue-to-run-the-next-te).
 
 #### Use `date.getTime()` instead of `date.valueOf()` to compare dates
 * Obviously don't use === because that is reference equality 
