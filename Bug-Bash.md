@@ -31,6 +31,10 @@ https://github.com/palantir/plottable/issues/2901
 - this makes sense to me, we should investigate / talk to design though
 - contour
 
+https://github.com/palantir/plottable/issues/2936
+- boxVisible bugs on dragBoxLayer and selectionBoxLayer
+- sharon hao
+
 **Filed By Plottable**
 
 https://github.com/palantir/plottable/issues/2818
@@ -43,6 +47,9 @@ https://github.com/palantir/plottable/issues/2830
 https://github.com/palantir/plottable/issues/2792
 https://github.com/palantir/plottable/issues/2712
 - Rectangle (and Bar and Stacked Area) doesn't render without scales
+
+https://github.com/palantir/plottable/issues/2937
+- deferred rendering doesn't cache correctly
 
 **Destroy() Bugs**
 
