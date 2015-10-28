@@ -1,4 +1,4 @@
-**Customer Filed**
+**Filed By Customer**
 
 https://github.com/palantir/plottable/issues/2925
 https://github.com/palantir/plottable/issues/2782
@@ -13,7 +13,25 @@ https://github.com/palantir/plottable/issues/2454
 - Clicking in Safari
 - slate has noticed this a few times
 
-**Plottable Filed**
+https://github.com/palantir/plottable/issues/1998
+- trailing whitespace breaks legend text
+- slate
+
+https://github.com/palantir/plottable/issues/1648
+- click/drag issue
+- needs investigation / designer resources
+- slate
+
+https://github.com/palantir/plottable/issues/1510
+- scientific formatter choosing weird numbers
+- slate
+
+https://github.com/palantir/plottable/issues/2901
+- croppedrendering makes line disappear
+- this makes sense to me, we should investigate / talk to design though
+- contour
+
+**Filed By Plottable**
 
 https://github.com/palantir/plottable/issues/2818
 https://github.com/palantir/plottable/issues/2673
@@ -26,7 +44,10 @@ https://github.com/palantir/plottable/issues/2792
 https://github.com/palantir/plottable/issues/2712
 - Rectangle (and Bar and Stacked Area) doesn't render without scales
 
-**Destroy Bugs**
+**Destroy() Bugs**
 
 https://github.com/palantir/plottable/issues/2713
-Plots.XY
+- Plots.XY
+
+https://github.com/palantir/plottable/issues/2334
+- Destroy doesn't remove interactions
