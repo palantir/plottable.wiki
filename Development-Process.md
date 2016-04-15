@@ -5,7 +5,7 @@
 4. Be sure to write a test for your new feature or the bug you fixed!
 5. Push branch to remote.
 6. [Create a pull request](https://github.com/palantir/plottable/compare) from your branch into **develop**.
-7. Assign a developer to review (probably one of @jtlan or @bluong).
+7. Assign a developer to review (probably one of @adidahiya or @jkillian).
 8. If you receive a [-1], back to step *3* to address concerns.
 
 # Larger Features
