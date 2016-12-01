@@ -2,10 +2,11 @@
 1. Pull latest **develop**
 2. Create a branch off of **develop**, usually named after the ticket (ex: "`1791fix1`", "`1684ER`", etc).
 3. Work and commit on branch.
-4. Be sure to write a test for your new feature or the bug you fixed!
+4. Write tests, and then run all tests with `grunt test`.
+4. Make sure you commit the built files plottable.js, plottable.d.ts, plottable-npm.d.ts
 5. Push branch to remote.
 6. [Create a pull request](https://github.com/palantir/plottable/compare) from your branch into **develop**.
-7. Assign a developer to review (probably one of @adidahiya or @jkillian).
+7. Assign a developer to review (one of @hellochar, @CalvinFernandez, or @themadcreator).
 8. If you receive a [-1], back to step *3* to address concerns.
 
 # Larger Features
