@@ -37,7 +37,7 @@ const component = ...
 component.renderTo(document.getElementById("mySvg"));
 ```
 
-You should rarely need to call `.computeLayout()` or `.render()` on your own; these are automatically handled by Plottable. 
+> You should rarely need to call `.computeLayout()`, `.render()`, or `.renderImmediately()` on your own; these are automatically handled by Plottable. 
 
 You may call `Component.detach()` and then `Component.anchor(newElement)` to manually uproot and re-anchor a Component from one part of the DOM to another - this can help re-use charts for better perf.
 
