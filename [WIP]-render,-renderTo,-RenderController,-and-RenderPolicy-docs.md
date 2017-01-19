@@ -32,6 +32,10 @@ const component = ...
 component.renderTo(document.getElementById("mySvg"));
 ```
 
+You should rarely need to call `.computeLayout()` or `.render()` on your own; these are automatically handled by Plottable. 
+
+You may call `Component.detach()` and then `Component.anchor(newElement)` to manually uproot and re-anchor a Component from one part of the DOM to another - this can help re-use charts for better perf.
+
 ## asynchronous `.render()` vs. synchronous `.renderTo()`
 An important takeaway is that `.render()` only schedules the component to be asynchronously rendered in the next animation frame. This allows batching multiple property changes together without causing intermediate renders:
 
