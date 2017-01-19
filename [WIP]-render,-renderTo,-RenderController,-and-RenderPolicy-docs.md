@@ -21,6 +21,11 @@ component.computeLayout();
 // step 3. Calling .render() will schedule the RenderController
 // to perform step 4 in a requestAnimationFrame.
 component.render();
+
+// alternatively, you may force step 4 which will use the previously
+// set layout and anchor. Watch out - this method is a no-op for Table
+// and Group.
+component.renderImmediately();
 ```
 
 To simplify this, we added the `.renderTo()` method:
