@@ -1,3 +1,8 @@
+## Improvements
+
+* Canvas Renderer (!)
+* Improved performance across the board
+
 ## Changes
 
 * Module format
