@@ -15,3 +15,5 @@
   * our upgrade story here is "use npm instead"
 * drop ie9 support
   * our upgrade story here is "don't use ie9"
+
+Instead of using SVG width/height attributes, use CSS to set the renderTo target's dimensions.
