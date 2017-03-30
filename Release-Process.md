@@ -1,5 +1,4 @@
 1. On the latest `develop`, check out a new branch (e.g. `release/v3.1.0`). Bump the `package.json` and `bower.json` version.
-2. Run `grunt dist-compile`.
 3. Commit with a message like "preparing release 3.1.0" and send a PR -- example at https://github.com/palantir/plottable/pull/3249
 4. Draft up release notes. When the PR is green and things look good, merge the PR.
 5. Create a new Github release at https://github.com/palantir/plottable/releases.
