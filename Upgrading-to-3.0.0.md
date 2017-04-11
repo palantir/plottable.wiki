@@ -33,7 +33,7 @@ clickInteraction.onClick((point, event) => {
 }).attachTo(axis);
 ```
 
-## tickLabelShearAngle
+## CategoryAxis tickLabelShearAngle
 Added `tickLabelShearAngle` property to `CategoryAxis` to enable shearing of long tick label text.
 
 The existing `tickLabelRotationAngle` property can only rotate the text in the four cardinal directions, but `tickLabelShearAngle` can be any number of degrees from -80 to 80.
@@ -44,8 +44,31 @@ Note that while the lines of sheared text will still be wrapped within the bound
 
 # Breaking changes
 
-## NPM changes
-The npm package now simply contains our modules and typings. We've removed UMD support on npm (which didn't make much sense anyways). 
+## Module format
+The codebase is now written in ES2015 Module format and we now publish our modules on npm. The npm package contains our modules and typings.
+
+Users should be able to pull in just the parts of Plottable they care about using import statements:
+
+``` js
+
+// import just the Category Axis
+import { Category } from "plottable/build/src/axes/categoryAxis";
+
+```
+
+Upon upgrading, Typescript consumers may see "cannot be named" errors like:
+
+`Error:(16, 17) TS4058:Return type of exported function has or is using name 'Scale' from external module "<path>/plottable/build/src/scales/scale" but cannot be named.`
+
+This occurs when your module exports a Plottable type. The recommended fix is to explicitly type the exported type:
+
+``` ts
+// bad
+export const k = new Plottable.Plots.Bar();
+
+// good
+export const k: Plottable.Plots.Bar = new Plottable.Plots.Bar();
+```
 
 ## CDN changes - rawgit.com no longer supported, cdnjs.com no longer supported
 rawgit.com will no longer work as a CDN for newer versions of Plottable. We recommend using npm and webpack to bundle Plottable with your application. If that's not possible, you may use unpkg.com.
@@ -87,7 +110,7 @@ If you use d3 elsewhere, that code will need to be upgraded to v4 semantics. See
 
 The upgrade to d3v4 has also cause some API changes:
 
-### LinePlot/AreaPlot
+### LinePlot / AreaPlot
 
 `.interpolator()` has been renamed to `.curve()`. `.interpolator()` used to take strings of the form `"linear-closed"`, coinciding with d3v3 easing names. These are now camelCased (`"linear-closed"` -> `"linearClosed"`). [Here's the full list](https://github.com/palantir/plottable/blob/f4586cd9a8f84b71dabdf284ccbbde73b26335b4/src/plots/linePlot.ts#L49) of accepted curve names. It also now accepts a d3.curveFactory:
 
@@ -112,8 +135,8 @@ See [d3-ease](https://github.com/d3/d3-ease/blob/master/README.md#d3-ease) for m
 - `triangleDown()` removed.
 - Added `wye()` and `star()`.
 
-## Typescript updates
-### Typescript interfaces renamed
+## Typescript changes
+### Interfaces renamed
 
 All Typescript interfaces now have an `I` prepended to them:
 
@@ -125,13 +148,13 @@ var entity: Plottable.Entity... // no exported member Entity
 var entity: Plottable.IEntity
 ```
 
-### Typescript: Minimum required version 2.1
+### Minimum required version TS2.1
 Our `.d.ts` files now use the `keyof` operator which only exists on Typescript 2.1 and above. Upgrade to Typescript 2.1 to prevent compile errors.
 
-### Typescript: Typings
+### Typings
 If you depend on `@types/d3`, you will need to upgrade your codebase to use `@types/d3@4.5.0`.
 
-### Typescript: Some methods now get/set string literal union types
+### Some methods now get/set string literal union types
 `Plottable.Axes.Time.tierLabelPositions()`, `Plottable.Axes.Time.maxTimeIntervalPrecision()`, `Component.xAlignment()`, `Component.yAlignment()`, and `Plottable.RenderController.renderPolicy()` now get/set string literal union types that define exactly the set of acceptable strings. Typescript may throw errors in places that previously worked:
 
 Old:
@@ -151,10 +174,10 @@ component.xAlignment(xAlign);
 component.xAlignment("left");
 ```
 
-## HTML Components
+## HTML components
 Previously, Components only understood SVG elements and had to be rendered to an SVG. Components now work with generic HTML elements, opening the way for more improvements such as canvas rendering. This introduces the following breaking changes:
 
-### [ACTION REQUIRED] `.renderTo()` only accepts HTML elements
+### `.renderTo()` only accepts HTML elements
 Components now must `.renderTo()` an HTML element, **not an `<svg>`**. All users will need to modify the element they are passing to `.renderTo()` (or `.anchor()`) appropriately. 
 
 ```html
@@ -165,9 +188,7 @@ new:
 <div style="width: 300px; height: 300px"></div>
 ```
 
-In SVG you could use the `width=` and `height=` attributes; in HTML please use CSS to size the chart appropriately.
-
-### Related changes
+* In SVG you could use the `width=` and `height=` attributes; in HTML please use CSS to size the chart appropriately.
 * We no longer apply `overflow: visible` to the renderTo target.
 * `Component.originToSVG()` renamed to `Component.originToRoot()`.
 * Added `Component.root()` and `Component.isRoot()` methods.
@@ -175,30 +196,6 @@ In SVG you could use the `width=` and `height=` attributes; in HTML please use C
 * The internal DOM hierarchy has changed; existing CSS selectors targeting Plottable elements may no longer work. The gist of the changes are:
 1. `content/foreground/background/box-container` are now `<svg>`s instead of `<g>`s
 2. Table and Group now place their children on the `.component` element instead of on the `.content`.
-
-## Module Format
-The codebase is now written in ES2015 Module format and we now publish our modules on npm. Users should be able to pull in just the parts of Plottable they care about using import statements:
-
-``` js
-
-// import just the Category Axis
-import { Category } from "plottable/build/src/axes/categoryAxis";
-
-```
-
-Upon upgrading, Typescript consumers may see "cannot be named" errors like:
-
-`Error:(16, 17) TS4058:Return type of exported function has or is using name 'Scale' from external module "<path>/plottable/build/src/scales/scale" but cannot be named.`
-
-This occurs when your module exports a Plottable type. The recommended fix is to explicitly type the exported type:
-
-``` ts
-// bad
-export const k = new Plottable.Plots.Bar();
-
-// good
-export const k: Plottable.Plots.Bar = new Plottable.Plots.Bar();
-```
 
 ## API changes
 ### `Plottable.Components.Alignment` renamed
