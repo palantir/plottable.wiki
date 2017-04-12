@@ -1,6 +1,6 @@
 We are pleased to announce Plottable v3.0.0. 3.0.0 brings along a host of performance improvements and new features, as well as modernizing the codebase and the ways in which users consume the library.
 
-#### [Breaking Changes](#breaking-changes)
+[**Breaking Changes**](#breaking-changes)
 
 1. [**[ACTION REQUIRED] `.renderTo()` only accepts HTML elements**](#action-required-renderto-only-accepts-html-elements)
 1. [CDN changes](#cdn-changes---rawgitcom-no-longer-supported-cdnjscom-no-longer-supported)
@@ -9,15 +9,16 @@ We are pleased to announce Plottable v3.0.0. 3.0.0 brings along a host of perfor
 1. [Typescript changes](#typescript-changes)
 1. [API changes](#api-changes)
 
-#### [Features](#features)
+[**Features**](#features)
 
 1. [Canvas Rendering](#canvas-rendering)
 1. [BarPlot barAlignment](#BarPlot-barAlignment)
 1. [Axis interactions](#Axis-interactions)
 1. [CategoryAxis tickLabelShearAngle](#CategoryAxis-tickLabelShearAngle)
 
-#### [Improvements](#improvements)
-#### [Bugfixes](#bugfixes)
+[**Improvements**](#improvements)
+
+[**Bugfixes**](#bugfixes)
 
 # Breaking changes
 
