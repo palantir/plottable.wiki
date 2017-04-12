@@ -12,9 +12,9 @@ We are pleased to announce Plottable v3.0.0. 3.0.0 brings along a host of perfor
 [**Features**](#features)
 
 1. [Canvas Rendering](#canvas-rendering)
-1. [BarPlot barAlignment](#BarPlot-barAlignment)
-1. [Axis interactions](#Axis-interactions)
-1. [CategoryAxis tickLabelShearAngle](#CategoryAxis-tickLabelShearAngle)
+1. [BarPlot barAlignment](#barplot-baralignment)
+1. [Axis interactions](#axis-interactions)
+1. [CategoryAxis tickLabelShearAngle](#categoryaxis-ticklabelshearangle)
 
 [**Improvements**](#improvements)
 
