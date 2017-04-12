@@ -4,10 +4,12 @@ We are pleased to announce Plottable v3.0.0. 3.0.0 brings a host of performance 
 
 1. [**[ACTION REQUIRED] `.renderTo()` only accepts HTML elements**](#action-required-renderto-only-accepts-html-elements)
 1. [CDN changes](#cdn-changes---rawgitcom-no-longer-supported-cdnjscom-no-longer-supported)
+1. [Removing bower support](#removing-bower-support)
 1. [d3 v4](#d3-v4)
 1. [module format](#module-format)
 1. [Typescript changes](#typescript-changes)
 1. [API changes](#api-changes)
+1. [Dropping IE9 support](#dropping-ie9-support)
 
 [**Features**](#features)
 
@@ -56,8 +58,11 @@ If on a specific version:
 
 Similarly, we are no longer supporting **cdnjs.com** and it may break in the future. Use unpkg instead.
 
+## Removing bower support
+Bower is an outdated package manager and we have dropped supporting it. Please use yarn/npm instead.
+
 ## d3 v4
-We now use d3 v4.5.0, which opens the door to many bugfixes and general improvements. **You will need to upgrade your d3 dependency to point to 4.5.0 accordingly**:
+We now use d3 v4.5.0, which opens the door to many bugfixes and general improvements. **You will need to upgrade your d3 dependency to point to 4.5.0 or higher accordingly**:
 
 Script tag:
 
