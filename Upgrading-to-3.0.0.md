@@ -1,74 +1,38 @@
-We are pleased to announce Plottable v3.0.0.
+We are pleased to announce Plottable v3.0.0. 3.0.0 brings along a host of performance improvements and new features, as well as modernizing the codebase and the ways in which users consume the library.
 
-# Features
+#### Breaking Changes
 
-## Canvas rendering
-* Canvas rendering should improve performance for Plots with many elements, and avoid crashing the browser due to an overloaded DOM.
-* Plots now expose a `plot.renderer("svg" | "canvas")` method to tell the Plot to render to SVG or to Canvas.
-* No animations are supported
-* All `PlotEntity` objects (from calling `entities()`, `entitiesAt()`, `entitiesIn()`, or `entityNearest()`) returned from plots using the canvas renderer will have a null `selection` property (so e.g. changing the color of a clicked bar in Canvas is not possible)
-
-### Canvas Rectangle Plot and Bar Plot
-Rectangle plot and bar plot are supported, supporting the `stroke-width`, `stroke`, `fill`, and `opacity` attributes.
-
-![rectangle canvas, 10k](https://cloud.githubusercontent.com/assets/6375593/24975199/ba8f958a-1f79-11e7-869f-af2454522bdc.png)
-
-### Canvas Line Plot
-Rendering Line Plot onto Canvas, supporting the `stroke`, `stroke-width`, and `opacity` attributes.
-
-![10 datasets, 10k points each](https://cloud.githubusercontent.com/assets/1079495/24059045/ba161b52-0b0a-11e7-974b-847740ddb2a1.png)
-
-## BarPlot barAlignment
-BarPlot now exposes a `barAlignment("start" | "middle" | "end")` property that determines whether the `.x()` accessor defines the start, middle, or end of the bar being drawn.
-
-BarPlot now also exposes a `barEnd()` that controls the width of the bar. This together with `barAlignment()` allows more direct control over the start and end coordinates for each bar and helps build histogram-like plots.
-
-## Axis interactions
-Add `Axis.tickLabelDataOnElement`, which gets the data value for a tick label. This allows users to implement behaviors based on interacting with a tick label:
-```ts
-clickInteraction.onClick((point, event) => {
-  const dataValue = axis.tickLabelDataOnElement(event.target);
-
-  console.log("clicked on value", dataValue);
-}).attachTo(axis);
-```
-
-## CategoryAxis tickLabelShearAngle
-Added `tickLabelShearAngle` property to `CategoryAxis` to enable shearing of long tick label text.
-
-The existing `tickLabelRotationAngle` property can only rotate the text in the four cardinal directions, but `tickLabelShearAngle` can be any number of degrees from -80 to 80.
-
-Note that while the lines of sheared text will still be wrapped within the bounds of the "primary" dimension (i.e. "width" in non-rotated text), the text may overflow the bounds of the "secondary" dimension (i.e. "height" in non-rotated text).
-
-![image](https://cloud.githubusercontent.com/assets/569364/22897202/e80ad51c-f1f0-11e6-8fe5-13c9c9a52638.png)
+1. [**[ACTION REQUIRED] `.renderTo()` changes**](#action-required-renderto-only-accepts-html-elements)
+1. [CDN changes](#cdn-changes---rawgitcom-no-longer-supported-cdnjscom-no-longer-supported)
+1. [d3 v4](#d3-v4)
+1. [module format](#module-format)
+1. [Typescript changes](#typescript-changes)
+1. [API changes](#api-changes)
 
 # Breaking changes
 
-## Module format
-The codebase is now written in ES2015 Module format and we now publish our modules on npm. The npm package contains our modules and typings.
+## HTML components
+Previously, Components only understood SVG elements and had to be rendered to an SVG. Components now work with generic HTML elements, opening the way for more improvements such as canvas rendering. This introduces the following breaking changes:
 
-Users should be able to pull in just the parts of Plottable they care about using import statements:
+### [ACTION REQUIRED] `.renderTo()` only accepts HTML elements
+Components now must `.renderTo()` an HTML element, **not an `<svg>`**. All users will need to modify the element they are passing to `.renderTo()` (or `.anchor()`) appropriately. 
 
-``` js
+```html
+old:
+<svg width="300" height="300"></svg>
 
-// import just the Category Axis
-import { Category } from "plottable/build/src/axes/categoryAxis";
-
+new:
+<div style="width: 300px; height: 300px"></div>
 ```
 
-Upon upgrading, Typescript consumers may see "cannot be named" errors like:
-
-`Error:(16, 17) TS4058:Return type of exported function has or is using name 'Scale' from external module "<path>/plottable/build/src/scales/scale" but cannot be named.`
-
-This occurs when your module exports a Plottable type. The recommended fix is to explicitly type the exported type:
-
-``` ts
-// bad
-export const k = new Plottable.Plots.Bar();
-
-// good
-export const k: Plottable.Plots.Bar = new Plottable.Plots.Bar();
-```
+* In SVG you could use the `width=` and `height=` attributes; in HTML please use CSS to size the chart appropriately.
+* We no longer apply `overflow: visible` to the renderTo target.
+* `Component.originToSVG()` renamed to `Component.originToRoot()`.
+* Added `Component.root()` and `Component.isRoot()` methods.
+* Added `Component.element()` which returns the root HTML Element for that given component.
+* The internal DOM hierarchy has changed; existing CSS selectors targeting Plottable elements may no longer work. The gist of the changes are:
+1. `content/foreground/background/box-container` are now `<svg>`s instead of `<g>`s
+2. Table and Group now place their children on the `.component` element instead of on the `.content`.
 
 ## CDN changes - rawgit.com no longer supported, cdnjs.com no longer supported
 rawgit.com will no longer work as a CDN for newer versions of Plottable. We recommend using npm and webpack to bundle Plottable with your application. If that's not possible, you may use unpkg.com.
@@ -135,6 +99,32 @@ See [d3-ease](https://github.com/d3/d3-ease/blob/master/README.md#d3-ease) for m
 - `triangleDown()` removed.
 - Added `wye()` and `star()`.
 
+## Module format
+The codebase is now written in ES2015 Module format and we now publish our modules on npm. The npm package contains our modules and typings.
+
+Users should be able to pull in just the parts of Plottable they care about using import statements:
+
+``` js
+
+// import just the Category Axis
+import { Category } from "plottable/build/src/axes/categoryAxis";
+
+```
+
+Upon upgrading, Typescript consumers may see "cannot be named" errors like:
+
+`Error:(16, 17) TS4058:Return type of exported function has or is using name 'Scale' from external module "<path>/plottable/build/src/scales/scale" but cannot be named.`
+
+This occurs when your module exports a Plottable type. The recommended fix is to explicitly type the exported type:
+
+``` ts
+// bad
+export const k = new Plottable.Plots.Bar();
+
+// good
+export const k: Plottable.Plots.Bar = new Plottable.Plots.Bar();
+```
+
 ## Typescript changes
 ### Interfaces renamed
 
@@ -173,29 +163,6 @@ component.xAlignment(xAlign);
 // or
 component.xAlignment("left");
 ```
-
-## HTML components
-Previously, Components only understood SVG elements and had to be rendered to an SVG. Components now work with generic HTML elements, opening the way for more improvements such as canvas rendering. This introduces the following breaking changes:
-
-### `.renderTo()` only accepts HTML elements
-Components now must `.renderTo()` an HTML element, **not an `<svg>`**. All users will need to modify the element they are passing to `.renderTo()` (or `.anchor()`) appropriately. 
-
-```html
-old:
-<svg width="300" height="300"></svg>
-
-new:
-<div style="width: 300px; height: 300px"></div>
-```
-
-* In SVG you could use the `width=` and `height=` attributes; in HTML please use CSS to size the chart appropriately.
-* We no longer apply `overflow: visible` to the renderTo target.
-* `Component.originToSVG()` renamed to `Component.originToRoot()`.
-* Added `Component.root()` and `Component.isRoot()` methods.
-* Added `Component.element()` which returns the root HTML Element for that given component.
-* The internal DOM hierarchy has changed; existing CSS selectors targeting Plottable elements may no longer work. The gist of the changes are:
-1. `content/foreground/background/box-container` are now `<svg>`s instead of `<g>`s
-2. Table and Group now place their children on the `.component` element instead of on the `.content`.
 
 ## API changes
 ### `Plottable.Components.Alignment` renamed
@@ -262,6 +229,48 @@ click.onDoubleClick(...) // only fires on the physical click corresponding to a 
 ## Browser support
 ### Dropping IE9 support
 We are bumping our minimum supported version of Internet Explorer from 9 to 11. IE9 is no longer supported by Microsoft and users are recommended to upgrade to a newer browser. Future releases should not be expected to have IE9 compatibility. 
+
+# Features
+
+## Canvas rendering
+* Canvas rendering should improve performance for Plots with many elements, and avoid crashing the browser due to an overloaded DOM.
+* Plots now expose a `plot.renderer("svg" | "canvas")` method to tell the Plot to render to SVG or to Canvas.
+* No animations are supported
+* All `PlotEntity` objects (from calling `entities()`, `entitiesAt()`, `entitiesIn()`, or `entityNearest()`) returned from plots using the canvas renderer will have a null `selection` property (so e.g. changing the color of a clicked bar in Canvas is not possible)
+
+### Canvas Rectangle Plot and Bar Plot
+Rectangle plot and bar plot are supported, supporting the `stroke-width`, `stroke`, `fill`, and `opacity` attributes.
+
+![rectangle canvas, 10k](https://cloud.githubusercontent.com/assets/6375593/24975199/ba8f958a-1f79-11e7-869f-af2454522bdc.png)
+
+### Canvas Line Plot
+Rendering Line Plot onto Canvas, supporting the `stroke`, `stroke-width`, and `opacity` attributes.
+
+![10 datasets, 10k points each](https://cloud.githubusercontent.com/assets/1079495/24059045/ba161b52-0b0a-11e7-974b-847740ddb2a1.png)
+
+## BarPlot barAlignment
+BarPlot now exposes a `barAlignment("start" | "middle" | "end")` property that determines whether the `.x()` accessor defines the start, middle, or end of the bar being drawn.
+
+BarPlot now also exposes a `barEnd()` that controls the width of the bar. This together with `barAlignment()` allows more direct control over the start and end coordinates for each bar and helps build histogram-like plots.
+
+## Axis interactions
+Add `Axis.tickLabelDataOnElement`, which gets the data value for a tick label. This allows users to implement behaviors based on interacting with a tick label:
+```ts
+clickInteraction.onClick((point, event) => {
+  const dataValue = axis.tickLabelDataOnElement(event.target);
+
+  console.log("clicked on value", dataValue);
+}).attachTo(axis);
+```
+
+## CategoryAxis tickLabelShearAngle
+Added `tickLabelShearAngle` property to `CategoryAxis` to enable shearing of long tick label text.
+
+The existing `tickLabelRotationAngle` property can only rotate the text in the four cardinal directions, but `tickLabelShearAngle` can be any number of degrees from -80 to 80.
+
+Note that while the lines of sheared text will still be wrapped within the bounds of the "primary" dimension (i.e. "width" in non-rotated text), the text may overflow the bounds of the "secondary" dimension (i.e. "height" in non-rotated text).
+
+![image](https://cloud.githubusercontent.com/assets/569364/22897202/e80ad51c-f1f0-11e6-8fe5-13c9c9a52638.png)
 
 # Improvements
 ## Performance
