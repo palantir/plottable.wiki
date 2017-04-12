@@ -11,7 +11,7 @@ We are pleased to announce Plottable v3.0.0.
 ### Canvas Rectangle Plot and Bar Plot
 Rectangle plot and bar plot are supported, supporting the `stroke-width`, `stroke`, `fill`, and `opacity` attributes.
 
-[INSERT IMAGE]
+![rectangle canvas, 10k](https://cloud.githubusercontent.com/assets/6375593/24975199/ba8f958a-1f79-11e7-869f-af2454522bdc.png)
 
 ### Canvas Line Plot
 Rendering Line Plot onto Canvas, supporting the `stroke`, `stroke-width`, and `opacity` attributes.
