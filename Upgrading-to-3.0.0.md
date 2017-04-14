@@ -59,7 +59,7 @@ If on a specific version:
 Similarly, we are no longer supporting **cdnjs.com** and it may break in the future. Use unpkg instead.
 
 ## Removing bower support
-Bower is an outdated package manager and we have dropped supporting it. Please use yarn/npm instead.
+Bower is an outdated package manager and we have dropped support for it. Please use yarn/npm instead.
 
 ## d3 v4
 We now use d3 v4.5.0, which opens the door to many bugfixes and general improvements. **You will need to upgrade your d3 dependency to point to 4.5.0 or higher accordingly**:
