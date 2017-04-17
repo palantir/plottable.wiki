@@ -1,4 +1,4 @@
-We are pleased to announce Plottable v3.0.0 🎉 ! 3.0.0 brings a host of performance improvements and new features, as well as modernizing the codebase and the ways in which users consume the library. Please read on for a list of breaking changes and upgrade steps.
+🎉 We are pleased to announce Plottable v3.0.0! 3.0.0 brings a host of performance improvements and new features, as well as modernizing the codebase and the ways in which users consume the library. Please read on for a list of breaking changes and upgrade steps.
 
 [**Breaking Changes**](#breaking-changes)
 
@@ -320,3 +320,9 @@ new Plottable.Axes.Category(scale, Plottable.AxisOrientation.right);
 * Fix `Entity.position` sometimes not giving the pixel position. 
 * Fix `nearestEntity` comparing entities in data space, which didn't make sense for categorical axes.
 * Fix stacked bar labels for date axes (#3208)
+
+----
+
+Thanks,
+
+Plottable Team
