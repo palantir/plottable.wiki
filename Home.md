@@ -1,6 +1,6 @@
 Welcome to the Plottable wiki!
 
-If you are currently on Plottable v0.54.0 or earlier and are looking to upgrade to Plottable v1.0.0, please look at the following upgrade guide: [Upgrading to 1.0.0](https://github.com/palantir/plottable/wiki/Upgrading-to-1.0.0)
+If you are currently on Plottable v2.x and are looking to upgrade to Plottable v3.0.0, take a look at: [Upgrading to 3.0.0](https://github.com/palantir/plottable/wiki/Upgrading-to-3.0.0)
 
 ## FAQ
 
