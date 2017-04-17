@@ -1,4 +1,4 @@
-We are pleased to announce Plottable v3.0.0. 3.0.0 brings a host of performance improvements and new features, as well as modernizing the codebase and the ways in which users consume the library.
+We are pleased to announce Plottable v3.0.0 🎉 ! 3.0.0 brings a host of performance improvements and new features, as well as modernizing the codebase and the ways in which users consume the library.
 
 [**Breaking Changes**](#breaking-changes)
 
