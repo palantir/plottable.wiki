@@ -1,3 +1,5 @@
+**Hey there! We recommend using Plottable 3.0.0 to get the latest and greatest changes. See [Upgrading to 3.0.0](../upgrading-to-3.0.0)**
+
 This is a list of all changes between v2.0.0 and [v1.16.2](https://github.com/palantir/plottable/releases/tag/v1.16.2) of Plottable.
 
 ## Why 2.0.0?
