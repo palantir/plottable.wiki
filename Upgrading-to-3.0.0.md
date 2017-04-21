@@ -15,6 +15,7 @@
 
 1. [Canvas Rendering](#canvas-rendering)
 1. [BarPlot barAlignment](#barplot-baralignment)
+1. [BarPlot barEnd](#barplot-barend)
 1. [Axis interactions](#axis-interactions)
 1. [CategoryAxis tickLabelShearAngle](#categoryaxis-ticklabelshearangle)
 
@@ -267,6 +268,7 @@ Rendering Line Plot onto Canvas, supporting the `stroke`, `stroke-width`, and `o
 ## BarPlot barAlignment
 BarPlot now exposes a `barAlignment("start" | "middle" | "end")` property that determines whether the `.x()` accessor defines the start, middle, or end of the bar being drawn.
 
+## BarPlot barEnd
 BarPlot now also exposes a `barEnd()` that controls the width of the bar. This together with `barAlignment()` allows more direct control over the start and end coordinates for each bar and helps build histogram-like plots.
 
 ## Axis interactions
