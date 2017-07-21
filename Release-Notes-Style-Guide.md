@@ -1,32 +1,54 @@
-This page lists style guidelines for release notes.
+Based off https://palantir.quip.com/pzRwAVr1bpzf
 
-The vocabulary / syntax / formatting of the text within the release notes should follow the style rules listed in https://github.com/palantir/plottable/wiki/Communications-Style-Guide 
+Pro-tip: look through the github diff between the previous release to see what's changed. The commit titles should give an outline of what's happened.
 
-# Structure of release notes
+### Upgrade Steps
+* List out, as concretely as possible, any steps users have to take when they upgrade beyond just dumping the dependency.
+* Write pseudocode that highlights what code should change and how.
+* Call out if users are recommended to upgrade because of known problems with older releases.
+* Preferably, there's nothing here.
 
-Good (morning/afternoon/evening),
+### Breaking Changes
+A complete list of breaking changes (preferably there are none, unless this is a major version).
 
-< short summary of release changes >
+### New Features
+Describe the new feature and when/why to use it. Add some pictures! Call out any caveats/warnings? Is it a beta feature?
 
-##Features
-### Feature 1
-< description >
+### Bug Fixes
+Call out any existing feature/functionality that now works as intended or expected.
 
-### Feature 2
-< description >
+### Improvements
+Improvements/enhancements to a workflow, performance, logging, error messaging, or user experience
 
-## Bugfixes
-* Fix 1 (ticket number)
-* Fix 2 (ticket number)
-* ...
+### Other Changes
 
-## API-Breaking Changes
-* Breaking Change 1
-* Breaking Change 2
+Other miscellaneous changes that don't fit into any of the above categories. Try to leave this empty - ideally, all changes fit into the categories above
 
-### Typescript API Breaks
- * Breaking changes only in Typescript
+--------
 
-## Upgrade Instructions
-* < steps to address Breaking Change 1 >
-* < steps to address Breaking Change 2 >
+Copy and paste this template
+```
+# Upgrade Steps
+- [ACTION REQUIRED]
+-
+
+# Breaking Changes
+- 
+- 
+
+# New Features
+-
+-
+
+# Bug Fixes
+-
+-
+
+# Improvements
+-
+-
+
+# Other Changes
+-
+-
+```
